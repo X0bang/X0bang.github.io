@@ -7,8 +7,8 @@ selected: true
 venue: "iGEM"
 venueLogo: "images/logos/igem.svg"
 status: "Silver Medal"
-thumbPoster: "images/projects/lumamanta-detection-poster.webp"
-thumb: "images/projects/lumamanta-detection.webp"
+thumbPoster: "images/projects/igem-lumamanta/detection-poster.webp"
+thumb: "images/projects/igem-lumamanta/detection.webp"
 authors: "Technical Lead, ZJU-China · PIs: [Prof. Ming Chen](https://person.zju.edu.cn/en/0005111) & Prof. Fan Yang"
 tags: ["iGEM", "synthetic biology", "optogenetics"]
 links:
@@ -46,39 +46,39 @@ AlphaFold3.
 
 ### Genetic circuit
 
-{{< figure src="images/projects/igem/igem-07-optogenetic-logic-circuit.png"
+{{< figure src="images/projects/igem-lumamanta/07-optogenetic-logic-circuit.png"
   caption="Optogenetic logic circuit design." >}}
 
 ### Wet lab
 
-{{< figure src="images/projects/igem/igem-01-wetlab-design.png"
+{{< figure src="images/projects/igem-lumamanta/01-wetlab-design.png"
   caption="Wet lab design." >}}
 
 ### Modelling
 
-{{< figure src="images/projects/igem/igem-02-model-design.png"
+{{< figure src="images/projects/igem-lumamanta/02-model-design.png"
   caption="Model design." >}}
 
-{{< figure src="images/projects/igem/igem-03-molecular-design-kinetics.png"
+{{< figure src="images/projects/igem-lumamanta/03-molecular-design-kinetics.png"
   caption="Molecular design and kinetic modelling." >}}
 
-{{< figure src="images/projects/igem/igem-05-strand-replacement-simulation.png"
+{{< figure src="images/projects/igem-lumamanta/05-strand-replacement-simulation.png"
   caption="Dispersion and device-level simulation of the strand-replacing reaction." >}}
 
-{{< figure src="images/projects/igem/igem-06-environment-system-behavior.png"
+{{< figure src="images/projects/igem-lumamanta/06-environment-system-behavior.png"
   caption="Environment and system behaviour." >}}
 
 ### Detection module
 
-{{< figure src="images/projects/igem/igem-08-dna-immobilization.png"
+{{< figure src="images/projects/igem-lumamanta/08-dna-immobilization.png"
   caption="DNA immobilisation." >}}
 
 ### Hardware
 
-{{< figure src="images/projects/igem/igem-10-hardware-1.png"
+{{< figure src="images/projects/igem-lumamanta/10-hardware-1.png"
   caption="Device hardware." >}}
 
-{{< figure src="images/projects/igem/igem-11-hardware-2.png"
+{{< figure src="images/projects/igem-lumamanta/11-hardware-2.png"
   caption="Device hardware, continued." >}}
 
 ## Results
@@ -90,8 +90,8 @@ AlphaFold3.
   took a Gold Medal at Zhejiang University's 18th "Dandelion" Undergraduate Innovation
   Competition.
 
-{{< figure src="images/projects/igem/igem-04-atf-reprogramming.png"
+{{< figure src="images/projects/igem-lumamanta/04-atf-reprogramming.png"
   caption="Progress on aTF reprogramming." >}}
 
-{{< figure src="images/projects/igem/igem-09-detection-model-result.png"
+{{< figure src="images/projects/igem-lumamanta/09-detection-model-result.png"
   caption="Detection model results." >}}

@@ -7,8 +7,8 @@ selected: true
 venue: "ZJU"
 venueLogo: "images/logos/zju-eagle.png"
 lab: "Zhou Lab"
-thumbPoster: "images/projects/crtw-poster.jpg"
-thumb: "images/projects/crtw-design.mp4"
+thumbPoster: "images/projects/crtw-enzyme/poster.jpg"
+thumb: "images/projects/crtw-enzyme/design.mp4"
 status: "Ongoing"
 authors: "Supervised by Dr. Yangwei Jiang · PI: [Prof. Ruhong Zhou](http://iqb.zju.edu.cn/en/a/rencai/zzjs/2021/1220/75.html)"
 tags: ["enzyme engineering", "protein engineering", "structural biology", "molecular dynamics"]
@@ -41,7 +41,7 @@ Each track ran the same stages: Rosetta FastRelax over 100 conformations, a sing
 percentile cross-ranking to merge the two signals. Surviving single points were then
 enumerated into roughly 86,000 pairs and rescored.
 
-{{< figure src="images/projects/crtw/screening-single.png"
+{{< figure src="images/projects/crtw-enzyme/screening-single.png"
   caption="Single-point screening, top 20 in each track. V192L ranks first in both; A234L is second in the ESMFold track and ninth in the AlphaFold3 track. The two that went on to MD are highlighted." >}}
 
 **Molecular dynamics.** Candidates went into all-atom MD as full membrane systems —
@@ -60,12 +60,12 @@ Ala234→Leu raises C4 to **96.4%** while holding C4′ at 98.8%.
 Carried into the wet lab, A234L **confirmed the prediction in vitro at +46.7% yield over
 wild-type**.
 
-{{< figure src="images/projects/crtw/consensus-md.png"
+{{< figure src="images/projects/crtw-enzyme/consensus-md.png"
   caption="Left: mutations ranked by both tracks, with the consensus set picked out. Right: how each system held the substrate over 500 ns." >}}
 
 Requiring both ends to be on target *at the same time* separates the candidates sharply.
 
-{{< figure src="images/projects/crtw/joint-positioning.png"
+{{< figure src="images/projects/crtw-enzyme/joint-positioning.png"
   caption="C4 against C4′ across the run, coloured by time. Only A234L holds both ends in their target zones simultaneously — 95.2% of frames against wild-type's 10.2%." >}}
 
 **Two mutations that each work can fail together.** V192L ranked first in both screening
@@ -75,13 +75,13 @@ backbone RMSD was the highest of any system. Two leucines in the same pocket com
 space β-carotene needs to extend into, and the substrate curls. This is negative epistasis,
 and no amount of single-point ranking would have predicted it.
 
-{{< figure src="images/projects/crtw/performance-heatmap.png"
+{{< figure src="images/projects/crtw-enzyme/performance-heatmap.png"
   caption="Five systems against five measures. The V192L+A234L row is red throughout." >}}
 
 The catalytic centre itself is coordinated by seven histidines, and tracking their NE2
 atoms against both ends of the substrate shows how the pocket is reorganised.
 
-{{< figure src="images/projects/crtw/his-distances.png"
+{{< figure src="images/projects/crtw-enzyme/his-distances.png"
   caption="His NE2 to each ketolation site, averaged over the run. Blue is close, red is far." >}}
 
 A separate lesson came from the 27-mutation FuncLib design, which scored well on substrate

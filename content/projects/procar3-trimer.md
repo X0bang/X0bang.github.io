@@ -7,8 +7,8 @@ selected: true
 venue: "UniMelb, WEHI"
 venueLogo: "images/logos/unimelb.png, images/logos/wehi.png"
 status: "Ongoing"
-thumbPoster: "images/projects/procar3-poster.jpg"
-thumb: "images/projects/procar3-trimer.mp4"
+thumbPoster: "images/projects/procar3-trimer/poster.jpg"
+thumb: "images/projects/procar3-trimer/trimer.mp4"
 authors: "Supervised by Dr. Emma Petley · PIs: [Prof. Matt Call](https://www.wehi.edu.au/researcher/matt-call/) & [A/Prof. Melissa Call](https://www.wehi.edu.au/researcher/melissa-call/)"
 tags: ["protein engineering", "structural biology", "molecular dynamics"]
 links:
@@ -57,25 +57,25 @@ A single simulation cannot separate "the trimer never forms" from "it forms but 
 never reaches the surface", so the question is split across four routes that answer
 different halves of it — assembly on one side, membrane insertion on the other.
 
-{{< figure src="images/projects/wehi/strategy-overview.png"
+{{< figure src="images/projects/procar3-trimer/strategy-overview.png"
   caption="Four routes from one question. All-atom MD tests whether each design holds together; the other three attack the free energy of assembly and of insertion separately." >}}
 
 Each variant is built as a full membrane system — trimer, bilayer, water and ions — in
 CHARMM-GUI, then equilibrated in stages before production.
 
-{{< figure src="images/projects/wehi/system-setup.png"
+{{< figure src="images/projects/procar3-trimer/system-setup.png"
   caption="The four candidate designs, each embedded in an explicit lipid bilayer with water and counter-ions." >}}
 
 For the assembly free energy, one chain is pulled away from the other two in the plane of
 the membrane and the path is sampled with a series of umbrella windows.
 
-{{< figure src="images/projects/wehi/umbrella-strategy.png"
+{{< figure src="images/projects/procar3-trimer/umbrella-strategy.png"
   caption="Steered dynamics pulls chain A from the B+C dimer in-plane; 29 umbrella windows are placed along that path." >}}
 
 A coarse-grained model runs the complementary experiment: start the three helices apart and
 see whether they find each other on their own.
 
-{{< figure src="images/projects/wehi/cg-method.png"
+{{< figure src="images/projects/procar3-trimer/cg-method.png"
   caption="Coarse-grained self-assembly — three separated helices, free to diffuse in the bilayer until they meet, or do not." >}}
 
 ## Results
@@ -83,13 +83,13 @@ see whether they find each other on their own.
 The designed trimers are real. All four all-atom trajectories converge and stay converged,
 and the interfaces hold rather than drifting apart over the run.
 
-{{< figure src="images/projects/wehi/md-convergence.png"
+{{< figure src="images/projects/procar3-trimer/md-convergence.png"
   caption="Backbone RMSD, radius of gyration, helix crossing angle and buried interface area across the four designs — all four converge and remain stable." >}}
 
 Contact between neighbouring chains is maintained at a high level throughout, and stays
 that way from the early window to the late one.
 
-{{< figure src="images/projects/wehi/contact-occupancy.png"
+{{< figure src="images/projects/procar3-trimer/contact-occupancy.png"
   caption="Contact occupancy per design, early window against late, with the per-chain symmetry of each interface." >}}
 
 Together with the wet-lab result — **73–74% surface expression** and T cell activation in
