@@ -37,11 +37,11 @@ Icon?
 # regenerable diagnostics from structure-analysis/render_map.py
 structure-analysis/out/
 
-# Raw report exports — trajectories, screening CSVs, analysis scripts and the
-# full figure set. Only the figures actually used on a page are committed.
-/WEHI-project-Report-*/
-/WEHI-project- images-from-slide/
-/Crtw-project-Report-*/
+# Raw report exports live outside the repo, in ../project-materials/.
+# Kept here so a stray copy dropped in the working tree never gets committed.
+/WEHI-project-*/
+/Crtw-project-*/
+/*-Report-*/
 
 # Written on the server from its own access log, after every build. A copy
 # committed here would be a frozen snapshot that overwrote the live one.
