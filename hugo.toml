@@ -56,18 +56,6 @@ enableRobotsTXT = true
   # X/Twitter handle (no @) for the twitter:site meta tag. Empty = omitted.
   twitterHandle = "" # TODO: 有 X/Twitter 就填,没有留空
 
-  # The address search engines should treat as the site's own, whichever build
-  # they arrive at. The GitHub Pages copy and the self-hosted one are identical,
-  # and this is the one that counts.
-  canonicalHost = "https://boyuezhang.com/"
-
-  # The GitHub Pages copy. It keeps no access log and offers no way to read
-  # one, so the build for this address — and only that build — carries a
-  # counting pixel pointing at canonicalHost, which does keep one. Matched
-  # against baseURL exactly: `hugo server` runs on localhost, and a looser
-  # test read that as the mirror and reported every local preview.
-  mirrorHost = "https://x0bang.github.io/"
-
   # Fed to the Person description in _partials/schema.html. Every entry has to
   # be visible on the page as well — this says the same thing to a machine that
   # the bio and the timeline say to a reader, and nothing more.
@@ -145,7 +133,7 @@ enableRobotsTXT = true
   name = "CV"
   icon = "cv"
   weight = 3
-  url = "/files/CV_Boyue_Zhang_ZJU.pdf"
+  url = "/cv/"
 
 # TODO: 有了再取消注释并填入链接
 # [[params.social]]

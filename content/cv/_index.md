@@ -1,10 +1,8 @@
 ---
 title: "Curriculum Vitae"
 date: 2026-07-31
-description: "Curriculum vitae of Boyue Zhang — education, research experience, skills and awards. PDF available."
+description: "Curriculum vitae of Boyue Zhang — education, research experience, skills and awards."
 ---
-
-<p class="pdf-link"><a href="/files/CV_Boyue_Zhang_ZJU.pdf">{{< icon cv >}}<span>Download PDF</span></a></p>
 
 ## Education
 
