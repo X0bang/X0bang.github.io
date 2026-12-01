@@ -7,6 +7,10 @@ selected: true
 venue: "iGEM 2026"
 venueLogo: "images/logos/igem.svg"
 status: "Gold Medal"
+# A still goes in assets/images/projects/igem-nest/ and `thumb` names it;
+# a clip goes in static/ under the same path and wants a `thumbPoster` still.
+# thumbPoster: "images/projects/igem-nest/poster.jpg"
+# thumb: "images/projects/igem-nest/<file>.png"
 authors: "Dry Lab Lead, ZJU-China"
 tags: ["igem", "molecular dynamics", "protein engineering", "synthetic biology"]
 links:

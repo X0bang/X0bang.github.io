@@ -6,6 +6,10 @@ weight: 2
 selected: true
 venue: "Open source"
 status: "Ongoing"
+# A still goes in assets/images/projects/charmm-gui-cli/ and `thumb` names it;
+# a clip goes in static/ under the same path and wants a `thumbPoster` still.
+# thumbPoster: "images/projects/charmm-gui-cli/poster.jpg"
+# thumb: "images/projects/charmm-gui-cli/<file>.png"
 tags: ["molecular dynamics", "tooling", "open source"]
 links:
   - name: "Code"
