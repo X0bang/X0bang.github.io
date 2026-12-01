@@ -2,8 +2,8 @@
 title: "A Sustainable Pigment Biosynthesis System"
 date: 2025-03-01
 year: "2025"
-weight: 5
-selected: true
+weight: 7
+selected: false
 venue: "ZJU"
 venueLogo: "images/logos/zju-eagle.png"
 lab: "Chen Lab"

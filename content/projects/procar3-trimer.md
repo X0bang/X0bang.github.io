@@ -2,7 +2,7 @@
 title: "Trimeric Redesign of a CAR-T Costimulatory Transmembrane Domain"
 date: 2026-06-01
 year: "2026"
-weight: 1
+weight: 3
 selected: true
 venue: "UniMelb, WEHI"
 venueLogo: "images/logos/unimelb.png, images/logos/wehi.png"

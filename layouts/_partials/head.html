@@ -41,7 +41,7 @@
 <meta property="og:site_name" content="{{ site.Title }}" />
 {{- /* The source lives in ./assets and is never published under that name —
        point at what the pipeline actually emits. */ -}}
-{{- with site.Params.avatar }}
+{{- with (site.Params.portrait | default site.Params.avatar) }}
   {{- with resources.Get . }}
     {{- $og := ((.Fill "1200x630 Center").Process "jpg q82") }}
     <meta property="og:image" content="{{ $og.Permalink }}" />

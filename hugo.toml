@@ -26,14 +26,18 @@ enableRobotsTXT = true
   # search for the Chinese name actually matches, and this tells a crawler the
   # two names are one person rather than two.
   authorAlternate = "张博越"
-  description = "Boyue Zhang — undergraduate in Biological Sciences (Bioinformatics track) at Zhejiang University, working on computational biology and protein engineering."
-  keywords = "computational biology,protein engineering,bioinformatics,Zhejiang University,PhD applicant"
+  description = "Boyue Zhang — undergraduate in Biological Sciences (Bioinformatics track) at Zhejiang University and incoming direct-entry Ph.D. student in Biophysics, working on physics-grounded machine learning for protein dynamics and design."
+  keywords = "computational biology,protein design,biophysics,molecular dynamics,machine learning,bioinformatics,Zhejiang University"
 
   # Under the name: the role, then the institution on its own line with a link.
   # A plain string works too if you ever want them on one line.
+  # Three lines, and they are styled by position — the degree, then what comes
+  # next, then where (see `.title-line` in main.css). They are set in mono
+  # caps with wide letter-spacing, so a line much longer than these wraps and
+  # the card grows: keep each one about this length.
   tagline = [
     "Undergraduate in Biological Sciences",
-    "Bioinformatics track",
+    "Incoming Ph.D. in Biophysics, 2027",
     "@ [Zhejiang University](https://www.zju.edu.cn/english/)",
   ]
 
@@ -44,9 +48,15 @@ enableRobotsTXT = true
   # the line. The first address is also the one the Email icon links to.
   emails = ["boyue@zju.edu.cn"]
 
-  # Portrait, relative to ./assets — square-cropped to 336px and converted to
-  # WebP at build time, so commit the full-size original. Empty = monogram.
+  # The picture on the cover card, relative to ./assets — square-cropped to
+  # 336px and converted to WebP at build time, so commit the full-size original.
+  # Empty = monogram.
   avatar = "images/avatar.png"
+
+  # The photograph, used where a picture has to stand for the person: the link
+  # preview (og:image) and the Person description search engines read. Empty =
+  # fall back to `avatar`.
+  portrait = "images/portrait.png"
 
   # Search Console verification. Add the site as a URL-prefix property (a domain
   # property needs DNS control, which github.io does not give you), choose the

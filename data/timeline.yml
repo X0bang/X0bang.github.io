@@ -12,6 +12,17 @@
 #   brief    optional, default false. `true` keeps the entry visible when the
 #            timeline is collapsed; entries without it live behind "show all".
 
+- date: "Sep 2027 — Jun 2032 (Expected)"
+  title: "Zhejiang University"
+  logo: "images/logos/zju.svg"
+  subtitle: "Incoming Direct-Entry Ph.D. in Biophysics"
+  # One line, like the others — the programme and the joint training are set
+  # out on the CV page. A desc much longer than this wraps and the whole
+  # column grows.
+  desc: "Advised by [Prof. Ruhong Zhou](http://iqb.zju.edu.cn/en/a/rencai/zzjs/2021/1220/75.html) & Prof. Qi Ouyang (CAS)"
+  url: "https://www.zju.edu.cn/english/"
+  brief: true
+
 - date: "Sep 2026 — Dec 2026"
   title: "The Chinese University of Hong Kong"
   logo: "images/logos/cuhk.png"
@@ -20,7 +31,7 @@
   url: "https://www.cuhk.edu.hk/"
   brief: true
 
-- date: "Jun 2026 — Present"
+- date: "Jun 2026 — Sep 2026"
   title: "Walter and Eliza Hall Institute (WEHI)"
   logo: "images/logos/unimelb.png, images/logos/wehi.png"
   subtitle: "Internship Student, InSPIRE Program (Fully Funded)"

@@ -21,6 +21,19 @@
 #   brief optional, default false. `true` keeps the entry visible when the
 #         list is collapsed; the rest sit behind "Show all".
 
+- date: "Nov 2026"
+  title: "Gold Medal, iGEM 2026 (world’s largest synthetic biology competition)"
+  place: "Paris, France"
+  event: "iGEM Grand Jamboree"
+  desc:
+    - "Dry Lab Lead — ZJU-China, NEST"
+    - "Nominated for Best Biomanufacturing Project and Best Entrepreneurship"
+  url: "https://2026.igem.wiki/zju-china/"
+  logos:
+    - "images/logos/igem.svg"
+    - "images/logos/igem-zjuchina.png"
+  brief: true
+
 - date: "Jun 2026"
   title: "WEHI InSPIRE Scholarship, UniMelb (A$8,000)"
   org: "Walter and Eliza Hall Institute — Department of Medical Biology, University of Melbourne"

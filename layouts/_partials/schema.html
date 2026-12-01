@@ -50,7 +50,7 @@
   {{- with index (site.Params.emails | default slice) 0 -}}
     {{- $person = merge $person (dict "email" (printf "mailto:%s" .)) -}}
   {{- end -}}
-  {{- with site.Params.avatar -}}
+  {{- with (site.Params.portrait | default site.Params.avatar) -}}
     {{- with resources.Get . -}}
       {{- $person = merge $person (dict "image" (printf "%s%s" (strings.TrimSuffix "/" $home) ((.Resize "512x").Process "webp q85").RelPermalink)) -}}
     {{- end -}}

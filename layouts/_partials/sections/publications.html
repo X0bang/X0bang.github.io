@@ -1,0 +1,40 @@
+{{- /*
+  Section: Publications. Data lives in data/publications.yml (newest first).
+
+  The section disappears on its own if the data file is empty or removed —
+  see the field list at the top of data/publications.yml.
+
+  A paper that is not out yet says so on its own line, in the same pill the
+  projects use for their status: a submitted manuscript and a published one
+  must never read alike.
+*/ -}}
+{{- $items := hugo.Data.publications -}}
+{{- if $items -}}
+  <div class="talks" id="publications">
+    <div class="section-head">
+      <h2 class="section-title">Publications</h2>
+    </div>
+
+    <div class="talks-body">
+      {{ range $items }}
+        <div class="entry reveal">
+          <div class="entry-date">{{ .year }}</div>
+          <div class="entry-body">
+            <span class="entry-title">
+              {{- if .url }}<a href="{{ .url }}">{{ .title | markdownify }}</a>
+              {{- else }}{{ .title | markdownify }}{{ end -}}
+            </span>
+            <span class="entry-meta">{{ .authors | markdownify }}</span>
+            {{ if or .venue .status }}
+              <span class="entry-venue">
+                {{- with .venue }}<em>{{ . }}</em>{{ end -}}
+                {{- with .status }}<span class="venue-status">{{ . }}</span>{{ end -}}
+              </span>
+            {{ end }}
+            {{ with .note }}<span class="entry-note">{{ . | markdownify }}</span>{{ end }}
+          </div>
+        </div>
+      {{ end }}
+    </div>
+  </div>
+{{- end -}}

@@ -1,0 +1,24 @@
+# Publications, rendered on the home page (section "Publications").
+#
+# Shown in the order listed here — newest first. Fields:
+#   authors  required. The author list as it appears on the paper. Wrap your
+#            own name in ** ** so it is picked out of the line.
+#   title    required. The title, without a trailing full stop.
+#   venue    optional. The journal or conference, set in italics.
+#   status   optional. Where it stands — "Submitted", "In revision",
+#            "Accepted", "Preprint". Printed as a pill, and left off once a
+#            paper is out, when `venue` and `year` say everything.
+#   year     optional. Shown in mono caps at the left, as the dates elsewhere.
+#   url      optional. Links the title — a DOI, a preprint, or the project
+#            page on this site that tells the longer story.
+#   note     optional. One line under the entry.
+
+- authors: "Zhou W., Jin S., **Zhang B.**, et al."
+  title: >-
+    Sex-biased serum metabolic trajectories during DEN/TCPOBOP-induced
+    hepatocarcinogenesis and their modulation by estrogen receptor signaling
+  venue: "Nature Cancer"
+  status: "Submitted"
+  year: "2026"
+  url: "/projects/hcc-multiomics/"
+  note: "Paired serum metabolomics and liver transcriptomics across 174 samples."
