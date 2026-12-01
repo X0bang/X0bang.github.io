@@ -1,6 +1,7 @@
 /* Site behaviour — no framework, no dependencies.
    Theme toggle, mobile nav, scroll progress, scroll reveal, the cover's
-   epigraph face, the expanders, the Projects view switch, and the card glow. */
+   epigraph face, the expanders, the Projects view switch, the card glow,
+   and the pointer: a lit patch of the dot field and the custom cursor. */
 
 (function () {
   "use strict";
@@ -280,6 +281,511 @@
 
     }
   );
+
+  /* ---- Pointer: a dot field that answers it, and the cursor -----------
+
+     Mouse only: on touch there is no pointer to follow and nothing here is
+     created, so the page keeps the plain CSS lattice.
+
+     The field takes over the body's lattice (26px, dots centred in each cell)
+     on a fixed canvas, so every dot can move: near the pointer the dots swell
+     and darken, a moving pointer pushes them aside and they spring back, and a
+     click sends a ring out through them. Only dots that have been disturbed
+     carry any state, and the frame loop stops as soon as the field is still.
+     With reduced motion the dots only brighten — nothing moves, nothing rings.
+
+     The cursor is a dot on the pointer and a ring trailing it. Over running
+     text it steps aside for the system cursor, so text can still be selected
+     with an I-beam. */
+
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var GAP = 26;
+    var HALF = 13;
+    var REACH = 190; // px around the pointer that the field feels
+    var K = 110; // spring stiffness, 1/s²
+    var C = 11; // damping, 1/s — a little under critical, so one soft overshoot
+
+    var canvas = document.createElement("canvas");
+    var ctx = canvas.getContext && canvas.getContext("2d");
+
+    var cur = null;
+    var dot = null;
+    var ring = null;
+    if (!reduced) {
+      cur = document.createElement("div");
+      cur.className = "cursor";
+      cur.setAttribute("aria-hidden", "true");
+      cur.innerHTML =
+        '<span class="cursor-ring"></span><span class="cursor-dot"></span>';
+      document.body.appendChild(cur);
+      ring = cur.firstChild;
+      dot = cur.lastChild;
+      root.classList.add("has-cursor");
+    }
+
+    if (ctx) {
+      canvas.className = "dot-field";
+      canvas.setAttribute("aria-hidden", "true");
+      document.body.appendChild(canvas);
+      root.classList.add("has-field");
+    }
+
+    var HOT = "a, button, summary, label, select, [role='button'], .pub-card";
+    var TEXT =
+      "main p, main li, main dd, main blockquote, main figcaption, main td, main th, main pre";
+    var NOT_TEXT = ".pub-card, .cover, button, [role='button'], .segmented";
+
+    var W = 0, H = 0, ratio = 1, sy = 0;
+    var px = 0, py = 0, pvx = 0, pvy = 0, lastMove = 0;
+    var rx = 0, ry = 0;
+    var inside = false, presence = 0, seen = false, native = false;
+    var active = new Map(); // cell key -> { x, y, vx, vy }: offset and velocity
+    var shocks = [];
+    var base = [17, 18, 20, 0.05];
+    var lit = [17, 18, 20, 0.55];
+    var frame = 0, last = 0;
+
+    var parse = function (v, fallback) {
+      var m = /rgba?\(([^)]+)\)/.exec(v || "");
+      if (!m) return fallback;
+      var p = m[1].split(",").map(parseFloat);
+      return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1];
+    };
+
+    var readColours = function () {
+      var cs = getComputedStyle(root);
+      base = parse(cs.getPropertyValue("--dot"), base);
+      lit = parse(cs.getPropertyValue("--dot-lit"), lit);
+    };
+
+    var cellOf = function (i, j) {
+      return j * 4096 + i;
+    };
+
+    // Adds a push to one dot, creating its state the first time it moves.
+    var shove = function (i, j, fx, fy) {
+      var key = cellOf(i, j);
+      var s = active.get(key);
+      if (!s) {
+        s = { x: 0, y: 0, vx: 0, vy: 0 };
+        active.set(key, s);
+      }
+      s.vx += fx;
+      s.vy += fy;
+    };
+
+    var field = function (dt) {
+      var speed = Math.hypot(pvx, pvy);
+      // How hard a moving pointer shoves, saturating for a flung mouse.
+      var push = reduced ? 0 : (700 + 2600 * Math.tanh(speed / 900)) * presence;
+      var docY = py + sy;
+      var i0, i1, j0, j1, i, j, dx, dy, d, f;
+
+      if (push > 0) {
+        i0 = Math.max(0, Math.floor((px - REACH - HALF) / GAP));
+        i1 = Math.ceil((px + REACH - HALF) / GAP);
+        j0 = Math.max(0, Math.floor((docY - REACH - HALF) / GAP));
+        j1 = Math.ceil((docY + REACH - HALF) / GAP);
+        for (j = j0; j <= j1; j++) {
+          for (i = i0; i <= i1; i++) {
+            dx = HALF + i * GAP - px;
+            dy = HALF + j * GAP - docY;
+            d = Math.hypot(dx, dy);
+            if (d >= REACH || d < 0.001) continue;
+            f = 1 - d / REACH;
+            f = f * f * push * dt;
+            shove(i, j, (dx / d) * f, (dy / d) * f);
+          }
+        }
+      }
+
+      // Shock rings: a band 70px wide running out at 900px/s, fading as it goes.
+      for (var n = shocks.length - 1; n >= 0; n--) {
+        var sh = shocks[n];
+        sh.age += dt;
+        var r = 900 * sh.age;
+        if (r > 760) {
+          shocks.splice(n, 1);
+          continue;
+        }
+        var band = 70;
+        var fade = 1 - r / 760;
+        i0 = Math.max(0, Math.floor((sh.x - r - band - HALF) / GAP));
+        i1 = Math.ceil((sh.x + r + band - HALF) / GAP);
+        j0 = Math.max(0, Math.floor((sh.y - r - band - HALF) / GAP));
+        j1 = Math.ceil((sh.y + r + band - HALF) / GAP);
+        for (j = j0; j <= j1; j++) {
+          for (i = i0; i <= i1; i++) {
+            dx = HALF + i * GAP - sh.x;
+            dy = HALF + j * GAP - sh.y;
+            d = Math.hypot(dx, dy);
+            var off = Math.abs(d - r);
+            if (off >= band || d < 0.001) continue;
+            f = (1 - off / band) * 5200 * fade * dt;
+            shove(i, j, (dx / d) * f, (dy / d) * f);
+          }
+        }
+      }
+
+      // Every disturbed dot springs home; still ones are forgotten.
+      active.forEach(function (s, k) {
+        s.vx += (-K * s.x - C * s.vx) * dt;
+        s.vy += (-K * s.y - C * s.vy) * dt;
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        if (
+          Math.abs(s.x) + Math.abs(s.y) < 0.05 &&
+          Math.abs(s.vx) + Math.abs(s.vy) < 0.5
+        ) {
+          active.delete(k);
+        }
+      });
+    };
+
+    var draw = function () {
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      var j0 = Math.max(0, Math.floor((sy - HALF - 40) / GAP));
+      var j1 = Math.ceil((sy + H - HALF + 40) / GAP);
+      var i1 = Math.ceil((W - HALF + 40) / GAP);
+      var docY = py + sy;
+      var lens = REACH * 0.95;
+      var lighting = presence > 0.001;
+      var i, j, x, y;
+
+      // Pass 1: the resting lattice, one colour, no state.
+      ctx.fillStyle =
+        "rgba(" + base[0] + "," + base[1] + "," + base[2] + "," + base[3] + ")";
+      for (j = j0; j <= j1; j++) {
+        y = HALF + j * GAP - sy;
+        for (i = 0; i <= i1; i++) {
+          x = HALF + i * GAP;
+          if (lighting && Math.abs(x - px) < lens && Math.abs(y - py) < lens) continue;
+          if (active.has(cellOf(i, j))) continue;
+          ctx.fillRect(x - 1, y - 1, 2, 2);
+        }
+      }
+
+      // Pass 2: dots that are lit or displaced, each with its own size and ink.
+      var paint = function (i, j) {
+        var s = active.get(cellOf(i, j));
+        var x = HALF + i * GAP;
+        var y = HALF + j * GAP - sy;
+        var d = Math.hypot(x - px, HALF + j * GAP - docY);
+        var e = lighting && d < lens ? presence * Math.pow(1 - d / lens, 1.6) : 0;
+        if (s) {
+          x += s.x;
+          y += s.y;
+          e = Math.max(e, Math.min(1, Math.hypot(s.x, s.y) / 16));
+        }
+        ctx.fillStyle =
+          "rgba(" + lit[0] + "," + lit[1] + "," + lit[2] + "," +
+          (base[3] + (lit[3] - base[3]) * e).toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(x, y, 1 + 1.7 * e, 0, 6.2832);
+        ctx.fill();
+      };
+
+      var done = {};
+      if (lighting) {
+        var a0 = Math.max(0, Math.floor((px - lens - HALF) / GAP));
+        var a1 = Math.ceil((px + lens - HALF) / GAP);
+        var b0 = Math.max(0, Math.floor((docY - lens - HALF) / GAP));
+        var b1 = Math.ceil((docY + lens - HALF) / GAP);
+        for (j = b0; j <= b1; j++) {
+          for (i = a0; i <= a1; i++) {
+            x = HALF + i * GAP;
+            y = HALF + j * GAP - sy;
+            if (Math.abs(x - px) >= lens || Math.abs(y - py) >= lens) continue;
+            done[cellOf(i, j)] = 1;
+            paint(i, j);
+          }
+        }
+      }
+      active.forEach(function (_, k) {
+        if (done[k]) return;
+        var jj = Math.floor(k / 4096);
+        if (jj < j0 || jj > j1) return;
+        paint(k - jj * 4096, jj);
+      });
+    };
+
+    var tick = function (now) {
+      var dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
+      last = now;
+
+      var target = inside ? 1 : 0;
+      presence = reduced
+        ? target
+        : presence + (target - presence) * (1 - Math.exp(-dt / 0.25));
+      if (Math.abs(presence - target) < 0.002) presence = target;
+
+      // The pointer's own speed fades once it stops moving.
+      var decay = Math.exp(-dt / 0.12);
+      pvx *= decay;
+      pvy *= decay;
+
+      if (ctx) {
+        field(dt);
+        draw();
+      }
+
+      if (cur) {
+        var kr = 1 - Math.exp(-dt / 0.08);
+        rx += (px - rx) * kr;
+        ry += (py - ry) * kr;
+        dot.style.translate = px + "px " + py + "px";
+        ring.style.translate = rx.toFixed(1) + "px " + ry.toFixed(1) + "px";
+      }
+
+      var busy =
+        presence !== target ||
+        active.size > 0 ||
+        shocks.length > 0 ||
+        Math.abs(pvx) + Math.abs(pvy) > 5 ||
+        (cur && Math.abs(px - rx) + Math.abs(py - ry) > 0.2);
+      if (busy) {
+        frame = window.requestAnimationFrame(tick);
+      } else {
+        frame = 0;
+        last = 0;
+        rx = px;
+        ry = py;
+      }
+    };
+
+    var kick = function () {
+      if (!frame) frame = window.requestAnimationFrame(tick);
+    };
+
+    var resize = function () {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      ratio = Math.min(window.devicePixelRatio || 1, 2);
+      if (ctx) {
+        canvas.width = Math.round(W * ratio);
+        canvas.height = Math.round(H * ratio);
+      }
+      kick();
+    };
+
+    var show = function (on) {
+      inside = on;
+      if (cur) cur.classList.toggle("is-on", on);
+      kick();
+    };
+
+    document.addEventListener(
+      "pointermove",
+      function (e) {
+        if (e.pointerType && e.pointerType !== "mouse") return;
+        var now = e.timeStamp || performance.now();
+        if (seen && now > lastMove) {
+          var span = Math.min(1, (now - lastMove) / 1000);
+          // Smoothed, so one jittery event does not fling the field.
+          pvx = pvx * 0.6 + ((e.clientX - px) / span) * 0.4;
+          pvy = pvy * 0.6 + ((e.clientY - py) / span) * 0.4;
+        }
+        lastMove = now;
+        px = e.clientX;
+        py = e.clientY;
+        // The first move places everything at once, so nothing flies in
+        // from the corner.
+        if (!seen) {
+          seen = true;
+          rx = px;
+          ry = py;
+        }
+        if (!inside) show(true);
+
+        if (cur && e.target.closest) {
+          var t = e.target;
+          cur.classList.toggle("is-hot", !!t.closest(HOT));
+          var text = !!t.closest(TEXT) && !t.closest(NOT_TEXT);
+          if (text !== native) {
+            native = text;
+            root.classList.toggle("cursor-native", text);
+          }
+        }
+        kick();
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("pointerdown", function (e) {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      if (cur) cur.classList.add("is-down");
+      if (!reduced && ctx) {
+        shocks.push({ x: e.clientX, y: e.clientY + sy, age: 0 });
+        if (shocks.length > 4) shocks.shift();
+        kick();
+      }
+    });
+    document.addEventListener("pointerup", function () {
+      if (cur) cur.classList.remove("is-down");
+    });
+
+    // Leaving the window takes the light and the cursor away.
+    document.addEventListener("mouseout", function (e) {
+      if (!e.relatedTarget) show(false);
+    });
+    window.addEventListener("blur", function () {
+      show(false);
+    });
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        sy = window.pageYOffset || root.scrollTop;
+        kick();
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", resize);
+
+    // The theme toggle rewrites the tokens; read the inks again.
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        readColours();
+        kick();
+      }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    }
+
+    sy = window.pageYOffset || root.scrollTop;
+    readColours();
+    resize();
+  }
+
+  /* ---- Project cards: tilt toward the pointer -------------------------
+
+     The card leans a few degrees toward wherever the pointer is on it, and
+     lifts. Mouse only, and not with reduced motion. Each card eases its own
+     angles in a short loop that ends once it is level again, and while the
+     loop runs the card's CSS transform transition is off (.is-tilting). Cards
+     are wide and short, so they lean further about the long axis. */
+
+  if (!reduced && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var TILT_X = 6; // deg, top/bottom edge toward the viewer
+    var TILT_Y = 2.5; // deg, left/right edge
+
+    Array.prototype.forEach.call(document.querySelectorAll(".pub-card"), function (card) {
+      var st = { rx: 0, ry: 0, lift: 0, trx: 0, try_: 0, tlift: 0 };
+      var frame = 0;
+      var last = 0;
+
+      var step = function (now) {
+        var dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
+        last = now;
+        var k = 1 - Math.exp(-dt / 0.14);
+        st.rx += (st.trx - st.rx) * k;
+        st.ry += (st.try_ - st.ry) * k;
+        st.lift += (st.tlift - st.lift) * k;
+        var settled =
+          Math.abs(st.trx - st.rx) + Math.abs(st.try_ - st.ry) < 0.01 &&
+          Math.abs(st.tlift - st.lift) < 0.01;
+        if (settled) {
+          st.rx = st.trx;
+          st.ry = st.try_;
+          st.lift = st.tlift;
+        }
+        card.style.setProperty("--rx", st.rx.toFixed(2) + "deg");
+        card.style.setProperty("--ry", st.ry.toFixed(2) + "deg");
+        card.style.setProperty("--lift", st.lift.toFixed(2) + "px");
+        if (settled) {
+          frame = 0;
+          last = 0;
+          // Level and at rest: hand the transform back to CSS.
+          if (!st.tlift) {
+            card.classList.remove("is-tilting");
+            card.style.removeProperty("--rx");
+            card.style.removeProperty("--ry");
+            card.style.removeProperty("--lift");
+          }
+        } else {
+          frame = window.requestAnimationFrame(step);
+        }
+      };
+
+      var go = function () {
+        card.classList.add("is-tilting");
+        if (!frame) frame = window.requestAnimationFrame(step);
+      };
+
+      card.addEventListener("pointermove", function (e) {
+        if (e.pointerType && e.pointerType !== "mouse") return;
+        var r = card.getBoundingClientRect();
+        var nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+        var ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+        st.try_ = nx * TILT_Y;
+        st.trx = -ny * TILT_X;
+        st.tlift = -2;
+        go();
+      });
+
+      card.addEventListener("pointerleave", function () {
+        st.trx = 0;
+        st.try_ = 0;
+        st.tlift = 0;
+        go();
+      });
+    });
+  }
+
+  /* ---- Buttons: a ripple from where they were pressed ------------------
+
+     A disc of the button's own text colour grows from the press point and
+     fades. A key press (Enter or Space) ripples from the centre. Each ripple
+     sits in a clipping box inside the button, so the button keeps its own
+     overflow and layout. Not with reduced motion. */
+
+  if (!reduced) {
+    var RIPPLE =
+      "button, .tag-btn, .link-btn, .cv-link, .back-to-top";
+
+    var ripple = function (el, x, y) {
+      if (getComputedStyle(el).position === "static") {
+        el.style.position = "relative";
+      }
+      var box = el.querySelector(":scope > .ripple-box");
+      if (!box) {
+        box = document.createElement("span");
+        box.className = "ripple-box";
+        box.setAttribute("aria-hidden", "true");
+        el.appendChild(box);
+      }
+      var r = el.getBoundingClientRect();
+      var lx = x - r.left;
+      var ly = y - r.top;
+      // Big enough to reach the farthest corner from the press point.
+      var size =
+        2 *
+        Math.hypot(Math.max(lx, r.width - lx), Math.max(ly, r.height - ly));
+      var drop = document.createElement("span");
+      drop.className = "ripple";
+      drop.style.width = drop.style.height = size + "px";
+      drop.style.left = lx - size / 2 + "px";
+      drop.style.top = ly - size / 2 + "px";
+      box.appendChild(drop);
+      drop.addEventListener("animationend", function () {
+        drop.remove();
+      });
+    };
+
+    document.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      var el = e.target.closest && e.target.closest(RIPPLE);
+      if (el && !el.disabled) ripple(el, e.clientX, e.clientY);
+    });
+
+    // detail 0: a click that came from the keyboard, not a pointer.
+    document.addEventListener("click", function (e) {
+      if (e.detail !== 0) return;
+      var el = e.target.closest && e.target.closest(RIPPLE);
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      ripple(el, r.left + r.width / 2, r.top + r.height / 2);
+    });
+  }
 
   /* ---- Where readers came from ---------------------------------------
 
