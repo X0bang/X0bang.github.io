@@ -22,11 +22,8 @@ showEpigraph: "Show the epigraph"
 social_github: "GitHub"
 social_email: "Email"
 social_cv: "CV"
-# The language switch, and the note shown after the page has followed the
-# browser's language on its own.
+# The language switch. The site is served in English; this is the only way
+# to the Chinese version.
 langSwitchTo: "中文"
 langSwitchLabel: "阅读中文版"
-langAutoNote: "Switched to English to match your browser."
-langAutoUndo: "切换到中文"
-langAutoClose: "Dismiss"
 footerBuilt: "Built with {{ .Hugo }}, hosted on {{ .Pages }}."

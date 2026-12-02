@@ -1,9 +1,8 @@
 {{- /*
   The link to the other language, last in the main navigation. It goes to
   this page's translation when there is one, and otherwise to the other
-  language's home — the project pages are English only. A click is stored as
-  the visitor's choice (see lang-auto.html), so the page never switches back
-  against it.
+  language's home — the project pages are English only. The site is served in
+  English; this link is the only thing that changes that.
 */ -}}
 {{- $here := site.Language.Lang -}}
 {{- $other := cond (eq $here "en") "zh" "en" -}}
@@ -14,5 +13,5 @@
 {{- end -}}
 {{- with $href -}}
 <a class="page-link lang-switch" href="{{ . }}" hreflang="{{ $other }}" lang="{{ $other }}"
-  data-lang="{{ $other }}" aria-label="{{ i18n "langSwitchLabel" }}">{{ i18n "langSwitchTo" }}</a>
+  aria-label="{{ i18n "langSwitchLabel" }}">{{ i18n "langSwitchTo" }}</a>
 {{- end -}}
