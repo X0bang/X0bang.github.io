@@ -7,10 +7,10 @@ selected: true
 venue: "iGEM 2026"
 venueLogo: "images/logos/igem.svg"
 status: "Gold Medal"
-# A still goes in assets/images/projects/igem-nest/ and `thumb` names it;
-# a clip goes in static/ under the same path and wants a `thumbPoster` still.
-# thumbPoster: "images/projects/igem-nest/poster.jpg"
-# thumb: "images/projects/igem-nest/<file>.png"
+# Animated thumb, so it lives in static/ (the asset pipeline would flatten it);
+# `-hero`/`-hero-poster` siblings are picked up for the banner at the top.
+thumbPoster: "images/projects/igem-nest/magnetic-assembly-poster.webp"
+thumb: "images/projects/igem-nest/magnetic-assembly.webp"
 authors: "Dry Lab Lead, ZJU-China"
 tags: ["igem", "molecular dynamics", "protein engineering", "synthetic biology"]
 links:
@@ -20,55 +20,171 @@ links:
     url: "https://teams.igem.org/6102"
   - name: "Code"
     url: "https://gitlab.igem.org/2026/zju-china"
-summary: "A coarse-grained model of an injectable SELP scaffold that predicted its compressive modulus to within 0.51% of the measured value, and a PyRosetta ensemble screen for the ligase that assembles it."
+summary: "A coarse-grained model of an injectable protein hydrogel that predicted a held-out construct's stiffness to within 0.51% of the measured value, plus a PyRosetta ensemble design for the ligase that plugs functional modules into it."
 draft: false
 ---
 
 ## Background
 
-Cartilage does not heal. A defect that reaches the bone fills with fibrocartilage, which is
-mechanically wrong for the joint it sits in, and the usual repair materials are either too
-soft to bear load or too stiff to be injected through a needle.
+Cartilage has no blood supply and few cells to rebuild it, so a defect that reaches the
+bone tends to fill with repair tissue that is mechanically wrong for the joint it sits in.
+The materials offered as a replacement face a standing conflict: stiff enough to carry load
+usually means too stiff to push through a needle.
 
-NEST is ZJU-China's entry for iGEM 2026: an injectable hydrogel of silk-elastin-like
-protein (SELP), crosslinked in place by an engineered ligase, so that the scaffold is
-liquid in the syringe and load-bearing in the joint. The whole design rests on a number
-that is hard to guess — how stiff the network ends up once it has set.
+*NEST* was ZJU-China's entry to **iGEM 2026** — the International Genetically Engineered
+Machine competition, judged each year at the Grand Jamboree in Paris. It is an injectable
+silk-elastin-like protein (SELP) hydrogel that is liquid in the syringe and sets inside the
+joint under blue light, through Ru/SPS photochemistry that bonds tyrosine to tyrosine. A
+separate SnoopTag2–DogTag peptide interface lets functional modules be plugged into that
+scaffold without redesigning it, so one material can be configured for different injuries
+rather than reformulated for each.
 
-I owned the dry-lab stack: the modelling that had to predict that number before the wet lab
-spent months making the material, and the protein design that made the crosslinking
-chemistry work.
+{{< figure src="images/projects/igem-nest/project-overview.png"
+  caption="The route end to end: scaffold and functional peptides expressed separately in *E. coli*, joined through the ligation interface, then injected, aligned and set under blue light in the joint." >}}
 
-## Predicting the modulus before it was measured
+The scaffold comes in variants named **2KY-N**, where *N* is how many times the
+elastin–adhesion–silk block repeats. More repeats means more crosslinkable tyrosines and a
+stiffer gel. How much stiffer is the number the whole design rests on, and it is the
+expensive one to find out: each variant costs months of expression and purification before
+it can be put under a load cell.
 
-A hydrogel's stiffness comes from its crosslink network, not from its chemistry alone, so
-the model has to represent the network. The scaffold was built as a coarse-grained system,
-crosslinked according to the ligase's own reaction geometry, and then compressed *in
-silico* — the same measurement the wet lab would later run on an actual gel.
+{{< figure src="images/projects/igem-nest/selp-architecture.png"
+  caption="One repeat of the scaffold: an elastin domain for extensibility, an RGD adhesion motif, and a silk block that stacks into β-sheets. Tyrosines in the elastin domain are what the blue light crosslinks." >}}
 
-Three independent replicates gave a mean compressive modulus of **53.05 kPa**. The wet lab
-measured **53.32 kPa**, a **0.51% error**.
+I ran the dry lab — the modelling that had to produce that number ahead of the bench, and
+the protein design behind the ligation chemistry.
 
-That agreement is the result worth reporting, and it is worth being careful about what it
-means. One number matching to three significant figures is not a validated force field: it
-is one prediction, of one property, on one material, and the replicates agree with each
-other more tightly than a different scaffold composition would. What it does establish is
-that the crosslink-network model was built on the right abstraction — that the coarse
-graining kept whatever actually sets the stiffness.
+## Predicting the modulus of a construct the model was never fitted to
+
+{{< figure src="images/projects/igem-nest/modelling-workflow.png"
+  caption="The modelling route, from a single stretched chain to a compressive modulus." >}}
+
+The pipeline starts at the sequence. Extended single chains were built in ChimeraX and
+sampled in NAMD with CHARMM36m and implicit solvent, using TIGER2 enhanced sampling across
+four replicas spanning 280–400 K at 100 ns each. Representative conformations were taken by
+clustering the end of the 280 K trajectory on Cα RMSD at a 6 Å cutoff, then coarse-grained
+to Martini 3 with martinize2 — 579 beads per chain for 2KY-5 and 964 for 2KY-10 — and
+packed into hydrated multi-chain boxes at roughly 100 mg/mL, the concentration the wet lab
+actually gels.
+
+Crosslinks were then written in explicitly, as harmonic bonds between tyrosine beads
+(*r*₀ = 0.35 nm, *k* = 4000 kJ mol⁻¹ nm⁻²), with candidate pairs drawn together beforehand by
+a flat-bottom potential. The first networks that came out of this were wrong in an
+instructive way: chains clustered locally, the connectivity wrapped through the periodic
+boundary, and some chains ended up attached to nothing. Counting crosslinks would not have
+caught any of it. Connections between different chain clusters were prioritised from then
+on, and the connectivity re-checked each time.
+
+{{< figure src="images/projects/igem-nest/crosslinked-networks.png"
+  caption="Final crosslinked configurations at 4 ns, three independent runs per system. The permanent-link count is printed on each panel." >}}
+
+{{< figure src="images/projects/igem-nest/network-qc.png"
+  caption="Run quality over the 2–4 ns sampling window: temperature, concentration, and the distribution of tyrosine crosslink distances. Mean concentrations held between 100.017 and 100.066 mg/mL." >}}
+
+### The stiffness would not settle
+
+Reading the modulus straight off a deformed MD box did not work. The stiffness drifted with
+time and did not converge, and running longer did not fix it — the signal was being
+swamped by the box's own relaxation rather than by anything about the network.
+
+So the measurement changed. Each MD endpoint was frozen into a static elastic network:
+permanent crosslinks kept, plus effective springs for interchain bead pairs within 0.6 nm,
+which stand in for the noncovalent contacts holding the gel together between crosslinks.
+That network was then compressed by an infinitesimal axial strain, with chains free to
+translate and rotate and the other five strain components free to relax, and the tangent
+modulus read off the curvature of the energy — computed directly by SVD and a Schur
+complement, with no dynamics left to drift.
+
+### Calibration, and what was held back
+
+The raw moduli did not match the bench. A single affine correction — one shared scaling
+factor and one offset, *E* = 1.895 *E*₀ + 19.793 kPa — was fitted to the measured values of
+2KY-5 and 2KY-10, and brought both within 5%.
+
+That is a fit, not a prediction, which is why 2KY-16 was kept out of it. Applying the same
+pipeline and the same two calibration constants to a construct that had contributed nothing
+to them gave 52.41, 51.03 and 55.71 kPa across three runs, a mean of **53.05 kPa**, against
+a measured **53.32 kPa** — a **0.51% error**.
+
+{{< figure src="images/projects/igem-nest/modulus-calibration-validation.png"
+  caption="**a**, the calibration set — corrected moduli for three runs of each system, diamonds marking the wet-lab measurement. **b**, the held-out test: 2KY-16, predicted against the measurement it was never fitted to (dashed)." >}}
+
+Worth saying plainly what that does and does not show. The three runs spread from 51 to
+56 kPa, so the agreement belongs to the mean and not to any single replicate, and three
+significant figures of it is partly luck. It is one property, one chemistry, one held-out
+construct, behind a two-parameter correction whose physical meaning is unclear. What it does
+support is the part that was in question: the correction stayed fixed while the repeat
+number changed, so the composition dependence is coming from the coarse-grained crosslink
+network rather than from the calibration.
 
 ## Engineering the ligase
 
-SELP chains are joined by SnoopLigase, which has a known problem: it binds its own product,
-so turnover is slow and the catalyst is effectively consumed by the reaction it runs.
+SnoopLigase2 forms the isopeptide bond between SnoopTag2 and DogTag — the interface the
+whole modular design depends on. It also binds its own product tightly, so the ligase is
+slow to let go and is effectively consumed by the reaction it catalyses.
 
-Weakening product binding without breaking the catalytic site is exactly the kind of design
-a single crystal structure answers badly, because one conformation says nothing about how
-the pocket moves. Mutations were therefore screened across a **20-model PyRosetta FastRelax
-ensemble** rather than against one structure, and scored on the difference in binding
-energy across the whole ensemble. The candidates that survived are those that destabilise
-the product in most conformations, not just in the one the crystal happened to catch.
+{{< figure src="images/projects/igem-nest/ligation-interface.png"
+  caption="What the interface buys: one tag pair, inserted at a terminus, at both ends, or between domains, and any module carrying the partner tag can be plugged in." >}}
+
+Finishing the reaction and releasing the product are two different problems, and they were
+treated separately: hold the free enzyme together, then weaken the product interface
+without touching catalysis.
+
+One crystal structure answers this badly, because a single conformation says nothing about
+how a pocket moves. Everything was therefore scored across a **20-model PyRosetta FastRelax
+ensemble** built from a 104-residue core on the RrgA template, with every mutant run against
+a matched control.
+
+**Stability.** Five loop positions were chosen for proline substitution on backbone
+dihedrals, secondary structure, exposure, and distance from the active site. A771P and E785P
+survived and were combined: across three starting conformations and 30 comparison quartets,
+the double mutant beat its control **every time**, with a median gain of about 9.24 REU, and
+adding E785P to A771P helped in 25 of the 30. A product-state model carrying the K742–N854
+isopeptide bond was then built as a check on that result, scoring whether the linkage and
+the geometry around E803 survived the stabilising mutations before anything moved on.
+
+{{< figure src="images/projects/igem-nest/ligase-stability-sites.png" width="400px"
+  caption="The five loop positions screened for proline substitution, on the parental model." >}}
+
+**Turnover.** A per-residue scan of the core across 20 product models gave six interface
+positions and twelve substitutions, each scored on two numbers at once: how much the
+product interface weakened, and how much stability was paid for it. **E827Q** came out
+ahead — it loosened the product interface by a median of 1.386 REU and cost nothing to do
+it, scoring 0.138 REU *better* than its control in the unbound state. The mechanism is
+visible in the structure: the salt bridge to K734 is 2.80 Å in the control,
+and 5.87 Å once the glutamate becomes a glutamine.
+
+{{< figure src="images/projects/igem-nest/ligase-e827-comparison.png"
+  caption="The contact that holds the product, before and after. **a**, K734 NZ to E827 OE2, 2.80 Å. **b**, the same view with E827Q — 5.87 Å, and the salt bridge is gone." >}}
+
+{{< figure src="images/projects/igem-nest/ligase-zju.png" width="440px"
+  caption="SnoopLigase2-ZJU, carrying A771P, E785P and E827Q." >}}
+
+The result is **SnoopLigase2-ZJU**, carrying A771P, E785P and E827Q. It is a computational
+design: at the close of the competition the wet-lab test of whether it actually turns over
+faster was still running, so what the ensemble supports is a ranked set of candidates worth
+that test, not a measured improvement.
+
+## Anisotropy under a magnetic field
+
+One of the plug-in modules aligns magnetic nanoparticles in the gel before it sets, so that
+the set material is anisotropic in the way cartilage is. Once those particles are in, a
+protein network in water is no longer the right description, and the molecular models are
+the wrong size of object anyway — the moduli that matter are averages over a millimetre-scale
+sample, under a field that is not uniform across it.
+
+That part was lifted to a four-phase poroelastic continuum: aligned fibres, bound and free
+Fe₃O₄, network and pore water, with Langevin magnetisation and pore pressure. It does not
+replace the MD; it takes its outputs — chain conformations, crosslink endpoints, local
+moduli — and coarse-grains them upward to the scale a sample is actually measured at.
+
+{{< figure src="images/projects/igem-nest/magnetic-local-modulus.png" width="480px"
+  caption="Local axial Young's modulus through the sample, from the four-phase model." >}}
 
 ## Outcome
 
 ZJU-China took a **Gold Medal** at the iGEM 2026 Grand Jamboree in Paris, and NEST was
 nominated for **Best Biomanufacturing Project** and **Best Entrepreneurship**.
+
+{{< figure src="images/projects/igem-nest/guide-bird.png" width="170px"
+  caption="The [team wiki](https://2026.igem.wiki/zju-china/)'s guide bird." >}}

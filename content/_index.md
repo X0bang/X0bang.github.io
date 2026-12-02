@@ -32,8 +32,10 @@ Dr. Emma Petley in the labs of [Prof. Matt Call](https://www.wehi.edu.au/researc
 costimulatory receptor rebuilt into its native trimeric form makes T cells activate better.
 
 I was Technical Lead of ZJU-China's iGEM 2025 team, [LumaManta](https://2025.igem.wiki/zju-china/)
-(Silver), and ran the dry lab for [NEST](https://2026.igem.wiki/zju-china/), which took Gold
-in 2026.
+(Silver), and ran the dry lab for [NEST](/projects/igem-nest/) (Gold, 2026) — an injectable
+protein hydrogel for cartilage repair, where a coarse-grained model of the crosslinked
+network predicted a new variant's stiffness to within 0.51% of the value the wet lab went on
+to measure.
 
 This autumn I am spending a semester at the Chinese University of Hong Kong on the IASP
 exchange.
