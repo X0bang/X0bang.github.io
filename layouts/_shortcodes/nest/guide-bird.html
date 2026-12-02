@@ -1,0 +1,42 @@
+{{- /*
+  The guide bird the team drew for the 2026 wiki, set loose on this page.
+
+    {{< nest/guide-bird >}}
+
+  Placed once, anywhere. It renders nothing where it sits: the markup is a
+  set of frames parked with `hidden`, which nest.js reads before building a
+  perch at the end of every heading and a bird to move between them.
+
+  Reads from the page's front matter:
+
+    guideBird        a map of {fly1, fly2, perch, nest, top}, each relative to
+                     ./assets — two frames of flight, one perched, the nest it
+                     ends in, and the drawing that replaces the back-to-top
+                     arrow on this page
+    guideBirdCredit  the attribution; the wiki art is CC BY 4.0, so a page
+                     that flies someone else's bird says whose it is
+
+  Without the script this is inert and invisible, which is the right failure:
+  the prose never refers to the bird, so nothing is lost by its absence.
+*/ -}}
+{{- with .Page.Params.guideBird }}
+  {{- $frames := dict -}}
+  {{- range $k, $v := . -}}
+    {{- with resources.Get $v -}}
+      {{- $i := . -}}
+      {{- if gt $i.Width 220 }}{{ $i = $i.Resize "220x" }}{{ end -}}
+      {{- $frames = merge $frames (dict $k ($i.Process "webp q86").RelPermalink) -}}
+    {{- end -}}
+  {{- end }}
+<div
+  class="nest-bird-src"
+  hidden
+  data-nest-bird
+  data-fly1="{{ index $frames "fly1" }}"
+  data-fly2="{{ index $frames "fly2" }}"
+  data-perch="{{ index $frames "perch" }}"
+  data-nest="{{ index $frames "nest" }}"
+  data-top="{{ index $frames "top" }}"
+  {{ with $.Page.Params.guideBirdCredit }}data-credit="{{ . | plainify }}"{{ end }}
+></div>
+{{- end -}}

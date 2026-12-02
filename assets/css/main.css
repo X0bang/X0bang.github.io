@@ -2301,98 +2301,6 @@ button {
   }
 }
 
-/* --------------------------------------------------------------------------
-   9. Entry lists (talks / collaborators / service)
-   -------------------------------------------------------------------------- */
-
-.talks-body,
-.honors-body,
-.service-body,
-.collab-body {
-  margin-top: 18px;
-  border-top: 1px solid var(--line-soft);
-}
-
-
-
-
-.entry {
-  display: flex;
-  gap: 14px;
-  align-items: baseline;
-  padding: 7px 10px;
-  margin: 0 -10px;
-  border-radius: 8px;
-  transition: background-color 0.2s ease;
-}
-
-.entry:hover {
-  background-color: rgba(20, 23, 28, 0.045);
-}
-
-[data-theme="dark"] .entry:hover {
-  background-color: rgba(255, 255, 255, 0.055);
-}
-
-.entry-date {
-  flex: 0 0 92px;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  color: var(--subtle);
-  white-space: nowrap;
-}
-
-.entry-title {
-  display: block;
-  color: var(--ink);
-  font-weight: 600;
-  font-size: 0.98rem;
-}
-
-/* Awarding-body marks, in full colour. An award with several awarding bodies
-   shows one mark per body, on their own row above the title. */
-.entry-logos {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 6px;
-}
-
-.entry-logo {
-  height: 24px;
-  width: auto;
-  max-width: 110px;
-  object-fit: contain;
-  transition: transform 0.15s ease;
-}
-
-/* Opt-in per entry (honors.yml: logoSize: lg). */
-.entry-logos.is-lg .entry-logo {
-  height: 31px;
-  max-width: 143px;
-}
-
-.entry:hover .entry-logo {
-  transform: scale(1.04);
-}
-
-/* Where an award was handed over. Quieter than the citation above it, and
-   marked with a pin so it reads as a place at a glance. */
-.entry-place,
-.cv-place {
-  /* Font inherited on purpose: the place and the event beside it are one
-     sentence, and setting the first half in mono made it read as a label
-     stuck to the front of the line rather than part of it. */
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  vertical-align: baseline;
-}
-
 /* ---- The sea: a swimmer that lights the scene ---------------------------
 
    LumaManta's own idea, made literal: a manta that carries light, and what it
@@ -2662,6 +2570,98 @@ button {
 }
 
 
+/* --------------------------------------------------------------------------
+   9. Entry lists (talks / collaborators / service)
+   -------------------------------------------------------------------------- */
+
+.talks-body,
+.honors-body,
+.service-body,
+.collab-body {
+  margin-top: 18px;
+  border-top: 1px solid var(--line-soft);
+}
+
+
+
+
+.entry {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 7px 10px;
+  margin: 0 -10px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.entry:hover {
+  background-color: rgba(20, 23, 28, 0.045);
+}
+
+[data-theme="dark"] .entry:hover {
+  background-color: rgba(255, 255, 255, 0.055);
+}
+
+.entry-date {
+  flex: 0 0 92px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--subtle);
+  white-space: nowrap;
+}
+
+.entry-title {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+/* Awarding-body marks, in full colour. An award with several awarding bodies
+   shows one mark per body, on their own row above the title. */
+.entry-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.entry-logo {
+  height: 24px;
+  width: auto;
+  max-width: 110px;
+  object-fit: contain;
+  transition: transform 0.15s ease;
+}
+
+/* Opt-in per entry (honors.yml: logoSize: lg). */
+.entry-logos.is-lg .entry-logo {
+  height: 31px;
+  max-width: 143px;
+}
+
+.entry:hover .entry-logo {
+  transform: scale(1.04);
+}
+
+/* Where an award was handed over. Quieter than the citation above it, and
+   marked with a pin so it reads as a place at a glance. */
+.entry-place,
+.cv-place {
+  /* Font inherited on purpose: the place and the event beside it are one
+     sentence, and setting the first half in mono made it read as a label
+     stuck to the front of the line rather than part of it. */
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: baseline;
+}
+
 .entry-place .icon,
 .cv-place .icon {
   width: 13px;
@@ -2877,13 +2877,25 @@ button {
   margin: 1.6em auto;
 }
 
-.fig img {
+/* A clip in a figure is framed like the stills around it. Without the width
+   a <video> takes its intrinsic size and pushes the page sideways on a
+   phone, which is how it was first found. */
+.fig img,
+.fig video {
   display: block;
   width: 100%;
   height: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--card);
+}
+
+/* An embedded player has no intrinsic size to hand the box, so the ratio is
+   stated here. Left alone an iframe falls back to 150px tall and the film
+   plays in a slot. */
+.fig-embed iframe {
+  aspect-ratio: 16 / 9;
+  height: auto;
 }
 
 .fig-narrow img {
@@ -3996,8 +4008,13 @@ button {
     display: none;
   }
 
-  .card-mascot {
+  .card-mascot,
+  .card-sea {
     display: none;
+  }
+
+  .sea-cast img {
+    animation: none !important;
   }
 
   *,
@@ -4026,8 +4043,7 @@ button {
   .fx-meteors,
   .dot-field,
   .cursor,
-  .card-mascot,
-  .card-sea {
+  .card-mascot {
     display: none !important;
   }
 
@@ -4042,7 +4058,3 @@ button {
     display: none !important;
   }
 }
-  .sea-cast img {
-    animation: none !important;
-  }
-

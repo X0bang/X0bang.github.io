@@ -1,0 +1,58 @@
+{{- /*
+  A figure whose picture runs once, the way the wiki's module cards do.
+
+    {{< nest/anim-figure
+      poster="images/projects/igem-nest/magnetic-assembly-poster.webp"
+      anim="images/projects/igem-nest/magnetic-assembly.webp"
+      ms="4100"
+      props="images/projects/igem-nest/prop-flask.png,images/projects/igem-nest/prop-vial.png"
+      caption="What it shows" >}}
+
+  The poster is the animation's *last* frame, which is what makes a single
+  pass read as something that happened: the figure sits at the finished
+  state, runs when it is scrolled to, and settles back onto the same frame. A
+  loop that never stops is a fidget, and a reader studying the panel beneath
+  it cannot.
+
+  `ms` is how long one pass takes. `props` are the small drawings that float
+  at the edges — decoration, and marked as such.
+
+  Animated sources live under static/, since the asset pipeline flattens them
+  to one frame; the poster and the props are ordinary images and go through
+  it as usual.
+*/ -}}
+{{- $poster := .Get "poster" -}}
+{{- $posterSrc := partial "static-url.html" $poster -}}
+{{- with resources.Get $poster -}}
+  {{- $i := . -}}
+  {{- if gt $i.Width 1440 }}{{ $i = $i.Resize "1440x" }}{{ end -}}
+  {{- $posterSrc = ($i.Process "webp q82").RelPermalink -}}
+{{- end -}}
+
+<figure class="fig nest-anim">
+  <span class="nest-anim-stage">
+    <img
+      src="{{ $posterSrc }}"
+      data-anim="{{ partial "static-url.html" (.Get "anim") }}"
+      data-anim-ms="{{ .Get "ms" | default "4000" }}"
+      data-anim-poster="{{ $posterSrc }}"
+      alt="{{ .Get "alt" | default (.Get "caption") }}"
+      loading="lazy"
+    />
+    {{- with .Get "props" -}}
+      {{- range $n, $p := split . "," -}}
+        {{- with resources.Get (trim $p " ") -}}
+          {{- $pi := (.Resize "160x").Process "webp q82" -}}
+          <img
+            class="nest-prop nest-prop--{{ add $n 1 }}"
+            src="{{ $pi.RelPermalink }}"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+          />
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  </span>
+  {{ with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

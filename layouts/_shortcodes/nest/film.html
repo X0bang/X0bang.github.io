@@ -1,0 +1,50 @@
+{{- /*
+  The team's promotion film, from iGEM's own video server.
+
+    {{< nest/film id="6626b25e-…" kicker="Project promotion · 2:03"
+      name="NEST — A home for cartilage"
+      poster="images/projects/igem-nest/magnetic-assembly-poster.webp"
+      bird="images/projects/igem-nest/bird-fly-a.png" >}}
+
+  Nothing is fetched from video.igem.org until the reader asks for it: what
+  the page carries is a still of its own and a link to the film's page, and
+  nest.js turns a click on it into the player itself, playing, in place.
+  Without the script the link simply goes to iGEM.
+
+  The bird is the play button, since it is already the thing leading the
+  reader down this page.
+*/ -}}
+{{- $id := .Get "id" -}}
+{{- $name := .Get "name" -}}
+{{- $poster := partial "static-url.html" (.Get "poster") -}}
+{{- with resources.Get (.Get "poster") -}}
+  {{- $poster = ((.Resize "1120x").Process "webp q80").RelPermalink -}}
+{{- end -}}
+{{- $bird := "" -}}
+{{- with resources.Get (.Get "bird") -}}
+  {{- $bird = ((.Resize "200x").Process "webp q86").RelPermalink -}}
+{{- end -}}
+
+<figure class="nest-film">
+  <a
+    class="nest-film-poster"
+    href="https://video.igem.org/w/{{ $id }}"
+    rel="noopener"
+    data-embed="https://video.igem.org/videos/embed/{{ $id }}?autoplay=1&amp;title=0&amp;warningTitle=0&amp;peertubeLink=0"
+    data-title="ZJU-China 2026: {{ $name }} — project promotion video"
+    aria-label="Play the ZJU-China 2026 promotion film on iGEM's video server"
+  >
+    <img src="{{ $poster }}" alt="" loading="lazy" />
+    {{ with $bird }}
+      <img class="nest-film-bird" src="{{ . }}" alt="" aria-hidden="true" loading="lazy" />
+    {{ end }}
+    <span class="nest-film-label" aria-hidden="true">
+      <span class="nest-film-kicker">{{ .Get "kicker" }}</span>
+      <span class="nest-film-name">{{ $name }}</span>
+    </span>
+  </a>
+  <figcaption>
+    ZJU-China 2026, on
+    <a href="https://video.igem.org/w/{{ $id }}" rel="noopener">video.igem.org</a>. CC BY.
+  </figcaption>
+</figure>

@@ -1,0 +1,286 @@
+/* ==========================================================================
+   NEST — the project page's set pieces
+   Loaded only on that page (front matter `pageAssets: nest`). The team drew a
+   guide bird for the ZJU-China 2026 wiki and sent it down the page ahead of
+   the reader; this keeps the bird and the habit, at this site's volume.
+   ========================================================================== */
+
+/* ---- 1. The guide bird --------------------------------------------------- */
+
+/* The bird perches on the section being read and flies down to the next one
+   when the reader gets there. At the last heading there is a nest.
+
+   It does not ride the pointer, although the wiki's does: this site draws its
+   own cursor, a dot and a trailing ring, and a bird chasing those made three
+   things following the mouse at once. */
+
+.page {
+  position: relative;
+}
+
+/* A zero-width marker at the end of the heading. The drawing hangs off it and
+   is out of flow, so a heading is laid out identically whether the bird is on
+   it or four sections away — an earlier version reserved a slot in the line
+   and left a hole beside every heading the bird was not on. */
+.nest-perch {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 1em;
+  vertical-align: baseline;
+  pointer-events: none;
+}
+
+.nest-perch img {
+  display: block;
+  position: absolute;
+  left: 14px;
+  bottom: -0.3em;
+  width: 38px;
+  max-width: none;
+  height: auto;
+  visibility: hidden;
+  user-select: none;
+}
+
+.nest-perch.is-landed > img {
+  visibility: visible;
+}
+
+/* The nest stays whether or not the bird is home: it is where the bird is
+   going, and saying so is half the point of it. */
+.nest-perch--nest .nest-nest-art {
+  visibility: visible;
+  width: 48px;
+  left: 12px;
+  bottom: -0.42em;
+  z-index: 1;
+}
+
+.nest-perch--nest > img:not(.nest-nest-art) {
+  width: 34px;
+  left: 19px;
+  bottom: -0.1em;
+  z-index: 2;
+}
+
+/* The one in flight. Fixed, because while it is travelling it belongs to the
+   viewport rather than to the document. */
+.nest-flier {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 38px;
+  z-index: 60;
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform;
+}
+
+.nest-flier img {
+  display: none;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.nest-flier img.is-on {
+  display: block;
+}
+
+/* The back-to-top arrow becomes the bird carrying one — the drawing the team
+   made for exactly this button. */
+.has-nest-bird .back-to-top {
+  font-size: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.has-nest-bird .back-to-top::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 44px;
+  background: var(--nest-top-bird) center / contain no-repeat;
+  transition: transform 0.25s var(--ease);
+}
+
+.has-nest-bird .back-to-top:hover::before {
+  transform: translateY(-3px);
+}
+
+/* ---- 2. A figure that plays once ----------------------------------------- */
+
+/* The wiki runs its module animations a single time and leaves them at the
+   end. This does the same: the poster is the last frame, so the figure rests
+   at the finished state, runs when it is scrolled to, and comes back to where
+   it started. A panel looping under a caption cannot be read.
+
+   The props are the small drawings that float at the corners of the wiki's
+   module cards. They sit outside the picture, which is why the stage is a
+   positioning context and the figure is allowed to overflow. */
+
+.nest-anim .nest-anim-stage {
+  display: block;
+  position: relative;
+}
+
+.nest-anim .nest-prop {
+  position: absolute;
+  width: 54px;
+  height: auto;
+  border: 0;
+  background: none;
+  border-radius: 0;
+  pointer-events: none;
+  opacity: 0.9;
+  animation: nest-prop-bob 6.5s ease-in-out infinite;
+}
+
+.nest-anim .nest-prop--1 {
+  left: -34px;
+  bottom: 6%;
+  animation-delay: -1.2s;
+}
+
+.nest-anim .nest-prop--2 {
+  right: -30px;
+  top: 8%;
+  width: 44px;
+  animation-delay: -3.4s;
+}
+
+@keyframes nest-prop-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+
+/* ---- 3. The promotion film ----------------------------------------------- */
+
+/* Nothing is fetched from video.igem.org until the reader asks: the page
+   carries a poster of its own and a link to the film's page, and nest.js
+   turns a click into the player, in place. Without the script the link simply
+   goes to iGEM. */
+
+.nest-film {
+  margin: 1.6em auto;
+  max-width: 720px;
+}
+
+.nest-film-poster {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  aspect-ratio: 16 / 9;
+  text-decoration: none;
+  color: #fff;
+}
+
+/* The still is the scaffold drawing, which is pale: it stays at full
+   strength and the label below brings its own darkness. */
+.nest-film-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.nest-film-poster:hover img {
+  transform: scale(1.03);
+}
+
+/* The bird is the play button: it is already the thing that leads the reader
+   through this page. */
+.nest-film-poster .nest-film-bird {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 84px;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.45));
+  transition: transform 0.35s var(--ease);
+}
+
+.nest-film-poster:hover .nest-film-bird {
+  transform: translate(-50%, -50%) scale(1.08) rotate(-4deg);
+}
+
+.nest-film-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 44px 22px 16px;
+  background: linear-gradient(transparent, rgba(6, 12, 26, 0.86));
+  text-align: center;
+}
+
+.nest-film-kicker {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.82;
+}
+
+.nest-film-name {
+  display: block;
+  margin-top: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.nest-film-frame iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.nest-film figcaption {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--subtle);
+}
+
+/* ---- Narrow screens and still pages -------------------------------------- */
+
+/* No room beside the column for a floating drawing, and one sitting on the
+   prose is worse than none. */
+@media (max-width: 860px) {
+  .nest-anim .nest-prop {
+    display: none;
+  }
+}
+
+/* Reduced motion keeps the bird and drops the flying: it is simply shown on
+   the heading being read, and the props hold still. */
+@media (prefers-reduced-motion: reduce) {
+  .nest-flier {
+    display: none;
+  }
+
+  .nest-anim .nest-prop {
+    animation: none;
+  }
+
+  .nest-film-poster img,
+  .nest-film-bird {
+    transition: none;
+  }
+}

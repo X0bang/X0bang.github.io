@@ -11,15 +11,19 @@ status: "Gold Medal"
 # `-hero`/`-hero-poster` siblings are picked up for the banner at the top.
 thumbPoster: "images/projects/igem-nest/nest-return-poster.webp"
 thumb: "images/projects/igem-nest/nest-return.webp"
-# The team's own drawings, placed in the page with {{< mascots >}}.
-mascots:
-  - src: "images/projects/igem-nest/mascot-flying.png"
-    alt: "The team's guide bird in flight, a round pale-blue bird with its wings raised and a yellow tail."
-  - src: "images/projects/igem-nest/mascot-perched.png"
-    alt: "The same bird perched and facing forward, with pink cheeks and yellow feet."
-  - src: "images/projects/igem-nest/mascot-nest.png"
-    alt: "The end of a long bone drawn as a nest, its cartilage surface forming the cup."
-mascotCredit: "Team mascots from the [ZJU-China 2026 wiki](https://2026.igem.wiki/zju-china/), CC BY 4.0."
+# The wiki's guide bird leans in from the card on the index, and reads the
+# page itself: {{< nest/guide-bird >}} hands these frames to nest.js, which perches
+# it beside whichever section you are on.
+mascotPeek: "images/projects/igem-nest/bird-perch.png"
+guideBird:
+  fly1: "images/projects/igem-nest/bird-fly-a.png"
+  fly2: "images/projects/igem-nest/bird-fly-b.png"
+  perch: "images/projects/igem-nest/bird-perch.png"
+  nest: "images/projects/igem-nest/mascot-nest.png"
+  top: "images/projects/igem-nest/bird-top.png"
+guideBirdCredit: "Guide bird and nest from the ZJU-China 2026 wiki, CC BY 4.0."
+# The page loads css/nest.css and js/nest.js for the bird and the film.
+pageAssets: nest
 authors: "Dry Lab Lead, ZJU-China"
 tags: ["igem", "molecular dynamics", "protein engineering", "synthetic biology"]
 links:
@@ -32,6 +36,8 @@ links:
 summary: "A coarse-grained model of an injectable protein hydrogel that predicted a held-out construct's stiffness to within 0.51% of the measured value, plus a PyRosetta ensemble design for the ligase that plugs functional modules into it."
 draft: false
 ---
+
+{{< nest/guide-bird >}}
 
 ## Background
 
@@ -62,6 +68,12 @@ it can be put under a load cell.
 
 I ran the dry lab — the modelling that had to produce that number ahead of the bench, and
 the protein design behind the ligation chemistry.
+
+{{< nest/film id="6626b25e-37f5-4fbc-8f49-a9897496b6b0"
+  kicker="Project promotion · 2:03"
+  name="NEST — A home for cartilage"
+  poster="images/projects/igem-nest/magnetic-assembly-poster.webp"
+  bird="images/projects/igem-nest/bird-fly-a.png" >}}
 
 ## Predicting the modulus of a construct the model was never fitted to
 
@@ -180,8 +192,13 @@ that test, not a measured improvement.
 
 ## Anisotropy under a magnetic field
 
-{{< figure src="images/projects/igem-nest/magnetic-assembly.webp"
-  caption="The idea, as the team drew it: scaffold chains carrying magnetic particles, scattered at first, drawn into register once the field is on. A schematic, not a recording — the experimental version is in the wiki's proof-of-concept microscopy." >}}
+{{< nest/anim-figure
+  poster="images/projects/igem-nest/magnetic-assembly-poster.webp"
+  anim="images/projects/igem-nest/magnetic-assembly.webp"
+  ms="4100"
+  props="images/projects/igem-nest/prop-flask.png,images/projects/igem-nest/prop-vial.png"
+  alt="Scaffold chains carrying magnetic particles, scattered at first and then aligned in parallel under a field"
+  caption="The idea, as the team drew it: scaffold chains carrying magnetic particles, scattered at first, drawn into register once the field is on. It runs once as you reach it. A schematic, not a recording — the experimental version is the microscopy in the wiki's proof of concept." >}}
 
 One of the plug-in modules aligns magnetic nanoparticles in the gel before it sets, so that
 the set material is anisotropic in the way cartilage is. Once those particles are in, a
@@ -202,4 +219,6 @@ moduli — and coarse-grains them upward to the scale a sample is actually measu
 ZJU-China took a **Gold Medal** at the iGEM 2026 Grand Jamboree in Paris, and NEST was
 nominated for **Best Biomanufacturing Project** and **Best Entrepreneurship**.
 
-{{< mascots >}}
+The bird that has been reading over your shoulder is the team's, from the
+[NEST wiki](https://2026.igem.wiki/zju-china/), as is the nest it has just
+landed in — a bone end, with the cartilage surface for a cup. CC BY 4.0.
