@@ -61,8 +61,6 @@ What the team set out to build instead:
 
 {{< lumamanta/aims >}}
 
-The team's two-minute promotion video tells the same story from the beginning:
-
 {{< lumamanta/video >}}
 
 ## Method

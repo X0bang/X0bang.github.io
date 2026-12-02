@@ -5,42 +5,30 @@
    own art and its own timings, inside this site's page.
    ========================================================================== */
 
-/* Breaking out of the text column, edge to edge. `clip` rather than
-   `hidden` on the root: it trims the scrollbar's width of overflow without
-   making the root a scroll container, which would undo position: sticky. */
-html:has(.lm-bleed) {
-  overflow-x: clip;
-}
-
-.lm-bleed {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-}
-
 /* ---- 1. The dive --------------------------------------------------------- */
 
+/* The scene is the width of the text, like every other figure here, and is
+   pinned in the middle of the window — not across it — while the scroll that
+   drives it goes by. Its height is 9/16 of the column (56.25cqw). */
 .lm-dive {
   position: relative;
-  height: 400vh;
-  margin-top: 8px;
-  margin-bottom: 56px;
+  height: 300vh;
+  margin: 8px 0 40px;
+  container-type: inline-size;
 }
 
 .lm-dive-stage {
   position: sticky;
-  top: 0;
-  height: 100vh;
+  top: max(12px, calc(50vh - 28.125cqw));
+  aspect-ratio: 16 / 9;
   overflow: hidden;
+  border-radius: var(--radius);
   background: rgb(67, 74, 115);
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .lm-dive-scene {
-  position: relative;
-  width: min(100%, 1400px, 170vh);
-  aspect-ratio: 16 / 9;
+  position: absolute;
+  inset: 0;
 }
 
 .lm-dive-scene img {
@@ -92,7 +80,7 @@ html:has(.lm-bleed) {
   position: absolute;
   left: 50%;
   bottom: 24%;
-  width: clamp(72px, 7vw, 116px);
+  width: 9%;
   height: auto;
   z-index: 10;
   opacity: 0;
@@ -103,12 +91,12 @@ html:has(.lm-bleed) {
 .lm-dive-prompt {
   position: absolute;
   left: 50%;
-  bottom: 13%;
+  bottom: 12%;
   z-index: 11;
   margin: 0;
   color: rgba(255, 255, 255, 0.72);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: clamp(8px, 1.1cqw, 11px);
   font-weight: 600;
   line-height: 1.6;
   letter-spacing: 0.16em;
@@ -133,7 +121,7 @@ html:has(.lm-bleed) {
    can tell the scroll is doing something while the page holds still. */
 .lm-dive-rail {
   position: absolute;
-  right: clamp(14px, 3vw, 36px);
+  right: clamp(10px, 2cqw, 20px);
   top: 50%;
   z-index: 12;
   display: flex;
@@ -160,8 +148,7 @@ html:has(.lm-bleed) {
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 14vh;
-  min-height: 60px;
+  height: 13%;
   z-index: 9;
   display: block;
 }
@@ -169,6 +156,25 @@ html:has(.lm-bleed) {
 .lm-dive-waves .wave-parallax > g:nth-child(1) path { fill: rgba(230, 233, 252, 0.7); }
 .lm-dive-waves .wave-parallax > g:nth-child(2) path { fill: rgba(203, 210, 255, 0.35); }
 .lm-dive-waves .wave-parallax > g:nth-child(3) path { fill: rgb(221, 225, 252); }
+
+/* On a phone the frame is about 200px tall: the prompt would sit on the
+   wordmark, and three screens of scroll is a long time to hold a frame that
+   small. */
+@container (max-width: 520px) {
+  .lm-dive-prompt {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .lm-dive {
+    height: 210vh;
+  }
+
+  .lm-aims {
+    height: 220vh;
+  }
+}
 
 /* ---- 2. The three aims, pinned ------------------------------------------- */
 
@@ -332,7 +338,7 @@ html:has(.lm-bleed) {
 
 .lm-device-frame {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 2;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
@@ -346,54 +352,91 @@ html:has(.lm-bleed) {
   height: 100%;
 }
 
-/* Each module over its bay, at the wiki's own coordinates. */
+/* A button over each bay. At rest it shows nothing — the banner already has
+   the module drawn there — and the first time the figure is seen each bay
+   gives one soft pulse, in turn, to say it can be pointed at. */
 .lm-module {
   position: absolute;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: 14px;
   background: none;
   cursor: pointer;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.8s ease-out, transform 0.8s var(--ease),
-    filter 0.3s ease;
-  transition-delay: calc(var(--i) * 0.2s + 0.2s);
 }
 
-.lm-device.is-in .lm-module {
-  opacity: 1;
-  transform: none;
+.lm-module::before {
+  content: "";
+  position: absolute;
+  inset: 10% 18%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(227, 231, 253) 62%, rgba(227, 231, 253, 0));
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.3s ease, transform 0.4s var(--ease);
+}
+
+.lm-module::after {
+  content: "";
+  position: absolute;
+  inset: 22% 32%;
+  border-radius: 50%;
+  border: 2px solid rgba(146, 137, 208, 0.7);
+  opacity: 0;
+}
+
+.lm-device.is-in .lm-module::after {
+  animation: lm-bay-pulse 1.4s ease-out calc(var(--i) * 0.25s + 0.4s) 1;
+}
+
+@keyframes lm-bay-pulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
 }
 
 .lm-module img {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: transform 0.35s var(--ease);
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.25s ease, transform 0.45s var(--ease), filter 0.3s ease;
+}
+
+/* Lifted: a pool of the frame's own lavender covers the module drawn in the
+   banner, and the module's own loop comes up over it, larger. */
+.lm-module:hover::before,
+.lm-module:focus-visible::before,
+.lm-module.is-playing::before {
+  opacity: 1;
+  transform: scale(1.05);
 }
 
 .lm-module:hover img,
 .lm-module:focus-visible img,
 .lm-module.is-playing img {
-  transform: scale(1.06);
-}
-
-.lm-module:hover,
-.lm-module.is-playing {
-  filter: drop-shadow(0 8px 14px rgba(67, 74, 115, 0.25));
+  opacity: 1;
+  transform: scale(1.22) translateY(-3%);
+  filter: drop-shadow(0 12px 16px rgba(67, 74, 115, 0.3));
 }
 
 .lm-module:focus-visible {
   outline: 2px solid rgb(146, 137, 208);
-  outline-offset: 2px;
+  outline-offset: -4px;
 }
 
-.lm-module-symbiosis  { top: 24%; left: 15.5%; width: 28%; height: 22%; }
-.lm-module-treatment  { top: 26%; left: 56%;   width: 28%; height: 19%; }
-.lm-module-production { top: 59%; left: 15.5%; width: 30%; height: 22%; }
-.lm-module-detection  { top: 62%; left: 56.5%; width: 28%; height: 19%; }
+/* The wiki's bays, in this crop: x = (X - 220) / 1440, y = (Y - 92) / 960. */
+.lm-module-symbiosis  { left: 5.4%;  top: 17.4%; width: 37.4%; height: 24.8%; }
+.lm-module-treatment  { left: 59.4%; top: 19.7%; width: 37.4%; height: 21.4%; }
+.lm-module-production { left: 5.4%;  top: 56.8%; width: 40%;   height: 24.8%; }
+.lm-module-detection  { left: 60.1%; top: 60.2%; width: 37.4%; height: 21.4%; }
 
 /* ---- 5. Numbers that count up --------------------------------------------- */
 
@@ -442,7 +485,7 @@ html:has(.lm-bleed) {
 
   .lm-dive-stage {
     position: relative;
-    height: min(80vh, 56.25vw);
+    top: 0;
   }
 
   .lm-map {
@@ -493,11 +536,6 @@ html:has(.lm-bleed) {
 
   .lm-aims-nav {
     display: none;
-  }
-
-  .lm-module {
-    opacity: 1;
-    transform: none;
   }
 }
 

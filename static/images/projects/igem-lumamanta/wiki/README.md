@@ -8,8 +8,8 @@ the shortcodes under layouts/_shortcodes/lumamanta/ are what use them.
   manta-hero           the manta that swims down through the dive
   aim-1 … aim-3        the three slides pinned under the dive
   satellite-*          the before/after pair, swapped on hover
-  device               the four-module device frame
-  module-*.webp        each module still; -anim is its loop, fetched on hover
+  module-*.webp        each module, transparent; -anim is its loop, fetched on
+                       hover and laid over the bays of ../detection-hero.webp
 
 Kept in static/ rather than assets/: the module loops are animated WebP and
 the pipeline would flatten them, and the SVGs need no processing.

@@ -38,6 +38,7 @@
     var maps = dive.querySelectorAll(".lm-map");
     var rail = dive.querySelectorAll(".lm-dive-rail span");
     var manta = dive.querySelector(".lm-dive-manta");
+    var stage = dive.querySelector(".lm-dive-stage");
     var prompt = dive.querySelector(".lm-dive-prompt");
     var layers = maps.length;
     var cur = { x: -50, y: 0, rot: 180, scale: 1, opacity: 0 };
@@ -90,10 +91,13 @@
       cur.rot = lerp(cur.rot, tgt.rot, k);
       cur.scale = lerp(cur.scale, tgt.scale, k);
       cur.opacity = lerp(cur.opacity, tgt.opacity, k);
+      // The wiki's vertical numbers are in vh of a full-screen stage; here
+      // the stage is the column's height, so one unit is a hundredth of it.
+      var unit = stage.clientHeight / 100;
       var y = cur.y;
       if (Math.abs(tgt.x + 50) < 0.01) y += Math.sin(Date.now() / 1000 * 1.5);
       manta.style.transform =
-        "translateX(" + cur.x.toFixed(2) + "%) translateY(" + y.toFixed(2) + "vh)" +
+        "translateX(" + cur.x.toFixed(2) + "%) translateY(" + (y * unit).toFixed(1) + "px)" +
         " scale(" + cur.scale.toFixed(3) + ") rotate(" + cur.rot.toFixed(2) + "deg)";
       manta.style.opacity = cur.opacity.toFixed(3);
       // The prompt fades in with the manta and goes once the dive is under way.
@@ -160,20 +164,26 @@
 
   /* ---- The device -------------------------------------------------------
 
-     Modules settle into their bays the first time the frame is seen. Each
-     plays its loop while pointed at or focused; a tap toggles it. The loop
-     is fetched the first time it is wanted and kept, so a second hover
-     starts at once. */
+     The first time the figure is seen, the banner swaps its still for the
+     loop of the housing opening up, and each bay pulses once in turn. A
+     module lifts out and plays while pointed at or focused; a tap toggles
+     it. Its loop is fetched the first time it is wanted and kept, so a
+     second hover starts at once. */
 
   var device = document.querySelector(".lm-device");
   if (device) {
-    if (reduced || !("IntersectionObserver" in window)) {
+    var base = device.querySelector(".lm-device-base");
+    var wake = function () {
       device.classList.add("is-in");
+      if (!reduced && base && base.getAttribute("data-anim")) base.src = base.getAttribute("data-anim");
+    };
+    if (!("IntersectionObserver" in window)) {
+      wake();
     } else {
       var seen = new IntersectionObserver(
         function (entries) {
           if (entries[0].isIntersecting) {
-            device.classList.add("is-in");
+            wake();
             seen.disconnect();
           }
         },

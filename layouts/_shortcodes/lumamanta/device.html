@@ -1,16 +1,25 @@
 {{- /*
-  The device as the wiki drew it: a frame with four bays, and in each bay the
-  module that goes there. Each module is a still until it is pointed at or
-  focused, and then plays its own loop — the loops are most of a megabyte
-  each, so none is fetched until it is first asked for. The modules settle
-  into their bays one after another the first time the frame scrolls in.
+  The device, as the team animated it: the manta-shaped housing opening up in
+  the middle of a frame of four bays, each bay holding the module that goes
+  there. That loop is the base — it was the project's banner before this page
+  opened with the dive — and it plays once the figure scrolls in.
+
+  Over each bay is a button. Pointed at, focused or tapped, it lifts that
+  module out of its bay and runs the module's own loop (the wiki's higher-
+  resolution renders, transparent, so they sit straight on the frame). Those
+  loops are most of a megabyte each and none is fetched until first wanted.
+
+  The bays are the wiki's own coordinates, moved into this crop: the banner
+  is the wiki's 1920 x 1080 frame cut to x 220-1660, y 92-1052.
 */ -}}
 {{- $w := "images/projects/igem-lumamanta/wiki/" -}}
+{{- $p := "images/projects/igem-lumamanta/" -}}
 <figure class="lm-device">
   <div class="lm-device-frame">
-    <img class="lm-device-base" src="{{ partial "static-url.html" (printf "%sdevice.svg" $w) }}"
-      alt="The LumaManta device: four modules — symbiosis, treatment, light-controlled production and detection."
-      width="1920" height="1080" loading="lazy" />
+    <img class="lm-device-base" src="{{ partial "static-url.html" (printf "%sdetection-hero-poster.webp" $p) }}"
+      data-anim="{{ partial "static-url.html" (printf "%sdetection-hero.webp" $p) }}"
+      alt="The LumaManta device opening up: a manta-shaped housing in the middle, and around it the four modules it carries — symbiosis, treatment, light-controlled production and detection."
+      width="860" height="573" loading="lazy" />
     {{- range $i, $m := slice
         (dict "id" "symbiosis" "name" "Algal–bacterial symbiosis module")
         (dict "id" "treatment" "name" "Treatment module")
@@ -24,5 +33,5 @@
     </button>
     {{- end }}
   </div>
-  <figcaption><span class="lm-hint lm-hint-hover">Point at</span><span class="lm-hint lm-hint-tap">Tap</span> a module to run it.</figcaption>
+  <figcaption><span class="lm-hint lm-hint-hover">Point at</span><span class="lm-hint lm-hint-tap">Tap</span> a module to lift it out and run it.</figcaption>
 </figure>
