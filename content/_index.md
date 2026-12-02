@@ -4,7 +4,7 @@ title: "Boyue Zhang"
 bioShort: >-
   I am Boyue Zhang (张博越), an undergraduate in Biological Sciences at
   [Zhejiang University](https://www.zju.edu.cn/english/), on the bioinformatics track, and
-  from 2027 an incoming direct-entry Ph.D. student in Biophysics there, working on
+  from 2027 an incoming Ph.D. student in Biophysics there, working on
   physics-grounded machine learning for protein dynamics and design.
 
 
