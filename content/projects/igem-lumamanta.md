@@ -52,12 +52,7 @@ samples and sending them to a lab. An all-in-one device that senses in real time
 solve a harder problem than any single biosensor does: one platform needs to report on
 several different targets without carrying a separate genetic circuit for each.
 
-Remote sensing does part of this already, and the part it cannot do is the reason for
-the project.
-
 {{< lumamanta/before-after >}}
-
-What the team set out to build instead:
 
 {{< lumamanta/aims >}}
 

@@ -172,15 +172,18 @@
   }
 
   .lm-aims {
-    height: 220vh;
+    height: 320vh;
   }
 }
 
 /* ---- 2. The three aims, pinned ------------------------------------------- */
 
+/* About one screen of scroll per slide (the section's height less one
+   window, shared three ways), so each panel holds long enough to read
+   before the next comes up. */
 .lm-aims {
   position: relative;
-  height: 280vh;
+  height: 400vh;
   margin: 36px 0 28px;
   container-type: inline-size;
 }
@@ -203,7 +206,7 @@
   height: 100%;
   opacity: 0;
   transform: translateY(14px) scale(0.985);
-  transition: opacity 0.5s ease-in-out, transform 0.6s var(--ease);
+  transition: opacity 0.8s ease-in-out, transform 0.9s var(--ease);
 }
 
 .lm-aim.is-active {
@@ -304,30 +307,6 @@
 .lm-flip-box:focus-visible {
   outline: 2px solid rgb(146, 137, 208);
   outline-offset: 3px;
-}
-
-.lm-flip figcaption,
-.lm-device figcaption {
-  margin-top: 8px;
-  text-align: center;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: var(--subtle);
-}
-
-.lm-hint-tap {
-  display: none;
-}
-
-@media (hover: none), (pointer: coarse) {
-  .lm-hint-hover {
-    display: none;
-  }
-
-  .lm-hint-tap {
-    display: inline;
-  }
 }
 
 /* ---- 4. The device -------------------------------------------------------- */
