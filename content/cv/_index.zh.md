@@ -6,7 +6,7 @@ description: "张博越的简历 —— 教育背景、科研经历、技能与�
 
 ## 教育背景
 
-{{< cv title="**浙江大学** —— 生物物理学直博生" when="2027 年 9 月 – 2032 年 6 月（预期）" meta="生命科学学院与基础交叉研究院联合培养 · 导师[周如鸿教授](http://iqb.zju.edu.cn/a/rencai/zzjs/2021/1220/75.html)，欧阳颀院士（中国科学院）共同指导" logo="images/logos/zju.svg" >}}
+{{< cv title="**浙江大学** —— 生物物理学直博生" when="2027 年 9 月 – 2032 年 6 月（预期）" meta="生命科学学院与基础交叉研究院联合培养 · 导师[周如鸿教授](http://iqb.zju.edu.cn/a/rencai/zzjs/2021/1220/75.html)" logo="images/logos/zju.svg" >}}
 - **方向**：面向蛋白质动力学与设计的、以物理为基础的机器学习
 {{< /cv >}}
 

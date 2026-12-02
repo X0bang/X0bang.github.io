@@ -6,7 +6,7 @@ description: "Curriculum vitae of Boyue Zhang — education, research experience
 
 ## Education
 
-{{< cv title="**Zhejiang University** — Incoming Direct-Entry Ph.D. in Biophysics" when="Sep 2027 – Jun 2032 (Expected)" meta="Joint doctoral training, School of Life Sciences & Institute of Fundamental and Transdisciplinary Research · Advised by [Prof. Ruhong Zhou](http://iqb.zju.edu.cn/en/a/rencai/zzjs/2021/1220/75.html), co-advised by Prof. Qi Ouyang (Academician, CAS)" logo="images/logos/zju.svg" >}}
+{{< cv title="**Zhejiang University** — Incoming Direct-Entry Ph.D. in Biophysics" when="Sep 2027 – Jun 2032 (Expected)" meta="Joint doctoral training, School of Life Sciences & Institute of Fundamental and Transdisciplinary Research · Advised by [Prof. Ruhong Zhou](http://iqb.zju.edu.cn/en/a/rencai/zzjs/2021/1220/75.html)" logo="images/logos/zju.svg" >}}
 - **Direction:** Physics-grounded machine learning for protein dynamics and design
 {{< /cv >}}
 

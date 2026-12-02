@@ -15,8 +15,7 @@ date: 2026-07-31
 
 From September 2027 I join the joint doctoral programme of the School of Life Sciences and
 the Institute of Fundamental and Transdisciplinary Research at Zhejiang University, advised
-by [Prof. Ruhong Zhou](http://iqb.zju.edu.cn/en/a/rencai/zzjs/2021/1220/75.html) and
-co-advised by Prof. Qi Ouyang (Academician, Chinese Academy of Sciences).
+by [Prof. Ruhong Zhou](http://iqb.zju.edu.cn/en/a/rencai/zzjs/2021/1220/75.html).
 
 At Zhejiang University I work with Dr. Yangwei Jiang in Prof. Zhou's lab on enzyme design —
 we redesigned the rate-limiting enzyme of astaxanthin biosynthesis and confirmed the
