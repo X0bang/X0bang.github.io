@@ -296,7 +296,28 @@ button {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--chrome-dim);
+  position: relative;
   transition: color 0.2s ease;
+}
+
+/* The nav sets its own height with line-height, so the underline is placed
+   from the middle of the box rather than its bottom edge: one offset that
+   holds at both the desktop and the stacked nav height. */
+.page-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(50% - 0.62em);
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s var(--ease);
+}
+
+.page-link:hover::after {
+  transform: scaleX(1);
 }
 
 .page-link:not(:first-child) {
@@ -1562,8 +1583,16 @@ button {
   transition: all 0.15s ease;
 }
 
+/* The selected pill is already a raised card; an unselected one takes the
+   faintest wash of it, so the row reads as three targets rather than one
+   button and two labels. */
 .segmented button:hover {
   color: var(--ink);
+}
+
+.segmented button:hover:not(.active) {
+  background: var(--glow);
+  transform: translateY(-1px);
 }
 
 .segmented button.active {
@@ -1616,6 +1645,16 @@ button {
 
 .list-toggle:hover::after {
   opacity: 1;
+}
+
+/* Collapsed, the chevron points down and dips; expanded it points up and
+   rises — the nudge is in the direction the list is about to move. */
+.list-toggle:hover .chev {
+  transform: translateY(2px);
+}
+
+.list-toggle[aria-expanded="true"]:hover .chev {
+  transform: rotate(180deg) translateY(2px);
 }
 
 .list-toggle .chev {
