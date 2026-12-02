@@ -35,9 +35,11 @@
           data-toggle-target="#timeline .tmline-extra"
           aria-expanded="false"
         >
-          <span class="more-label">Show all {{ len $items }}</span>
-          <span class="less-label">Show less</span>
-          <span class="chev" aria-hidden="true">&#9662;</span>
+          <span class="lt-pill">
+            <span class="more-label">Show all {{ len $items }}</span>
+            <span class="less-label">Show less</span>
+            <span class="chev" aria-hidden="true">&#9662;</span>
+          </span>
         </button>
       {{ end }}
     </div>

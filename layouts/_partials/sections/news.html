@@ -27,9 +27,11 @@
     {{ if gt (len $items) $visible }}
       <button class="list-toggle" id="news-toggle" type="button" aria-expanded="false"
         aria-controls="news">
-        <span class="chev" aria-hidden="true">&#9662;</span>
-        <span class="more-label">Show all {{ len $items }} updates</span>
-        <span class="less-label">Show recent only</span>
+        <span class="lt-pill">
+          <span class="chev" aria-hidden="true">&#9662;</span>
+          <span class="more-label">Show all {{ len $items }} updates</span>
+          <span class="less-label">Show recent only</span>
+        </span>
       </button>
     {{ end }}
   </div>

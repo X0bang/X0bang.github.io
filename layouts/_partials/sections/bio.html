@@ -39,9 +39,11 @@
   {{ if $hasMore }}
     <button class="list-toggle" id="bio-toggle" type="button" aria-expanded="false"
       aria-controls="dashboard">
-      <span class="chev" aria-hidden="true">&#9662;</span>
-      <span class="more-label">{{ i18n "moreAboutMe" }}</span>
-      <span class="less-label">{{ i18n "showLess" }}</span>
+      <span class="lt-pill">
+        <span class="chev" aria-hidden="true">&#9662;</span>
+        <span class="more-label">{{ i18n "moreAboutMe" }}</span>
+        <span class="less-label">{{ i18n "showLess" }}</span>
+      </span>
     </button>
   {{ end }}
 </div>

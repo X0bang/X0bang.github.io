@@ -1615,16 +1615,16 @@ button {
   display: flex;
   width: 100%;
   align-items: center;
-  gap: 8px;
-  padding: 4px 0;
-  margin-top: 8px;
+  gap: 10px;
+  padding: 0;
+  margin-top: 10px;
   cursor: pointer;
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--muted);
+  color: var(--ink);
   transition: color 0.15s ease;
 }
 
@@ -1633,7 +1633,7 @@ button {
   content: "";
   flex: 1 1 auto;
   height: 1px;
-  margin-left: 6px;
+  margin-left: 4px;
   background: linear-gradient(to right, var(--line), transparent);
   opacity: 0.8;
   transition: opacity 0.2s ease;
@@ -1647,19 +1647,43 @@ button {
   opacity: 1;
 }
 
+/* The label sits in a pill, so the row reads as a control and not as a
+   caption set in small caps. The hairline still runs out to the right of
+   it, which is what marks the end of a section's list. */
+.lt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  transition: background 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease, transform 0.2s var(--ease);
+}
+
+.list-toggle:hover .lt-pill {
+  border-color: var(--rule);
+  background: var(--seg-bg);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+
 /* Collapsed, the chevron points down and dips; expanded it points up and
    rises — the nudge is in the direction the list is about to move. */
+.list-toggle .chev {
+  font-size: 10px;
+  color: var(--muted);
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+
 .list-toggle:hover .chev {
+  color: var(--ink);
   transform: translateY(2px);
 }
 
 .list-toggle[aria-expanded="true"]:hover .chev {
   transform: rotate(180deg) translateY(2px);
-}
-
-.list-toggle .chev {
-  font-size: 10px;
-  transition: transform 0.25s ease;
 }
 
 .list-toggle .less-label {
@@ -3729,7 +3753,7 @@ button {
   }
 
   .list-toggle {
-    padding: 8px 0;
+    margin-top: 12px;
   }
 
   .social-media {
