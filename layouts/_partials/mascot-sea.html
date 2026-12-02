@@ -1,0 +1,64 @@
+{{- /*
+  A project's mascots standing in a strip of sea, lit by something swimming
+  through it. Context: the page. Called by the mascots shortcode when the
+  page sets `mascotSwimmer` beside `mascots`.
+
+  The scene is drawn twice. Underneath, in greyscale on the plain mat: the
+  cast and the waves. On top, in the 2025 wiki's own lavender: the same cast
+  and waves, plus a scatter of motes that the grey layer does not have — the
+  things in the water that are not seen until something lights them. The top
+  layer shows only through a pool of light centred on the swimmer, which
+  main.js moves; before it runs, or with reduced motion, the top layer is
+  shown whole and the swimmer is parked.
+*/ -}}
+{{- $cast := slice -}}
+{{- range $i, $m := .Params.mascots -}}
+  {{- with resources.Get $m.src -}}
+    {{- $img := . -}}
+    {{- with $m.crop }}{{ $img = $img.Crop . }}{{ end -}}
+    {{- if gt $img.Width 640 }}{{ $img = $img.Resize "640x" }}{{ end -}}
+    {{- $img = $img.Process "webp q82" -}}
+    {{- $cast = $cast | append (dict "img" $img "alt" $m.alt "i" $i) -}}
+  {{- end -}}
+{{- end -}}
+{{- $fish := resources.Get .Params.mascotSwimmer -}}
+
+{{- define "partials/inline/sea-cast.html" -}}
+  <div class="sea-cast">
+    {{- range .cast -}}
+      <img src="{{ .img.RelPermalink }}" width="{{ .img.Width }}" height="{{ .img.Height }}"
+        style="--bob-delay: {{ printf "-%dms" (mul .i 2300) }}"
+        {{ if $.lit }}alt=""{{ else }}alt="{{ .alt }}"{{ end }} loading="lazy" />
+    {{- end -}}
+  </div>
+{{- end -}}
+
+<figure class="mascot-plate sea">
+  <div class="sea-stage">
+    <div class="sea-layer sea-grey">
+      {{ partial "inline/sea-cast.html" (dict "cast" $cast "lit" false) }}
+      {{ partial "waves.html" "sea-waves" }}
+    </div>
+    <div class="sea-layer sea-lit" aria-hidden="true">
+      <div class="sea-motes">
+        {{- /* Fixed, not random: the page should look the same on every build. */ -}}
+        {{- range $k, $p := slice
+              (slice 8 30 0) (slice 17 62 1) (slice 24 44 2) (slice 33 20 0)
+              (slice 41 70 1) (slice 52 36 2) (slice 58 58 0) (slice 66 24 1)
+              (slice 73 48 2) (slice 81 66 0) (slice 88 30 1) (slice 94 52 2)
+              (slice 12 50 2) (slice 47 14 1) (slice 70 72 0) -}}
+          <span class="mote mote-{{ index $p 2 }}"
+            style="--x: {{ index $p 0 }}%; --y: {{ index $p 1 }}%; --d: {{ printf "-%dms" (mul $k 870) }}"></span>
+        {{- end -}}
+      </div>
+      {{ partial "inline/sea-cast.html" (dict "cast" $cast "lit" true) }}
+      {{ partial "waves.html" "sea-waves" }}
+    </div>
+    {{- with $fish }}
+    <img class="sea-swimmer" src="{{ .RelPermalink }}" alt="" aria-hidden="true" />
+    {{- end }}
+  </div>
+  {{- with .Params.mascotCredit }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>

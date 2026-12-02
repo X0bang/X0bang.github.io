@@ -9,10 +9,13 @@ venueLogo: "images/logos/igem.svg"
 status: "Silver Medal"
 thumbPoster: "images/projects/igem-lumamanta/detection-poster.webp"
 thumb: "images/projects/igem-lumamanta/detection.webp"
-# The team's own drawings. mascotPeek leans in from the card's right edge on
-# the index; the pair below are placed in the page with {{< mascots >}}.
+# The team's own drawings. On the index, mascotPeek rises into the card's
+# corner while the small manta swims to it; in the page, {{< mascots >}} sets
+# the pair below in a strip of sea that the big manta lights as it swims.
 mascotPeek: "images/projects/igem-lumamanta/mascot-peek.png"
 mascotPeekCrop: "858x1604 TopRight"
+mascotPeekSwimmer: "images/projects/igem-lumamanta/manta-small.svg"
+mascotSwimmer: "images/projects/igem-lumamanta/manta.svg"
 mascots:
   - src: "images/projects/igem-lumamanta/mascot-lens.png"
     alt: "A team mascot: a chibi scientist in a lab coat and a lavender manta-ray hood, holding a magnifying glass up to one eye, with a bacterium in a thought bubble."

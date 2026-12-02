@@ -1,0 +1,20 @@
+{{- /*
+  Three layers of one wave, each drifting at its own speed — the parallax the
+  ZJU-China 2025 wiki ran along the foot of its landing page. Context: a
+  class name for the <svg>. No ids, so it can appear any number of times on a
+  page (every project card is rendered into three views). Fills come from
+  the stylesheet, so the same waves can be grey in one layer and lavender in
+  the next.
+
+  The wiki's path, run on for four periods and shown through a wider window:
+  its waves spanned a whole screen, and at the width of a plate the original
+  showed less than one crest. The drift is still one period long (175 of
+  176 units), so the loop stays seamless.
+*/ -}}
+<svg class="{{ . }}" viewBox="0 24 400 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <g class="wave-parallax">
+    {{- range slice 0 3 5 }}
+    <g transform="translate(48 {{ . }})"><path d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18s58 18 88 18 58-18 88-18s58 18 88 18 58-18 88-18s58 18 88 18v44h-704z" /></g>
+    {{- end }}
+  </g>
+</svg>

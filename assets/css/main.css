@@ -2393,6 +2393,275 @@ button {
   vertical-align: baseline;
 }
 
+/* ---- The sea: a swimmer that lights the scene ---------------------------
+
+   LumaManta's own idea, made literal: a manta that carries light, and what it
+   lights is what was there and not seen. The plate is a strip of water with
+   the cast standing in it, drawn grey; a second copy in the 2025 wiki's
+   lavender (its reveal section ran #DCE1FF into #B2A0B9) shows only in a pool
+   around the manta. The three drifting wave layers are the wiki's too.
+   -------------------------------------------------------------------------- */
+
+.mascot-plate.sea {
+  padding: 0;
+  overflow: hidden;
+}
+
+.sea-stage {
+  position: relative;
+  height: clamp(210px, 30vw, 290px);
+  cursor: default;
+}
+
+.sea-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.sea-grey {
+  background: var(--mascot-mat);
+}
+
+.sea-lit {
+  background: linear-gradient(to bottom, #e6e9ff, #cdbfd6);
+}
+
+/* Lit only around the manta once main.js is steering it. Until then — no
+   script, or reduced motion — the colour copy is simply the picture. */
+.sea.is-live .sea-lit {
+  -webkit-mask-image: radial-gradient(
+    circle at var(--sx, 30%) var(--sy, 40%),
+    #000 0,
+    #000 62px,
+    rgba(0, 0, 0, 0.55) 105px,
+    transparent 158px
+  );
+  mask-image: radial-gradient(
+    circle at var(--sx, 30%) var(--sy, 40%),
+    #000 0,
+    #000 62px,
+    rgba(0, 0, 0, 0.55) 105px,
+    transparent 158px
+  );
+}
+
+.sea-cast {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(28px, 12vw, 150px);
+}
+
+.sea-cast img {
+  display: block;
+  height: clamp(110px, 15.5vw, 160px);
+  width: auto;
+  animation: mascot-bob 5.4s ease-in-out infinite;
+  animation-delay: var(--bob-delay, 0s);
+}
+
+.sea-grey .sea-cast img {
+  filter: grayscale(1) opacity(0.8);
+}
+
+/* The waves stand in front of the cast, so the two are wading. */
+.sea-waves {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 26%;
+  display: block;
+}
+
+.wave-parallax path {
+  animation: wave-move-gentle 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+}
+
+.wave-parallax > g:nth-child(1) path {
+  animation-delay: -2s;
+  animation-duration: 7s;
+}
+
+.wave-parallax > g:nth-child(2) path {
+  animation-delay: -3s;
+  animation-duration: 10s;
+}
+
+.wave-parallax > g:nth-child(3) path {
+  animation-delay: -4s;
+  animation-duration: 13s;
+}
+
+.sea-grey .wave-parallax > g:nth-child(1) path { fill: rgba(150, 156, 168, 0.28); }
+.sea-grey .wave-parallax > g:nth-child(2) path { fill: rgba(150, 156, 168, 0.2); }
+.sea-grey .wave-parallax > g:nth-child(3) path { fill: #e4e7ec; }
+
+/* The wiki's own three. */
+.sea-lit .wave-parallax > g:nth-child(1) path,
+.card-waves .wave-parallax > g:nth-child(1) path { fill: rgba(230, 233, 252, 0.9); }
+.sea-lit .wave-parallax > g:nth-child(2) path,
+.card-waves .wave-parallax > g:nth-child(2) path { fill: rgba(203, 210, 255, 0.5); }
+.sea-lit .wave-parallax > g:nth-child(3) path,
+.card-waves .wave-parallax > g:nth-child(3) path { fill: rgb(221, 225, 252); }
+
+@keyframes wave-move-gentle {
+  0% {
+    transform: translate3d(-90px, 0, 0);
+  }
+  100% {
+    transform: translate3d(85px, 0, 0);
+  }
+}
+
+/* Motes: what the light finds in the water. They exist only in the lit copy,
+   so the grey scene is clean and the manta turns them up as it passes. */
+.sea-motes {
+  position: absolute;
+  inset: 0 0 18% 0;
+}
+
+.mote {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  animation: mote-drift 9s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.mote-0 { background: #9fdcb4; box-shadow: 0 0 8px #9fdcb4; }
+.mote-1 { background: #b9a3e3; box-shadow: 0 0 8px #b9a3e3; width: 5px; height: 5px; }
+.mote-2 { background: #8fc4dc; box-shadow: 0 0 8px #8fc4dc; width: 9px; height: 4px; border-radius: 4px; }
+
+@keyframes mote-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(6px, -5px) rotate(40deg);
+  }
+  66% {
+    transform: translate(-4px, 4px) rotate(-30deg);
+  }
+}
+
+.sea-swimmer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(92px, 13vw, 132px);
+  height: auto;
+  pointer-events: none;
+  /* Parked until main.js takes it: upper left, heading in. */
+  transform: translate(9vw, 22px) rotate(-6deg);
+  filter: drop-shadow(0 0 16px rgba(206, 177, 225, 0.85))
+    drop-shadow(0 6px 10px rgba(80, 60, 110, 0.18));
+  will-change: transform;
+}
+
+.sea figcaption {
+  margin: 0;
+  padding: 8px 12px 10px;
+  border-top: 1px solid #e4e7ec;
+  background: var(--mascot-mat);
+}
+
+/* On the card: a strip of the same waves comes up along the foot while the
+   small manta swims in from the left toward the mascot rising in the corner.
+   It passes behind the tags, which are opaque, so it reads as swimming among
+   them rather than over the words. */
+.pub-card.has-mascot {
+  container-type: inline-size;
+}
+
+.card-sea {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54px;
+  z-index: 0;
+  pointer-events: none;
+  transform: translateY(100%);
+  transition: transform 0.5s var(--ease);
+}
+
+.card-waves {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 24px;
+  display: block;
+}
+
+.card-swimmer {
+  position: absolute;
+  left: 0;
+  bottom: 14px;
+  width: 44px;
+  height: auto;
+  opacity: 0;
+}
+
+.pub-card.has-mascot:hover .card-sea {
+  transform: translateY(0);
+}
+
+.pub-card.has-mascot:hover .card-swimmer {
+  animation: card-swim 2.1s var(--ease) 0.12s forwards,
+    card-hover 3.2s ease-in-out 2.25s infinite;
+}
+
+/* Lifted from the wiki's swimToRest: a dip, a climb, and a turn into rest —
+   here ending just short of the mascot in the corner. */
+@keyframes card-swim {
+  0% {
+    opacity: 0;
+    transform: translate(-50px, 8px) rotate(10deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  40% {
+    transform: translate(calc(38cqw), 12px) rotate(-4deg);
+  }
+  70% {
+    transform: translate(calc(64cqw), -6px) rotate(-14deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(calc(100cqw - 170px), -2px) rotate(-6deg);
+  }
+}
+
+@keyframes card-hover {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate(calc(100cqw - 170px), -2px) rotate(-6deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(calc(100cqw - 170px), -7px) rotate(-2deg);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .card-sea {
+    display: none;
+  }
+}
+
+
 .entry-place .icon,
 .cv-place .icon {
   width: 13px;
@@ -3757,7 +4026,8 @@ button {
   .fx-meteors,
   .dot-field,
   .cursor,
-  .card-mascot {
+  .card-mascot,
+  .card-sea {
     display: none !important;
   }
 
@@ -3772,3 +4042,7 @@ button {
     display: none !important;
   }
 }
+  .sea-cast img {
+    animation: none !important;
+  }
+

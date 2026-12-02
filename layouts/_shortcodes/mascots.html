@@ -14,7 +14,16 @@
   Each drawing is rendered twice: a greyscale copy, and a colour copy on top
   masked to a circle that follows the pointer (see .mascot-lit). Both <img>
   point at the same file, so the second costs no extra bytes.
+
+  With `mascotSwimmer` set as well — a drawing of something that swims — the
+  plate becomes a stretch of sea instead, and the swimmer is the light: the
+  whole scene is drawn twice, grey and in colour, and the colour shows only
+  in a pool around the swimmer, which follows the pointer when there is one
+  and patrols on its own when there is not.
 */ -}}
+{{- if and .Page.Params.mascots .Page.Params.mascotSwimmer }}
+  {{- partial "mascot-sea.html" .Page -}}
+{{- else }}
 {{- with .Page.Params.mascots }}
 <figure class="mascot-plate">
   <div class="mascot-cast">
@@ -39,4 +48,5 @@
   <figcaption>{{ . | markdownify }}</figcaption>
   {{- end }}
 </figure>
+{{- end -}}
 {{- end -}}

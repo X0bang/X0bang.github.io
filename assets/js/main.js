@@ -317,6 +317,102 @@
     });
   }
 
+  /* ---- The sea: a manta that lights what it swims past ---------------
+
+     The plate is drawn twice, grey and in colour, and the colour copy shows
+     only in a pool around the manta (--sx/--sy feed its mask). The manta
+     chases a target and eases toward it the way the 2025 wiki's did — a
+     fraction of the gap each frame, plus a slow vertical sway. With a mouse
+     over the plate the target is the pointer; otherwise it is a slow figure
+     of eight, so the scene works untouched and on a phone.
+
+     It faces where it is going: the drawing faces left, and a turn is a
+     squeeze through scaleX 0 rather than a jump to the mirror image. Runs
+     only while the plate is on screen, and not at all with reduced motion,
+     where CSS shows the colour copy whole and parks the manta. */
+
+  var seas = document.querySelectorAll(".sea");
+  if (!reduced && seas.length && "IntersectionObserver" in window) {
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    Array.prototype.forEach.call(seas, function (sea) {
+      var stage = sea.querySelector(".sea-stage");
+      var lit = sea.querySelector(".sea-lit");
+      var fish = sea.querySelector(".sea-swimmer");
+      if (!stage || !lit || !fish) return;
+
+      var cur = { x: 0.18, y: 0.34 };
+      var prev = { x: 0.18, y: 0.34 };
+      var aim = null;
+      var face = 1;
+      var faceS = 1;
+      var tilt = 0;
+      var on = false;
+      var raf = 0;
+      var t0 = performance.now();
+
+      sea.classList.add("is-live");
+
+      if (fine) {
+        stage.addEventListener("pointermove", function (e) {
+          var r = stage.getBoundingClientRect();
+          aim = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+        });
+        stage.addEventListener("pointerleave", function () {
+          aim = null;
+        });
+      }
+
+      function frame(now) {
+        if (!on) {
+          raf = 0;
+          return;
+        }
+        var t = (now - t0) / 1000;
+        var W = stage.clientWidth;
+        var H = stage.clientHeight;
+        var g = aim || {
+          x: 0.5 + 0.4 * Math.sin(t * 0.21),
+          y: 0.36 + 0.15 * Math.sin(t * 0.42 + 1.1)
+        };
+        // Keep it in open water: clear of the top edge and above the waves.
+        var gx = Math.min(0.94, Math.max(0.06, g.x));
+        var gy = Math.min(0.64, Math.max(0.24, g.y));
+        var k = aim ? 0.07 : 0.035;
+        cur.x += (gx - cur.x) * k;
+        cur.y += (gy - cur.y) * k;
+
+        var vx = (cur.x - prev.x) * W;
+        var vy = (cur.y - prev.y) * H;
+        prev.x = cur.x;
+        prev.y = cur.y;
+        if (Math.abs(vx) > 0.25) face = vx > 0 ? -1 : 1;
+        faceS += (face - faceS) * 0.1;
+        var want = Math.atan2(vy, Math.abs(vx) + 0.8) * 57.3;
+        want = Math.max(-26, Math.min(26, want));
+        tilt += (want - tilt) * 0.08;
+
+        var px = cur.x * W;
+        var py = cur.y * H + Math.sin(t * 1.5) * 4;
+        var fw = fish.offsetWidth;
+        var fh = fish.offsetHeight;
+        // scaleX near 0 would vanish the drawing mid-turn; a floor keeps a sliver.
+        var sx = Math.abs(faceS) < 0.12 ? (faceS < 0 ? -0.12 : 0.12) : faceS;
+        fish.style.transform =
+          "translate(" + (px - fw / 2).toFixed(1) + "px," + (py - fh / 2).toFixed(1) + "px)" +
+          " scaleX(" + sx.toFixed(3) + ")" +
+          " rotate(" + (-tilt + Math.sin(t * 2.1) * 3).toFixed(2) + "deg)";
+        lit.style.setProperty("--sx", px.toFixed(1) + "px");
+        lit.style.setProperty("--sy", py.toFixed(1) + "px");
+        raf = requestAnimationFrame(frame);
+      }
+
+      new IntersectionObserver(function (entries) {
+        on = entries[0].isIntersecting;
+        if (on && !raf) raf = requestAnimationFrame(frame);
+      }).observe(sea);
+    });
+  }
+
   /* ---- Pointer: a dot field that answers it, and the cursor -----------
 
      Mouse only: on touch there is no pointer to follow and nothing here is
