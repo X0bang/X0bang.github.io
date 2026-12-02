@@ -52,7 +52,7 @@ samples and sending them to a lab. An all-in-one device that senses in real time
 solve a harder problem than any single biosensor does: one platform needs to report on
 several different targets without carrying a separate genetic circuit for each.
 
-{{< lumamanta/before-after >}}
+{{< lumamanta/monitoring >}}
 
 {{< lumamanta/aims >}}
 

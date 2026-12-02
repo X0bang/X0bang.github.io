@@ -1,0 +1,27 @@
+{{- /*
+  How water is watched today, as the 2025 wiki drew it: three bands that join
+  into one picture — satellites above, a fixed buoy in the water, a sampling
+  boat below. Each band states what that method gives; pointed at, tapped or
+  pressed, it turns over to what it misses. Each is a button, and both
+  sentences of every band are in the markup for anyone not looking at it.
+
+  The middle and bottom bands carried full-size PNGs inside them as
+  published (1.4 and 5.9 MB each). Here those are WebP, and the bottom one is
+  cut to the slice that actually shows — it fills a panel at 10% opacity.
+*/ -}}
+{{- $w := "images/projects/igem-lumamanta/wiki/" -}}
+{{- $bands := slice
+  (dict "id" "satellite" "h" 398 "text" "Satellite monitoring enables large-scale, real-time water body observation — but its low resolution and susceptibility to cloud and atmospheric interference leave gaps in the data.")
+  (dict "id" "fixed-point" "h" 295 "text" "Fixed-point monitoring provides continuous, long-term data at specific locations — but its spatial coverage is limited, and it misses what lies between monitoring sites, so it cannot reflect the water body as a whole.")
+  (dict "id" "manual" "h" 405 "text" "Manual monitoring allows targeted, on-site sampling of specific environments — but it is labour-intensive, infrequent and exposed to human error and harsh weather, which makes rapid changes in water quality hard to track.") -}}
+<figure class="lm-flip">
+  {{- range $bands }}
+  <button type="button" class="lm-flip-box" aria-pressed="false" style="aspect-ratio: 2116 / {{ .h }}">
+    <img class="lm-flip-before" src="{{ partial "static-url.html" (printf "%s%s-before.svg" $w .id) }}"
+      alt="" width="2116" height="{{ .h }}" loading="lazy" />
+    <img class="lm-flip-after" src="{{ partial "static-url.html" (printf "%s%s-after.svg" $w .id) }}"
+      alt="" width="2116" height="{{ .h }}" loading="lazy" />
+    <span class="sr-only">{{ .text }}</span>
+  </button>
+  {{- end }}
+</figure>
