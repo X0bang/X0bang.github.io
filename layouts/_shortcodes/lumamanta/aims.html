@@ -1,0 +1,28 @@
+{{- /*
+  The wiki's three-slide section, pinned in the column: the frame holds still
+  in the middle of the window while a little under three screens of scroll go
+  by, and each third of that changes the slide. The dots under it say which
+  slide is up and take the reader to any of them. With reduced motion, or no
+  script, the three are simply stacked.
+*/ -}}
+{{- $w := "images/projects/igem-lumamanta/wiki/" -}}
+{{- $alts := slice
+  "Aim one: establish a continuous, spatiotemporal, multi-scale information network to grasp essential water body information in three-dimensional space at any time, and timely monitor pollution crises and ecological conditions."
+  "Aim two: adopt an integrated design of replaceable modules, from information detection to collection, enabling on-demand replacement of detection layers and processing layers to build a user-oriented one-stop platform."
+  "Aim three: detect trace eDNA information to realise on-spot molecular ecological analysis in water, track endangered species, and depict interspecific interaction mechanisms." -}}
+<section class="lm-aims" aria-label="What LumaManta set out to do">
+  <div class="lm-aims-frame">
+    {{- range $i, $a := $alts }}
+    <img class="lm-aim{{ if eq $i 0 }} is-active{{ end }}" data-slide="{{ $i }}"
+      src="{{ partial "static-url.html" (printf "%saim-%d.svg" $w (add $i 1)) }}"
+      alt="{{ $a }}" width="1920" height="1080" loading="lazy" />
+    {{- end }}
+  </div>
+  <div class="lm-aims-nav">
+    <span class="lm-aims-count"><b>01</b> / 03</span>
+    {{- range $i := seq 0 2 }}
+    <button type="button" class="lm-aims-dot{{ if eq $i 0 }} is-active{{ end }}" data-go="{{ $i }}"
+      aria-label="Aim {{ add $i 1 }}"></button>
+    {{- end }}
+  </div>
+</section>

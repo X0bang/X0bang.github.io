@@ -16,6 +16,10 @@ mascotPeek: "images/projects/igem-lumamanta/mascot-peek.png"
 mascotPeekCrop: "858x1604 TopRight"
 mascotPeekSwimmer: "images/projects/igem-lumamanta/manta-small.svg"
 mascotSwimmer: "images/projects/igem-lumamanta/manta.svg"
+# The page opens with the wiki's own landing scene instead of the card's clip,
+# and loads css/lumamanta.css and js/lumamanta.js for its set pieces.
+noHero: true
+pageAssets: lumamanta
 mascots:
   - src: "images/projects/igem-lumamanta/mascot-lens.png"
     alt: "A team mascot: a chibi scientist in a lab coat and a lavender manta-ray hood, holding a magnifying glass up to one eye, with a bacterium in a thought bubble."
@@ -33,6 +37,8 @@ summary: "Converting two light inputs into four sensor proteins on demand with C
 draft: false
 ---
 
+{{< lumamanta/dive >}}
+
 ## Background
 
 *LumaManta* was ZJU-China's entry to **iGEM 2025** — the International Genetically
@@ -45,6 +51,19 @@ Monitoring water for pollutants and environmental DNA (eDNA) usually means colle
 samples and sending them to a lab. An all-in-one device that senses in real time has to
 solve a harder problem than any single biosensor does: one platform needs to report on
 several different targets without carrying a separate genetic circuit for each.
+
+Remote sensing does part of this already, and the part it cannot do is the reason for
+the project.
+
+{{< lumamanta/before-after >}}
+
+What the team set out to build instead:
+
+{{< lumamanta/aims >}}
+
+The team's two-minute promotion video tells the same story from the beginning:
+
+{{< lumamanta/video >}}
 
 ## Method
 
@@ -90,6 +109,11 @@ AlphaFold3.
 
 ### Hardware
 
+The device is four modules in one housing — algal–bacterial symbiosis, treatment,
+light-controlled production and detection — each replaceable on its own.
+
+{{< lumamanta/device >}}
+
 {{< figure src="images/projects/igem-lumamanta/10-hardware-1.png"
   caption="Device hardware." >}}
 
@@ -98,8 +122,11 @@ AlphaFold3.
 
 ## Results
 
-- **Circuit performance:** 169% activation and 92% repression efficiency across the logic
-  gates.
+{{< lumamanta/stats >}}
+169 | % | activation efficiency across the logic gates
+92 | % | repression efficiency across the logic gates
+{{< /lumamanta/stats >}}
+
 - **Competition outcome:** Silver Medal at iGEM 2025 as ZJU-China.
 - The work also became the basis of an eDNA-based aquatic pathogen detection entry that
   took a Gold Medal at Zhejiang University's 18th "Dandelion" Undergraduate Innovation

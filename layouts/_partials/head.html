@@ -93,6 +93,18 @@
     {{ with $css.Data.Integrity }}integrity="{{ . }}"{{ end }} />
 {{ end }}
 
+{{- /* A page can name extra styles and a script of its own — `pageAssets:
+       lumamanta` loads css/lumamanta.css here and js/lumamanta.js at the foot
+       — so one project's set pieces do not ride along on every other page. */ -}}
+{{ with .Params.pageAssets }}
+  {{ with resources.Get (printf "css/%s.css" .) }}
+    {{ $css := . }}
+    {{ if hugo.IsProduction }}{{ $css = $css | minify | fingerprint }}{{ end }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}"
+      {{ with $css.Data.Integrity }}integrity="{{ . }}"{{ end }} />
+  {{ end }}
+{{ end }}
+
 {{- /* Apply the stored theme before first paint so there is no flash. */ -}}
 <script>
   (function () {

@@ -1,0 +1,707 @@
+/* ==========================================================================
+   LumaManta — the project page's set pieces
+   Loaded only on that page (front matter `pageAssets: lumamanta`). Each block
+   is one section of the ZJU-China 2025 wiki's landing page, rebuilt from its
+   own art and its own timings, inside this site's page.
+   ========================================================================== */
+
+/* Breaking out of the text column, edge to edge. `clip` rather than
+   `hidden` on the root: it trims the scrollbar's width of overflow without
+   making the root a scroll container, which would undo position: sticky. */
+html:has(.lm-bleed) {
+  overflow-x: clip;
+}
+
+.lm-bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+/* ---- 1. The dive --------------------------------------------------------- */
+
+.lm-dive {
+  position: relative;
+  height: 400vh;
+  margin-top: 8px;
+  margin-bottom: 56px;
+}
+
+.lm-dive-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: rgb(67, 74, 115);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lm-dive-scene {
+  position: relative;
+  width: min(100%, 1400px, 170vh);
+  aspect-ratio: 16 / 9;
+}
+
+.lm-dive-scene img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lm-map {
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+}
+
+.lm-map.is-active {
+  opacity: 1;
+}
+
+/* The bare map is shown at full strength, then sinks back to make room for
+   the wordmark — the wiki's timing, a second after load. */
+.lm-map[data-layer="0"].is-active {
+  animation: lm-map-recede 1s ease-out 0.5s forwards;
+}
+
+@keyframes lm-map-recede {
+  to {
+    opacity: 0.2;
+  }
+}
+
+.lm-title {
+  z-index: 2;
+  opacity: 0;
+  animation: lm-fade-in 2s ease-out 1s forwards;
+  transition: transform 0.8s ease-in-out;
+}
+
+.lm-dive.is-shrunk .lm-title {
+  transform: translateY(-34%) scale(0.5);
+}
+
+@keyframes lm-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.lm-dive-manta {
+  position: absolute;
+  left: 50%;
+  bottom: 24%;
+  width: clamp(72px, 7vw, 116px);
+  height: auto;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.lm-dive-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: 13%;
+  z-index: 11;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  animation: lm-float-text 2s ease-in-out infinite;
+}
+
+@keyframes lm-float-text {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+/* Which of the four layers is up — this site's own addition, so the reader
+   can tell the scroll is doing something while the page holds still. */
+.lm-dive-rail {
+  position: absolute;
+  right: clamp(14px, 3vw, 36px);
+  top: 50%;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform: translateY(-50%);
+}
+
+.lm-dive-rail span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.lm-dive-rail span.is-active {
+  background: rgba(255, 255, 255, 0.9);
+  transform: scale(1.5);
+}
+
+.lm-dive-waves {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 14vh;
+  min-height: 60px;
+  z-index: 9;
+  display: block;
+}
+
+.lm-dive-waves .wave-parallax > g:nth-child(1) path { fill: rgba(230, 233, 252, 0.7); }
+.lm-dive-waves .wave-parallax > g:nth-child(2) path { fill: rgba(203, 210, 255, 0.35); }
+.lm-dive-waves .wave-parallax > g:nth-child(3) path { fill: rgb(221, 225, 252); }
+
+/* ---- 2. The three aims, pinned ------------------------------------------- */
+
+.lm-aims {
+  position: relative;
+  height: 280vh;
+  margin: 36px 0 28px;
+  container-type: inline-size;
+}
+
+.lm-aims-frame {
+  position: sticky;
+  /* Centred in the window: the frame is 16:9 of the column's width. */
+  top: max(12px, calc(50vh - 28.125cqw - 18px));
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: rgb(227, 231, 253);
+  border: 1px solid var(--line);
+}
+
+.lm-aim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: translateY(14px) scale(0.985);
+  transition: opacity 0.5s ease-in-out, transform 0.6s var(--ease);
+}
+
+.lm-aim.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+.lm-aims-nav {
+  position: sticky;
+  top: calc(max(12px, calc(50vh - 28.125cqw - 18px)) + 56.25cqw + 10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 26px;
+}
+
+.lm-aims-count {
+  margin-right: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--subtle);
+}
+
+.lm-aims-count b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.lm-aims-dot {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.lm-aims-dot::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: var(--line);
+  transition: background 0.3s ease, inset 0.3s ease;
+}
+
+.lm-aims-dot.is-active::before {
+  inset: 6px;
+  background: rgb(146, 137, 208);
+}
+
+.lm-aims-dot:focus-visible {
+  outline: 2px solid rgb(146, 137, 208);
+  outline-offset: 1px;
+  border-radius: 50%;
+}
+
+/* ---- 3. The before and after --------------------------------------------- */
+
+.lm-flip {
+  margin: 26px 0;
+}
+
+.lm-flip-box {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: rgb(227, 231, 253);
+  cursor: pointer;
+  line-height: 0;
+}
+
+.lm-flip-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.lm-flip-after {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.lm-flip-box:hover .lm-flip-after,
+.lm-flip-box[aria-pressed="true"] .lm-flip-after {
+  opacity: 1;
+}
+
+.lm-flip-box:focus-visible {
+  outline: 2px solid rgb(146, 137, 208);
+  outline-offset: 3px;
+}
+
+.lm-flip figcaption,
+.lm-device figcaption {
+  margin-top: 8px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--subtle);
+}
+
+.lm-hint-tap {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .lm-hint-hover {
+    display: none;
+  }
+
+  .lm-hint-tap {
+    display: inline;
+  }
+}
+
+/* ---- 4. The device -------------------------------------------------------- */
+
+.lm-device {
+  margin: 26px 0;
+}
+
+.lm-device-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: rgb(227, 231, 253);
+}
+
+.lm-device-base {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Each module over its bay, at the wiki's own coordinates. */
+.lm-module {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.8s ease-out, transform 0.8s var(--ease),
+    filter 0.3s ease;
+  transition-delay: calc(var(--i) * 0.2s + 0.2s);
+}
+
+.lm-device.is-in .lm-module {
+  opacity: 1;
+  transform: none;
+}
+
+.lm-module img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s var(--ease);
+}
+
+.lm-module:hover img,
+.lm-module:focus-visible img,
+.lm-module.is-playing img {
+  transform: scale(1.06);
+}
+
+.lm-module:hover,
+.lm-module.is-playing {
+  filter: drop-shadow(0 8px 14px rgba(67, 74, 115, 0.25));
+}
+
+.lm-module:focus-visible {
+  outline: 2px solid rgb(146, 137, 208);
+  outline-offset: 2px;
+}
+
+.lm-module-symbiosis  { top: 24%; left: 15.5%; width: 28%; height: 22%; }
+.lm-module-treatment  { top: 26%; left: 56%;   width: 28%; height: 19%; }
+.lm-module-production { top: 59%; left: 15.5%; width: 30%; height: 22%; }
+.lm-module-detection  { top: 62%; left: 56.5%; width: 28%; height: 19%; }
+
+/* ---- 5. Numbers that count up --------------------------------------------- */
+
+.lm-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+
+.lm-stat {
+  flex: 1 1 200px;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.lm-stat-value {
+  display: block;
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: rgb(110, 99, 190);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="dark"] .lm-stat-value {
+  color: rgb(186, 178, 240);
+}
+
+.lm-stat-label {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* ---- Reduced motion: every set piece as a still ---------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-dive {
+    height: auto;
+  }
+
+  .lm-dive-stage {
+    position: relative;
+    height: min(80vh, 56.25vw);
+  }
+
+  .lm-map {
+    display: none;
+  }
+
+  .lm-map[data-layer="3"] {
+    display: block;
+    opacity: 1;
+  }
+
+  .lm-title {
+    opacity: 1;
+    transform: translateY(-34%) scale(0.5);
+  }
+
+  .lm-dive-manta {
+    opacity: 1;
+    transform: translate(-50%, 0) rotate(200deg);
+  }
+
+  .lm-dive-prompt,
+  .lm-dive-rail {
+    display: none;
+  }
+
+  .lm-aims {
+    height: auto;
+  }
+
+  .lm-aims-frame {
+    position: static;
+    aspect-ratio: auto;
+    display: grid;
+    gap: 12px;
+    background: none;
+    border: 0;
+  }
+
+  .lm-aim {
+    position: static;
+    opacity: 1;
+    transform: none;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgb(227, 231, 253);
+  }
+
+  .lm-aims-nav {
+    display: none;
+  }
+
+  .lm-module {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- 6. The promotion video --------------------------------------------- */
+
+.lm-video {
+  margin: 26px 0;
+}
+
+.lm-video-poster,
+.lm-video-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: rgb(67, 74, 115);
+}
+
+.lm-video-poster {
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.lm-video-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.22;
+  transition: opacity 0.5s ease, transform 0.8s var(--ease);
+}
+
+.lm-video-manta {
+  position: absolute;
+  left: 64%;
+  top: 18%;
+  width: 15%;
+  height: auto;
+  transform: rotate(118deg);
+  animation: lm-video-glide 6s ease-in-out infinite;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.25));
+}
+
+@keyframes lm-video-glide {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(118deg);
+  }
+  50% {
+    transform: translate(-10px, 9px) rotate(110deg);
+  }
+}
+
+.lm-video-play {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 10px 30px rgba(20, 22, 50, 0.35);
+  transition: transform 0.3s var(--ease), background 0.3s ease;
+  z-index: 2;
+}
+
+.lm-video-play::after {
+  content: "";
+  position: absolute;
+  left: 30px;
+  top: 23px;
+  border-style: solid;
+  border-width: 14px 0 14px 22px;
+  border-color: transparent transparent transparent rgb(67, 74, 115);
+}
+
+/* A ring that keeps going out from the button, as a ripple would from a
+   manta touching the surface. */
+.lm-video-play::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  animation: lm-video-ring 2.4s ease-out infinite;
+}
+
+@keyframes lm-video-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.lm-video-poster:hover .lm-video-play,
+.lm-video-poster:focus-visible .lm-video-play {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: #fff;
+}
+
+.lm-video-poster:hover .lm-video-map {
+  opacity: 0.32;
+  transform: scale(1.03);
+}
+
+.lm-video-poster:focus-visible {
+  outline: 2px solid rgb(146, 137, 208);
+  outline-offset: 3px;
+}
+
+.lm-video-label {
+  position: absolute;
+  left: 5%;
+  bottom: 19%;
+  right: 40%;
+  z-index: 2;
+}
+
+.lm-video-kicker {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.lm-video-name {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.lm-video-waves {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 16%;
+  display: block;
+}
+
+.lm-video-waves .wave-parallax > g:nth-child(1) path { fill: rgba(230, 233, 252, 0.55); }
+.lm-video-waves .wave-parallax > g:nth-child(2) path { fill: rgba(203, 210, 255, 0.3); }
+.lm-video-waves .wave-parallax > g:nth-child(3) path { fill: rgb(221, 225, 252); }
+
+.lm-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.lm-video figcaption {
+  margin-top: 8px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--subtle);
+}
+
+.lm-video figcaption a {
+  color: inherit;
+}
+
+/* Below this the title would run under the play button; the kicker alone
+   still says what it is, and the aria-label says the rest. */
+@media (max-width: 600px) {
+  .lm-video-name {
+    display: none;
+  }
+
+  .lm-video-label {
+    bottom: 22%;
+    right: 5%;
+  }
+
+  .lm-video-play {
+    top: 40%;
+    width: 58px;
+    height: 58px;
+  }
+
+  .lm-video-play::after {
+    left: 23px;
+    top: 17px;
+    border-width: 12px 0 12px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-video-manta,
+  .lm-video-play::before {
+    animation: none;
+  }
+}

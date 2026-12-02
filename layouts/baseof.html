@@ -37,6 +37,15 @@
         {{ with $js.Data.Integrity }}integrity="{{ . }}"{{ end }}></script>
     {{ end }}
 
+    {{ with .Params.pageAssets }}
+      {{ with resources.Get (printf "js/%s.js" .) }}
+        {{ $js := . | js.Build (dict "minify" hugo.IsProduction) }}
+        {{ if hugo.IsProduction }}{{ $js = $js | fingerprint }}{{ end }}
+        <script src="{{ $js.RelPermalink }}" defer
+          {{ with $js.Data.Integrity }}integrity="{{ . }}"{{ end }}></script>
+      {{ end }}
+    {{ end }}
+
     {{ partial "pixel.html" . }}
   </body>
 </html>

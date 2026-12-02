@@ -1,0 +1,22 @@
+{{- /*
+  Numbers that count up the first time they are seen, as the wiki's did.
+
+    {{< lumamanta/stats >}}
+    169 | % | activation efficiency across the logic gates
+    92  | % | repression efficiency
+    {{< /lumamanta/stats >}}
+
+  One line per number: value, unit, label. The markup carries the final value,
+  so without the script — or with reduced motion — the number is simply there.
+*/ -}}
+<div class="lm-stats">
+  {{- range split (trim .Inner "\n ") "\n" }}
+    {{- $f := split . "|" }}
+    {{- if ge (len $f) 3 }}
+    <div class="lm-stat">
+      <span class="lm-stat-value"><span class="lm-count" data-to="{{ trim (index $f 0) " " }}">{{ trim (index $f 0) " " }}</span>{{ trim (index $f 1) " " }}</span>
+      <span class="lm-stat-label">{{ trim (index $f 2) " " | markdownify }}</span>
+    </div>
+    {{- end }}
+  {{- end }}
+</div>

@@ -17,7 +17,9 @@
 {{- $ext := path.Ext $t -}}
 {{- $animated := and $t (or (in (slice ".mp4" ".webm") $ext) (ne (.Params.thumbPoster | default "") "")) -}}
 
-{{- if $animated -}}
+{{- /* A page that opens with a set piece of its own (`noHero: true`) would
+       otherwise show the same project twice before the first heading. */ -}}
+{{- if and $animated (not .Params.noHero) -}}
   {{- $poster := .Params.thumbPoster | default "" -}}
 
   {{- $big := replace $t $ext (printf "-hero%s" $ext) -}}

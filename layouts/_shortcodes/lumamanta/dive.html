@@ -1,0 +1,34 @@
+{{- /*
+  The 2025 wiki's landing scene, pinned: the reader scrolls through four
+  screens' worth of page while the scene holds still. The world map gives way
+  to three layers of rivers, one per quarter of the scroll; the LUMAMANTA
+  wordmark fades in, then shrinks up out of the way; and once the first layer
+  has gone by, the manta leaves its idle float and swims out along a wide,
+  shallow arc, turning as it goes. lumamanta.js drives all of it from the
+  scroll position, with the wiki's own numbers.
+
+  Full width of the window, breaking out of the text column the way the wiki
+  ran edge to edge. With reduced motion it is a single still: the last layer,
+  the wordmark, the manta at rest.
+*/ -}}
+{{- $w := "images/projects/igem-lumamanta/wiki/" -}}
+<section class="lm-dive lm-bleed" aria-label="LumaManta — illuminating the unseen">
+  <div class="lm-dive-stage">
+    <div class="lm-dive-scene">
+      {{- range $i := seq 0 3 }}
+      <img class="lm-map{{ if eq $i 0 }} is-active{{ end }}" data-layer="{{ $i }}"
+        src="{{ partial "static-url.html" (printf "%smap-%d.svg" $w $i) }}" alt=""
+        width="1920" height="1080"{{ if gt $i 0 }} loading="lazy"{{ end }} />
+      {{- end }}
+      <img class="lm-title" src="{{ partial "static-url.html" (printf "%stitle.svg" $w) }}"
+        alt="LumaManta" width="1920" height="1080" />
+    </div>
+    <img class="lm-dive-manta" src="{{ partial "static-url.html" (printf "%smanta-hero.svg" $w) }}"
+      alt="" aria-hidden="true" width="267" height="276" />
+    <p class="lm-dive-prompt" aria-hidden="true">Dive down<br />to<br />find more</p>
+    <div class="lm-dive-rail" aria-hidden="true">
+      {{- range seq 0 3 }}<span{{ if eq . 0 }} class="is-active"{{ end }}></span>{{ end -}}
+    </div>
+    {{ partial "waves.html" "lm-dive-waves" }}
+  </div>
+</section>
