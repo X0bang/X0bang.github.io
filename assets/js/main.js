@@ -282,6 +282,41 @@
     }
   );
 
+  /* ---- Mascots: the colour copy answers the pointer -------------------
+
+     Each plate holds the drawings twice over — greyscale underneath, full
+     colour on top behind a circular mask. The mask is positioned in each
+     drawing's own box, so one listener on the plate lights whichever figure
+     the pointer is over and leaves the rest grey. The radius lives in the
+     stylesheet; only the position is passed from here.
+
+     Mouse only: a plate with no pointer to answer shows its colour outright
+     (see the hover:none rule), and so does reduced motion. */
+
+  var plates = document.querySelectorAll(".mascot-plate");
+  if (
+    !reduced &&
+    plates.length &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches
+  ) {
+    Array.prototype.forEach.call(plates, function (plate) {
+      var lit = plate.querySelectorAll(".mascot-lit");
+      plate.addEventListener("mousemove", function (e) {
+        Array.prototype.forEach.call(lit, function (el) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty("--mx", e.clientX - r.left + "px");
+          el.style.setProperty("--my", e.clientY - r.top + "px");
+        });
+      });
+      plate.addEventListener("mouseenter", function () {
+        plate.classList.add("is-lit");
+      });
+      plate.addEventListener("mouseleave", function () {
+        plate.classList.remove("is-lit");
+      });
+    });
+  }
+
   /* ---- Pointer: a dot field that answers it, and the cursor -----------
 
      Mouse only: on touch there is no pointer to follow and nothing here is

@@ -23,6 +23,10 @@
   --accent-dark: #000000;
   --venue: #2a2f37;
   --venue-bg: #f1f2f5;
+  /* The sheet a mascot plate is mounted on. It stays light in both themes,
+     the way figures do: the drawings are inked in black and lose their
+     outlines on a dark page. */
+  --mascot-mat: #f6f7f9;
   --hot: #14171c;
   --glow: rgba(20, 23, 28, 0.07);
   --dot: rgba(17, 18, 20, 0.05);
@@ -68,6 +72,7 @@
   --accent-dark: #ffffff;
   --venue: #c4cbd4;
   --venue-bg: #21262e;
+  --mascot-mat: #eef0f3;
   --hot: #e8ebf0;
   --glow: rgba(255, 255, 255, 0.07);
   --dot: rgba(255, 255, 255, 0.045);
@@ -2131,6 +2136,171 @@ button {
   font-size: 0.95rem;
 }
 
+/* ---- Mascots -------------------------------------------------------------
+
+   The iGEM teams drew a cast for their wikis — chibi scientists in manta
+   hats one year, a guide bird the next — hand-inked and pastel. This site is
+   monochrome on purpose, so rather than let one of the two win, the drawings
+   are held in greyscale and their colour is given back only under the
+   pointer, which is what the dot field and the card glow already do here and
+   what the 2025 wiki's own "invisible" cards did with a radial mask.
+
+   Nothing is site-wide: a project gets a mascot only if its front matter
+   names one.
+   -------------------------------------------------------------------------- */
+
+/* `overflow` is set only on cards that have a mascot, so that no other
+   card's shadow or glow is clipped by it. */
+.pub-card.has-mascot {
+  overflow: hidden;
+}
+
+/* Parked below the card and rising into the bottom-right corner, which is
+   the one part of a card that nothing else uses — the tags end well short of
+   it and the summary wraps above it. Only the head clears the edge, so a
+   longer summary cannot be covered. The drawing leans out from a wall on its
+   left, so it is mirrored to lean inward. */
+.card-mascot {
+  position: absolute;
+  right: 10px;
+  bottom: 0;
+  z-index: 2;
+  width: 88px;
+  height: auto;
+  pointer-events: none;
+  transform: scaleX(-1) translateY(var(--peek, 100%));
+  filter: grayscale(1) opacity(0.9);
+  transition: transform 0.45s var(--ease), filter 0.45s ease 0.18s;
+}
+
+/* Grey on the way up, colour once it has settled — the delay on the filter
+   above is what separates the two beats. */
+.pub-card.has-mascot:hover .card-mascot {
+  --peek: 30%;
+  filter: grayscale(0);
+}
+
+/* Enough of the drawing has to clear the edge for it to read as a face
+   rather than a blob, which is more than the corner has spare. Hovering a
+   card already reflows its text — the thumbnail grows by 100px — so the body
+   gives up the same strip on the right while the mascot is up. */
+.pub-card.has-mascot .pub-body {
+  transition: padding-right 0.45s var(--ease);
+}
+
+.pub-card.has-mascot:hover .pub-body {
+  padding-right: 100px;
+}
+
+/* A plate of the cast inside a project page. */
+.mascot-plate {
+  margin: 30px 0 26px;
+  padding: 18px 16px 12px;
+  background: var(--mascot-mat);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.mascot-cast {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(10px, 5vw, 56px);
+  flex-wrap: wrap;
+}
+
+/* Sized by height, not width: the cast was drawn at different aspect ratios
+   and matching their widths would make the standing figure tower over the
+   others. */
+.mascot {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  animation: mascot-bob 5.4s ease-in-out infinite;
+  animation-delay: var(--bob-delay, 0s);
+}
+
+.mascot img {
+  display: block;
+  height: clamp(116px, 17vw, 186px);
+  width: auto;
+}
+
+.mascot-lit {
+  width: 100%;
+  height: 100%;
+}
+
+.mascot-grey {
+  filter: grayscale(1) opacity(0.82);
+}
+
+/* The colour copy, shown through a circle that follows the pointer. The
+   radius lives here and JS passes only the position, so the two cannot drift
+   apart. mask-size is a real property and transitions on its own; animating a
+   custom property would need @property and buys nothing. */
+.mascot-lit {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: radial-gradient(circle, #000 40%, transparent 72%);
+  mask-image: radial-gradient(circle, #000 40%, transparent 72%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 0 0;
+  mask-size: 0 0;
+  -webkit-mask-position: calc(var(--mx, 50%) - 115px) calc(var(--my, 50%) - 115px);
+  mask-position: calc(var(--mx, 50%) - 115px) calc(var(--my, 50%) - 115px);
+  transition: -webkit-mask-size 0.28s ease-out, mask-size 0.28s ease-out;
+}
+
+.mascot-plate.is-lit .mascot-lit {
+  -webkit-mask-size: 230px 230px;
+  mask-size: 230px 230px;
+}
+
+/* The mat stays light in both themes, so the caption on it cannot take its
+   colour from the theme — in dark it would be grey on near-white. */
+.mascot-plate figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: #6b7380;
+}
+
+.mascot-plate figcaption a {
+  color: inherit;
+  text-decoration-color: #c3c9d2;
+}
+
+@keyframes mascot-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.7deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(0.7deg);
+  }
+}
+
+/* Without a pointer there is nothing to answer, so the colour is simply
+   there. Same for reduced motion, further down. */
+@media (hover: none), (pointer: coarse) {
+  .mascot-grey {
+    filter: none;
+  }
+
+  .mascot-lit {
+    display: none;
+  }
+
+  /* There is no hover to bring it up, so it would only be a hidden download. */
+  .card-mascot {
+    display: none;
+  }
+}
+
 /* --------------------------------------------------------------------------
    9. Entry lists (talks / collaborators / service)
    -------------------------------------------------------------------------- */
@@ -3543,6 +3713,24 @@ button {
     transform: none !important;
   }
 
+  /* No bob and no spotlight to chase, so the drawings are shown as drawn
+     rather than left permanently grey. */
+  .mascot {
+    animation: none !important;
+  }
+
+  .mascot-grey {
+    filter: none;
+  }
+
+  .mascot-lit {
+    display: none;
+  }
+
+  .card-mascot {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {
@@ -3568,7 +3756,8 @@ button {
   .fx-sweep,
   .fx-meteors,
   .dot-field,
-  .cursor {
+  .cursor,
+  .card-mascot {
     display: none !important;
   }
 

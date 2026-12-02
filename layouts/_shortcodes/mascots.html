@@ -1,0 +1,42 @@
+{{- /*
+  The project's own cast, as its team drew them.
+
+    {{< mascots >}}
+
+  Reads two keys from the page's front matter:
+
+    mascots       a list of {src, alt, crop}; `src` is relative to ./assets
+                  and `crop` is an optional Hugo crop spec ("858x1604 TopRight")
+                  for art that was cut out with a frame still attached
+    mascotCredit  the attribution line — the wiki art is CC BY 4.0, so this is
+                  not optional when the drawings are someone else's
+
+  Each drawing is rendered twice: a greyscale copy, and a colour copy on top
+  masked to a circle that follows the pointer (see .mascot-lit). Both <img>
+  point at the same file, so the second costs no extra bytes.
+*/ -}}
+{{- with .Page.Params.mascots }}
+<figure class="mascot-plate">
+  <div class="mascot-cast">
+    {{- range $i, $m := . -}}
+      {{- with resources.Get $m.src -}}
+        {{- $img := . -}}
+        {{- with $m.crop }}{{ $img = $img.Crop . }}{{ end -}}
+        {{- if gt $img.Width 640 }}{{ $img = $img.Resize "640x" }}{{ end -}}
+        {{- $img = $img.Process "webp q82" -}}
+        {{- /* A shared phase would have the whole cast breathing in step. */ -}}
+        <div class="mascot" style="--bob-delay: {{ printf "-%dms" (mul $i 2300) }}">
+          <img class="mascot-grey" src="{{ $img.RelPermalink }}"
+            width="{{ $img.Width }}" height="{{ $img.Height }}"
+            alt="{{ $m.alt }}" loading="lazy" />
+          <img class="mascot-lit" src="{{ $img.RelPermalink }}"
+            alt="" aria-hidden="true" loading="lazy" />
+        </div>
+      {{- end -}}
+    {{- end -}}
+  </div>
+  {{- with $.Page.Params.mascotCredit }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>
+{{- end -}}

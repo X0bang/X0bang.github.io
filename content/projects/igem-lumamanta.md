@@ -9,6 +9,16 @@ venueLogo: "images/logos/igem.svg"
 status: "Silver Medal"
 thumbPoster: "images/projects/igem-lumamanta/detection-poster.webp"
 thumb: "images/projects/igem-lumamanta/detection.webp"
+# The team's own drawings. mascotPeek leans in from the card's right edge on
+# the index; the pair below are placed in the page with {{< mascots >}}.
+mascotPeek: "images/projects/igem-lumamanta/mascot-peek.png"
+mascotPeekCrop: "858x1604 TopRight"
+mascots:
+  - src: "images/projects/igem-lumamanta/mascot-lens.png"
+    alt: "A team mascot: a chibi scientist in a lab coat and a lavender manta-ray hood, holding a magnifying glass up to one eye, with a bacterium in a thought bubble."
+  - src: "images/projects/igem-lumamanta/mascot-sampler.png"
+    alt: "A second mascot, in a blue manta-ray hood, standing with a water sampling pail."
+mascotCredit: "Team mascots from the [ZJU-China 2025 wiki](https://2025.igem.wiki/zju-china/), CC BY 4.0."
 authors: "Technical Lead, ZJU-China · PIs: [Prof. Ming Chen](https://person.zju.edu.cn/en/0005111) & Prof. Fan Yang"
 tags: ["iGEM", "synthetic biology", "optogenetics"]
 links:
@@ -25,6 +35,8 @@ draft: false
 *LumaManta* was ZJU-China's entry to **iGEM 2025** — the International Genetically
 Engineered Machine competition, the largest synthetic-biology contest for university
 teams, judged each year at the Grand Jamboree in Paris.
+
+{{< mascots >}}
 
 Monitoring water for pollutants and environmental DNA (eDNA) usually means collecting
 samples and sending them to a lab. An all-in-one device that senses in real time has to

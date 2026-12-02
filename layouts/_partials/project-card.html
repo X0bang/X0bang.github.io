@@ -9,8 +9,10 @@
     links   list of {name, url} rendered as chips (Paper / Code / Wiki / …)
     thumbPoster  still shown in place of an animated `thumb` until it plays
     (a `thumb` ending .mp4/.webm renders as a muted, looping <video>)
+    mascotPeek   a drawing that leans in from the card's right edge on hover,
+                 with mascotPeekCrop as an optional Hugo crop spec
 */ -}}
-<div class="pub-card reveal">
+<div class="pub-card reveal{{ if .Params.mascotPeek }} has-mascot{{ end }}">
   <div class="pub-thumb">
     {{ with .Params.thumb }}
       {{- /* A still in ./assets is resized and converted; animated files have
@@ -121,5 +123,18 @@
       </div>
     {{ end }}
   </div>
+
+{{- /* The project's own mascot, parked off the right edge until the card is
+       hovered. Decorative, and marked as such: the card already says in words
+       everything the drawing says. */ -}}
+{{ with .Params.mascotPeek }}
+  {{- with resources.Get . -}}
+    {{- $m := . -}}
+    {{- with $.Params.mascotPeekCrop }}{{ $m = $m.Crop . }}{{ end -}}
+    {{- $m = ($m.Resize "208x").Process "webp q82" -}}
+    <img class="card-mascot" src="{{ $m.RelPermalink }}" alt="" aria-hidden="true"
+      width="{{ $m.Width }}" height="{{ $m.Height }}" loading="lazy" />
+  {{- end -}}
+{{ end }}
 
 </div>
