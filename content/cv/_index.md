@@ -76,7 +76,7 @@ Pairing serum metabolomics with liver transcriptomics across **174 samples** lef
 method. Each was therefore required to clear four independent tests: a sex-by-disease
 interaction, independence from tumour burden, reversal under intervention, and a
 corroborating enzyme in the transcriptome. **About 20 passed all four**, some **13 of them
-not previously reported** in this context, and together they outline an estrogen-driven
+not previously reported** in this context, and together they outline an oestrogen-driven
 metabolic axis. This is the work behind the *Nature Cancer* submission above.
 {{< /cv >}}
 

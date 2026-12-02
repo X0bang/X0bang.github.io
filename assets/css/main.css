@@ -1287,8 +1287,13 @@ button {
   letter-spacing: 0.08em;
 }
 
+/* The doctorate has not started. It is set a size down and at the lighter
+   of the two weights, so the line reads as what comes next rather than as
+   what is true now. The colour stays --body: at this size --muted measures
+   3.44:1 over the translucent card and would fail AA. */
 .title-line:nth-child(2) {
-  font-size: 13.5px;
+  font-size: 12.5px;
+  font-weight: 500;
 }
 
 .title-line:nth-child(3) {
@@ -3595,10 +3600,6 @@ button {
     font-size: 26px;
   }
 
-  #my-title {
-    display: none;
-  }
-
   #my-desc {
     position: absolute;
     inset: 0;
@@ -3888,6 +3889,16 @@ button {
     letter-spacing: 0.08em;
   }
 
+  /* The steps between the three lines have to shrink with them, or the
+     doctorate ends up larger than the degree being read now. */
+  .title-line:nth-child(2) {
+    font-size: 11px;
+  }
+
+  .title-line:nth-child(3) {
+    font-size: 13px;
+  }
+
 
 
   #my-email {
@@ -4166,5 +4177,13 @@ button {
   .cover,
   .cover-deep {
     display: none !important;
+  }
+
+  /* Anything below the fold has never been scrolled into view, so the
+     observer has not revealed it and it would print as blank paper. */
+  .anim .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

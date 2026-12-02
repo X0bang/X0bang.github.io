@@ -46,7 +46,7 @@ enableRobotsTXT = true
   ]
 
   # Used in the footer; the card carries the institution in `tagline` instead.
-  affiliation = "College of Life Sciences, Zhejiang University"
+  affiliation = "School of Life Sciences, Zhejiang University"
 
   # Printed on the cover card, first one first. Leave the list empty to hide
   # the line. The first address is also the one the Email icon links to.

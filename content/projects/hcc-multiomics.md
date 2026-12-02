@@ -50,7 +50,7 @@ independent lines of evidence** from each metabolite:
 **About 20 clear all four** (permutation *p* = 0.001), and **roughly 13 of those have not
 been reported before** in the context of HCC sex dimorphism.
 
-Together they outline an **estrogen (ERα)-driven metabolic reprogramming axis**, whose
+Together they outline an **oestrogen (ERα)-driven metabolic reprogramming axis**, whose
 direction was confirmed rather than assumed: the intervention arm pushes the system both
 ways, and the markers move accordingly.
 
