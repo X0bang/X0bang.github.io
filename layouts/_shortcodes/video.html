@@ -1,0 +1,40 @@
+{{- /*
+  A clip inside a project page, framed and captioned like a figure.
+
+    {{< video src="images/projects/igem-nest/famd.mp4"
+      poster="images/projects/igem-nest/famd-poster.webp"
+      caption="What it shows" >}}
+
+  Sources live under static/ — the asset pipeline re-encodes images, not
+  video — so the paths are used as given, the way the animated thumbs are.
+
+  Muted and looping, because there is nothing to hear: the clip is a figure
+  that moves. It carries `controls` and `preload="none"` rather than
+  autoplay, so nothing is fetched until the reader asks for it. The thumbs
+  and the hero autoplay instead, started by the observer in main.js when they
+  scroll into view; a figure in the body is not on that list, and a 600KB
+  download that begins on its own is not what a reader scrolling past a
+  paragraph asked for.
+
+  Pass width= to cap it, as with {{< figure >}}.
+*/ -}}
+{{- $src := partial "static-url.html" (.Get "src") -}}
+{{- $poster := "" -}}
+{{- with .Get "poster" }}{{ $poster = partial "static-url.html" . }}{{ end -}}
+{{- $caption := .Get "caption" -}}
+{{- $width := .Get "width" -}}
+
+<figure class="fig{{ if $width }} fig-narrow{{ end }}"
+  {{ with $width }}style="{{ printf "max-width: %s" . | safeCSS }}"{{ end }}>
+  <video
+    muted
+    loop
+    playsinline
+    controls
+    preload="none"
+    {{ with $poster }}poster="{{ . }}"{{ end }}
+    {{ with $caption }}aria-label="{{ . | plainify }}"{{ end }}>
+    <source src="{{ $src }}" type="video/mp4" />
+  </video>
+  {{ with $caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

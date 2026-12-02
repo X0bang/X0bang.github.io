@@ -9,8 +9,17 @@ venueLogo: "images/logos/igem.svg"
 status: "Gold Medal"
 # Animated thumb, so it lives in static/ (the asset pipeline would flatten it);
 # `-hero`/`-hero-poster` siblings are picked up for the banner at the top.
-thumbPoster: "images/projects/igem-nest/magnetic-assembly-poster.webp"
-thumb: "images/projects/igem-nest/magnetic-assembly.webp"
+thumbPoster: "images/projects/igem-nest/nest-return-poster.webp"
+thumb: "images/projects/igem-nest/nest-return.webp"
+# The team's own drawings, placed in the page with {{< mascots >}}.
+mascots:
+  - src: "images/projects/igem-nest/mascot-flying.png"
+    alt: "The team's guide bird in flight, a round pale-blue bird with its wings raised and a yellow tail."
+  - src: "images/projects/igem-nest/mascot-perched.png"
+    alt: "The same bird perched and facing forward, with pink cheeks and yellow feet."
+  - src: "images/projects/igem-nest/mascot-nest.png"
+    alt: "The end of a long bone drawn as a nest, its cartilage surface forming the cup."
+mascotCredit: "Team mascots from the [ZJU-China 2026 wiki](https://2026.igem.wiki/zju-china/), CC BY 4.0."
 authors: "Dry Lab Lead, ZJU-China"
 tags: ["igem", "molecular dynamics", "protein engineering", "synthetic biology"]
 links:
@@ -66,6 +75,10 @@ clustering the end of the 280 K trajectory on Cα RMSD at a 6 Å cutoff, then co
 to Martini 3 with martinize2 — 579 beads per chain for 2KY-5 and 964 for 2KY-10 — and
 packed into hydrated multi-chain boxes at roughly 100 mg/mL, the concentration the wet lab
 actually gels.
+
+{{< video src="images/projects/igem-nest/famd.mp4"
+  poster="images/projects/igem-nest/famd-poster.webp"
+  caption="100 ns of enhanced sampling on one 2KY-5 chain, the four replicas side by side. Each starts from the same extended structure and collapses; the warmer replicas explore further, which is the point of running them at four temperatures rather than one." >}}
 
 Crosslinks were then written in explicitly, as harmonic bonds between tyrosine beads
 (*r*₀ = 0.35 nm, *k* = 4000 kJ mol⁻¹ nm⁻²), with candidate pairs drawn together beforehand by
@@ -167,6 +180,9 @@ that test, not a measured improvement.
 
 ## Anisotropy under a magnetic field
 
+{{< figure src="images/projects/igem-nest/magnetic-assembly.webp"
+  caption="The idea, as the team drew it: scaffold chains carrying magnetic particles, scattered at first, drawn into register once the field is on. A schematic, not a recording — the experimental version is in the wiki's proof-of-concept microscopy." >}}
+
 One of the plug-in modules aligns magnetic nanoparticles in the gel before it sets, so that
 the set material is anisotropic in the way cartilage is. Once those particles are in, a
 protein network in water is no longer the right description, and the molecular models are
@@ -186,5 +202,4 @@ moduli — and coarse-grains them upward to the scale a sample is actually measu
 ZJU-China took a **Gold Medal** at the iGEM 2026 Grand Jamboree in Paris, and NEST was
 nominated for **Best Biomanufacturing Project** and **Best Entrepreneurship**.
 
-{{< figure src="images/projects/igem-nest/guide-bird.png" width="170px"
-  caption="The [team wiki](https://2026.igem.wiki/zju-china/)'s guide bird." >}}
+{{< mascots >}}
