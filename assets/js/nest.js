@@ -268,7 +268,37 @@
     }
   );
 
-  /* ---- 4. Numbers that count up, once, when half of them is in view ------
+  /* ---- 4. A clip that starts itself when it is reached --------------------
+
+     {{< video autoplay="true" >}} leaves `preload="none"` on the element and
+     marks it instead, so the file is still not fetched until the reader is
+     at it — and then it is fetched and played rather than waiting for a
+     click. Muted, so no autoplay policy stands in the way; `controls` stay,
+     so it can be replayed or scrubbed. If play() is refused the poster is
+     simply still there with its button, which is where this started. */
+
+  var autoClips = document.querySelectorAll("video[data-autoplay]");
+  if (autoClips.length && !reduced && "IntersectionObserver" in window) {
+    var vio = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          vio.unobserve(en.target);
+          var v = en.target;
+          v.preload = "auto";
+          v.muted = true; // belt and braces: an unmuted play() is refused
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        });
+      },
+      { rootMargin: "60px 0px", threshold: 0.35 }
+    );
+    Array.prototype.forEach.call(autoClips, function (v) {
+      vio.observe(v);
+    });
+  }
+
+  /* ---- 5. Numbers that count up, once, when half of them is in view ------
 
      As LumaManta's do, with one difference: these carry decimals — 0.51% is
      the headline number on this page — so the count is run and formatted at

@@ -389,6 +389,66 @@
   color: var(--muted);
 }
 
+/* ---- 5. The project on one sheet ----------------------------------------- */
+
+/* Wider than the other figures, which cap at 720px: this one is a poster,
+   and its axis labels and figure numbers do not survive that size. Even at
+   the full column they are small, so the sheet links to itself at full size
+   and says so on hover. */
+
+.nest-showcase {
+  max-width: none;
+  margin: 1.8em 0 1.6em;
+}
+
+.nest-showcase-open {
+  display: block;
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.nest-showcase-open img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+}
+
+.nest-showcase-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(10, 24, 48, 0.78);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s var(--ease);
+}
+
+.nest-showcase-open:hover .nest-showcase-hint,
+.nest-showcase-open:focus-visible .nest-showcase-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* A pointer is not the only way in: on a touch screen, where there is no
+   hover, the hint is simply always there. */
+@media (hover: none) {
+  .nest-showcase-hint {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* ---- Narrow screens and still pages -------------------------------------- */
 
 /* No room beside the column for a floating drawing, and one sitting on the

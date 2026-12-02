@@ -9,12 +9,15 @@
   video — so the paths are used as given, the way the animated thumbs are.
 
   Muted and looping, because there is nothing to hear: the clip is a figure
-  that moves. It carries `controls` and `preload="none"` rather than
-  autoplay, so nothing is fetched until the reader asks for it. The thumbs
-  and the hero autoplay instead, started by the observer in main.js when they
-  scroll into view; a figure in the body is not on that list, and a 600KB
-  download that begins on its own is not what a reader scrolling past a
-  paragraph asked for.
+  that moves.
+
+  With autoplay="true" it starts on its own the first time it is scrolled to,
+  the way the thumbs and the hero do. It keeps `preload="none"` and the
+  page's script does the starting, rather than the `autoplay` attribute: the
+  attribute fetches the file as soon as the page loads, and a 600KB download
+  that begins before the reader is anywhere near the figure is not what
+  scrolling past a paragraph asked for. Without the parameter, or without
+  the script, the clip waits for its own play button.
 
   Pass width= to cap it, as with {{< figure >}}.
 */ -}}
@@ -32,6 +35,7 @@
     playsinline
     controls
     preload="none"
+    {{ if eq (.Get "autoplay") "true" }}data-autoplay{{ end }}
     {{ with $poster }}poster="{{ . }}"{{ end }}
     {{ with $caption }}aria-label="{{ . | plainify }}"{{ end }}>
     <source src="{{ $src }}" type="video/mp4" />

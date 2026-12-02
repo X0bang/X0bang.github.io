@@ -4,10 +4,15 @@
   gliding across it, a play button that keeps sending out a ring, and the
   title set low on the left.
 
-    {{< nest/film id="6626b25e-…" kicker="Project promotion · 2:03"
+    {{< nest/film id="6626b25e-…" kicker="Project promotion · 2:01"
       name="NEST — A home for cartilage"
       still="images/projects/igem-nest/film-poster.jpg"
-      bird="images/projects/igem-nest/bird-fly-a.png" >}}
+      bird="images/projects/igem-nest/bird-fly-a.png"
+      stop="121" >}}
+
+  `stop` is a whole second at which the player stops, short of the end —
+  PeerTube takes it on the embed and on the watch page alike, so the link
+  behaves the same way for a reader without the script.
 
   Nothing is fetched from video.igem.org until the reader asks for it: what
   the page carries is a still of its own and a link to the film's page, and
@@ -19,6 +24,9 @@
 */ -}}
 {{- $id := .Get "id" -}}
 {{- $name := .Get "name" -}}
+{{- $stop := .Get "stop" -}}
+{{- $watch := printf "https://video.igem.org/w/%s" $id -}}
+{{- with $stop }}{{ $watch = printf "%s?stop=%s" $watch . }}{{ end -}}
 {{- $still := partial "static-url.html" (.Get "still") -}}
 {{- with resources.Get (.Get "still") -}}
   {{- $still = ((.Resize "1600x").Process "webp q80").RelPermalink -}}
@@ -31,9 +39,9 @@
 <figure class="nest-film">
   <a
     class="nest-film-poster"
-    href="https://video.igem.org/w/{{ $id }}"
+    href="{{ $watch }}"
     rel="noopener"
-    data-embed="https://video.igem.org/videos/embed/{{ $id }}?autoplay=1&amp;title=0&amp;warningTitle=0&amp;peertubeLink=0"
+    data-embed="https://video.igem.org/videos/embed/{{ $id }}?autoplay=1&amp;title=0&amp;warningTitle=0&amp;peertubeLink=0{{ with $stop }}&amp;stop={{ . }}{{ end }}"
     data-title="ZJU-China 2026: {{ $name }} — project promotion video"
     aria-label="Play the ZJU-China 2026 promotion film, two minutes, on iGEM's video server"
   >

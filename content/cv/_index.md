@@ -42,7 +42,7 @@ expression** and **85%+ contact retention**, across **120 µs+** of all-atom and
 coarse-grained MD on four protocols.
 {{< /cv >}}
 
-{{< cv title="**iGEM 2026: *NEST* — Dry Lab Lead**" when="Oct 2025 – Nov 2026" meta="Zhejiang University · ZJU-China" logo="images/logos/igem.svg" link="/projects/igem-nest/" >}}
+{{< cv title="**iGEM 2026: *NEST* — Advisor in Dry&Wet Lab**" when="Oct 2025 – Nov 2026" meta="Zhejiang University · ZJU-China" logo="images/logos/igem.svg" link="/projects/igem-nest/" >}}
 Coarse-grained MD of an injectable protein hydrogel predicted a compressive modulus of
 **53.05 kPa** against **53.32 kPa** measured in the wet lab — a **0.51% error**. **Gold
 Medal**, nominated for Best Biomanufacturing Project and Best Entrepreneurship.
@@ -86,7 +86,7 @@ and quorum-controlled switching.
 
 ## Honors & Awards
 
-{{< cv title="**Gold Medal, iGEM 2026 (world's largest synthetic biology competition)**" when="Nov 2026" place="Paris, France" event="iGEM Grand Jamboree" logo="images/logos/igem.svg, images/logos/igem-zjuchina.png" meta="Dry Lab Lead, ZJU-China — *NEST*; also nominated for Best Biomanufacturing Project and Best Entrepreneurship" >}}{{< /cv >}}
+{{< cv title="**Gold Medal, iGEM 2026 (world's largest synthetic biology competition)**" when="Nov 2026" place="Paris, France" event="iGEM Grand Jamboree" logo="images/logos/igem.svg, images/logos/igem-zjuchina.png" meta="Advisor in Dry&Wet Lab, ZJU-China — *NEST*; also nominated for Best Biomanufacturing Project and Best Entrepreneurship" >}}{{< /cv >}}
 
 {{< cv title="**WEHI InSPIRE Scholarship, UniMelb (A$8,000)**" when="Jun 2026" place="Melbourne, Australia" logo="images/logos/unimelb.png, images/logos/wehi.png" meta="Walter and Eliza Hall Institute, Department of Medical Biology, University of Melbourne — competitively selected, ZJU-nominated" >}}{{< /cv >}}
 
@@ -111,7 +111,7 @@ and quorum-controlled switching.
 
 ## Leadership & Volunteering
 
-{{< cv title="**Dry Lab Lead, ZJU-China iGEM 2026 Team**" when="2026" meta="Zhejiang University — led the modelling and protein-design work behind *NEST*" logo="images/logos/igem.svg" link="/projects/igem-nest/" >}}{{< /cv >}}
+{{< cv title="**Advisor in Dry&Wet Lab, ZJU-China iGEM 2026 Team**" when="2026" meta="Zhejiang University — led the modelling and protein-design work behind *NEST*" logo="images/logos/igem.svg" link="/projects/igem-nest/" >}}{{< /cv >}}
 
 {{< cv title="**Class Monitor**" when="Sep 2023 – Jul 2025" meta="School of Life Sciences & College of Yunfeng, Zhejiang University" >}}
 - Led 30+ students across two cohorts, organising 10+ career seminars and coordinating peer

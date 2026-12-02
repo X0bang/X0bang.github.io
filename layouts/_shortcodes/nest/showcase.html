@@ -1,0 +1,38 @@
+{{- /*
+  The project on one sheet: the technical route across the top, the team's
+  results underneath.
+
+    {{< nest/showcase src="images/projects/igem-nest/project-showcase.png"
+      caption="What it shows" >}}
+
+  Wider than {{< figure >}}, which caps at 720px — the panels carry axis
+  labels and figure numbers, and at that size none of it can be read. It
+  still cannot all be read in a column, so the sheet is a link to itself at
+  full size; a reader who wants the numbers opens it.
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- $caption := .Get "caption" -}}
+{{- $alt := .Get "alt" | default $caption -}}
+{{- $full := "" -}}
+{{- $w := "" -}}{{- $h := "" -}}
+{{- with resources.Get $src -}}
+  {{- $img := . -}}
+  {{- if gt .Width 1760 }}{{ $img = .Resize "1760x" }}{{ end -}}
+  {{- $img = $img.Process "webp q84" -}}
+  {{- $src = $img.RelPermalink -}}
+  {{- $w = $img.Width -}}{{- $h = $img.Height -}}
+  {{- $big := . -}}
+  {{- if gt .Width 2560 }}{{ $big = .Resize "2560x" }}{{ end -}}
+  {{- $full = ($big.Process "webp q86").RelPermalink -}}
+{{- else -}}
+  {{- $src = $src | relURL -}}{{- $full = $src -}}
+{{- end -}}
+
+<figure class="fig nest-showcase">
+  <a href="{{ $full }}" class="nest-showcase-open" aria-label="Open the project sheet at full size">
+    <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy"
+      {{ with $w }}width="{{ . }}"{{ end }} {{ with $h }}height="{{ . }}"{{ end }} />
+    <span class="nest-showcase-hint" aria-hidden="true">Open full size</span>
+  </a>
+  {{ with $caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

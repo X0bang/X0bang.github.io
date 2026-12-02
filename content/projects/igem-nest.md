@@ -24,7 +24,7 @@ guideBird:
 guideBirdCredit: "Guide bird and nest from the ZJU-China 2026 wiki, CC BY 4.0."
 # The page loads css/nest.css and js/nest.js for the bird and the film.
 pageAssets: nest
-authors: "Dry Lab Lead, ZJU-China"
+authors: "Advisor in Dry&Wet Lab, ZJU-China"
 tags: ["igem", "molecular dynamics", "protein engineering", "synthetic biology"]
 links:
   - name: "Wiki"
@@ -70,10 +70,11 @@ I ran the dry lab — the modelling that had to produce that number ahead of the
 the protein design behind the ligation chemistry.
 
 {{< nest/film id="6626b25e-37f5-4fbc-8f49-a9897496b6b0"
-  kicker="Project promotion · 2:03"
+  kicker="Project promotion · 2:01"
   name="NEST — A home for cartilage"
   still="images/projects/igem-nest/film-poster.jpg"
-  bird="images/projects/igem-nest/bird-fly-a.png" >}}
+  bird="images/projects/igem-nest/bird-fly-a.png"
+  stop="121" >}}
 
 ## Predicting the modulus of a construct the model was never fitted to
 
@@ -90,6 +91,7 @@ actually gels.
 
 {{< video src="images/projects/igem-nest/famd.mp4"
   poster="images/projects/igem-nest/famd-poster.webp"
+  autoplay="true"
   caption="100 ns of enhanced sampling on one 2KY-5 chain, the four replicas side by side. Each starts from the same extended structure and collapses; the warmer replicas explore further, which is the point of running them at four temperatures rather than one." >}}
 
 Crosslinks were then written in explicitly, as harmonic bonds between tyrosine beads
@@ -224,6 +226,14 @@ moduli — and coarse-grains them upward to the scale a sample is actually measu
 
 ZJU-China took a **Gold Medal** at the iGEM 2026 Grand Jamboree in Paris, and NEST was
 nominated for **Best Biomanufacturing Project** and **Best Entrepreneurship**.
+
+Everything above is the modelling half. The sheet below is the whole project, the team's
+work included — the route from plasmid to injected gel across the top, and under it the
+measurements the models were trying to get ahead of.
+
+{{< nest/showcase src="images/projects/igem-nest/project-showcase.png"
+  alt="A one-sheet summary of NEST: a five-step technical route — program, produce, ligate, photocure, deliver — above eight panels of wet-lab results."
+  caption="NEST on one sheet. **Top**, the route: the scaffold and the functional peptides encoded and expressed separately in *E. coli*, joined through the SnoopTag2–DogTag interface, then injected, aligned in a magnetic field and set by Ru/SPS under 450 nm light. **Bottom**, what the bench measured — gelation, network morphology, the stiffness that rises with repeat number, cartilage gene expression, and the four plug-in modules. Figure numbers are the wiki's Proof of Concept page. Open it full size for the axes." >}}
 
 The bird that has been reading over your shoulder is the team's, from the
 [NEST wiki](https://2026.igem.wiki/zju-china/), as is the nest it has just
