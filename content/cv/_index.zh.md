@@ -7,14 +7,14 @@ description: "张博越的简历 —— 教育背景、科研经历、技能与�
 ## 教育背景
 
 {{< cv title="**浙江大学** —— 生物物理学直博生" when="2027 年 9 月 – 2032 年 6 月（预期）" meta="生命科学学院与基础交叉研究院联合培养 · 导师[周如鸿教授](http://iqb.zju.edu.cn/a/rencai/zzjs/2021/1220/75.html)，欧阳颀院士（中国科学院）共同指导" logo="images/logos/zju.svg" >}}
-- **方向：**面向蛋白质动力学与设计的、以物理为基础的机器学习
+- **方向**：面向蛋白质动力学与设计的、以物理为基础的机器学习
 {{< /cv >}}
 
 {{< cv title="**香港中文大学** —— 交换生" when="2026 年 9 月 – 2026 年 12 月" meta="国际亚洲研究课程（IASP）" logo="images/logos/cuhk.png" >}}{{< /cv >}}
 
 {{< cv title="**浙江大学** —— 生物科学学士，生物信息学方向" when="2023 年 9 月 – 2027 年 6 月（预期）" meta="GPA 3.65 / 4.0" logo="images/logos/zju.svg" >}}
-- **主要课程：**计算生物学（98/100）、生物信息学（97/100）、生物物理学（96/100）
-- **荣誉：**专业优秀奖学金、学业优秀先进个人
+- **主要课程**：计算生物学（98/100）、生物信息学（97/100）、生物物理学（96/100）
+- **荣誉**：专业优秀奖学金、学业优秀先进个人
 {{< /cv >}}
 
 ## 论文
@@ -23,7 +23,7 @@ description: "张博越的简历 —— 教育背景、科研经历、技能与�
 
 ## 科研经历
 
-访问[项目页面](/projects/)了解更多。
+访问[项目页面](/zh/projects/)了解更多。
 
 {{< cv title="**CrtW 与 CrtZ 的计算设计以提高虾青素合成效率**" when="2025 年 9 月 – 至今" meta="浙江大学周如鸿课题组 · 姜杨伟师兄指导 · PI [周如鸿教授](http://iqb.zju.edu.cn/a/rencai/zzjs/2021/1220/75.html)" logo="images/logos/zju-eagle.png" link="/projects/crtw-enzyme/" >}}
 虾青素的产量受制于通路中的一个酶 —— 酮化酶 CrtW，它必须把 β-胡萝卜素的两端都送到反应中心。模拟给出了它反应慢的原因：一端在 96.6% 的轨迹时间里处于正确位置，另一端只有 10.2%。单点突变 **A234L** 把后者提高到 96.4%，同时没有挤走前者；携带该突变的酶在体外使**虾青素产量比野生型提高 46.7%**。
@@ -55,14 +55,14 @@ description: "张博越的简历 —— 教育背景、科研经历、技能与�
 
 ## 技能
 
-- **模拟与自由能：** GROMACS、全原子与 MARTINI 3 粗粒化分子动力学、伞形采样 / 拉伸分子动力学、PMF 与自由能计算、CHARMM-GUI、COMSOL / 有限元分析
-- **蛋白质设计与机器学习：** Rosetta（FuncLib、FastRelax）、PyRosetta、ESM2、ThermoMPNN、
+- **模拟与自由能**：GROMACS、全原子与 MARTINI 3 粗粒化分子动力学、伞形采样 / 拉伸分子动力学、PMF 与自由能计算、CHARMM-GUI、COMSOL / 有限元分析
+- **蛋白质设计与机器学习**：Rosetta（FuncLib、FastRelax）、PyRosetta、ESM2、ThermoMPNN、
   AlphaFold3、PyMOL；scikit-learn、XGBoost
-- **编程与计算：** Python、R、Bash/Shell、C；Linux、高性能集群作业调度（Slurm）
-- **数据科学与组学：**转录组学、代谢组学、WGCNA、DESeq2、TCGA、GEO、pandas、NumPy、SciPy
-- **分子与合成生物学：** CRISPR-i/a、光遗传学、Gibson 组装、分子克隆、定点突变、GSMM
-- **细胞与蛋白实验：**人原代 T 细胞 / Jurkat / HEK293T 培养、病毒制备与纯化、流式细胞术、脱颗粒实验、蛋白表达与纯化、Western blot、免疫荧光、共聚焦显微镜
-- **语言：**英语（雅思 6.5）、中文（母语）
+- **编程与计算**：Python、R、Bash/Shell、C；Linux、高性能集群作业调度（Slurm）
+- **数据科学与组学**：转录组学、代谢组学、WGCNA、DESeq2、TCGA、GEO、pandas、NumPy、SciPy
+- **分子与合成生物学**：CRISPR-i/a、光遗传学、Gibson 组装、分子克隆、定点突变、GSMM
+- **细胞与蛋白实验**：人原代 T 细胞 / Jurkat / HEK293T 培养、病毒制备与纯化、流式细胞术、脱颗粒实验、蛋白表达与纯化、Western blot、免疫荧光、共聚焦显微镜
+- **语言**：英语（雅思 6.5）
 
 ## 荣誉与奖项
 
