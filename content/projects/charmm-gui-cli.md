@@ -6,60 +6,95 @@ weight: 2
 selected: true
 venue: "Open source"
 status: "Ongoing"
-# A still goes in assets/images/projects/charmm-gui-cli/ and `thumb` names it;
-# a clip goes in static/ under the same path and wants a `thumbPoster` still.
-# thumbPoster: "images/projects/charmm-gui-cli/poster.jpg"
-# thumb: "images/projects/charmm-gui-cli/<file>.png"
+thumbPoster: "images/projects/charmm-gui-cli/poster.jpg"
+thumb: "images/projects/charmm-gui-cli/assembly.mp4"
 tags: ["molecular dynamics", "tooling", "open source"]
 links:
   - name: "Code"
     url: "https://github.com/X0bang/charmm-gui-cli"
-summary: "CHARMM-GUI's membrane builder only runs in a browser. This drives it from a script instead, so batches and parameter sweeps run unattended and a job that dies resumes where it stopped."
+  - name: "Benchmark"
+    url: "https://github.com/X0bang/charmm-gui-cli/tree/main/benchmark"
+summary: "A command-line client for CHARMM-GUI membrane building: verified inputs, resumable batch runs without duplicate submission, and acceptance checks on every system. Benchmarked against manual web assembly at 0.10–0.14 Å Cα RMSD."
 draft: false
 ---
 
-## The problem
+## Motivation
 
-Every membrane simulation I run starts the same way: a protein and a lipid bilayer have to
-be assembled into a solvated, ionised, equilibrated system. CHARMM-GUI does this well, and
-it only does it in a browser.
+Every membrane simulation starts with the same step: a protein, often with a bound ligand,
+has to be embedded in a lipid bilayer, solvated, neutralised and parameterised. CHARMM-GUI
+is the standard tool for this, and its membrane builder runs in a browser.
 
-That is fine for one system. It is not fine for the way the work actually goes. Screening
-four transmembrane designs means four systems; a lipid-composition sweep means a dozen;
-and each one is the same twenty minutes of clicking through the same wizard, with the same
-chances to misremember which terminal patch was used on the third one. Worse, a run that
-fails halfway — and they do fail halfway — has to be started again from the first page.
+Interactive assembly works for a single system. It does not scale to how the work actually
+proceeds: four transmembrane designs mean four systems, and a lipid-composition sweep
+means a dozen. Each system is built by repeating the same wizard, and each repetition can
+quietly diverge in a terminal patch or a protonation state. A build that fails midway has
+to be restarted from the first page, and the provenance of the final system is not recorded
+anywhere.
 
-None of that is recorded anywhere. The provenance of a system built by hand lives in
-whoever built it.
+## Design
 
-## What it does
+`charmm-gui-cli` runs the full path from a protein and ligand file, or a YAML
+configuration, to a validated simulation system: local preflight, upload, parameterisation,
+membrane assembly, download and acceptance. It uses CHARMM-GUI's REST API and drives the
+web interface only for the steps the API does not expose.
 
-`charmm-gui-cli` takes a protein and a ligand through the whole path — preflight, build,
-download, verification — from a YAML file.
+**Preflight.** Inputs are checked locally before anything is submitted. This covers
+alternate locations, selenomethionine, terminal patches, histidine states and chain breaks,
+as well as the ligand bond graph and stereochemistry from SDF, mol2 or PDBQT (via RDKit and
+Meeko). Chemistry is never inferred: bonds are not guessed from distances, and ambiguous
+input is rejected with a reason.
 
-**Preflight** handles what otherwise breaks the build three pages in: alternate location
-indicators, selenomethionine to methionine, terminal patches, ligand parameterisation
-through RDKit and Meeko.
+**Provenance.** Prepared inputs, parameters and archives are sealed with hashes. Every
+task directory records what was requested, what was applied and what came back from the
+server.
 
-**Build and download** drive the builder itself. Batches and parameter sweeps run
-unattended, and a job that dies partway **resumes instead of starting over** — the single
-feature that changes how the tool feels to use.
+**Recovery without resubmission.** The intent of each submission is recorded before it is
+sent. A run interrupted by a network failure, an expired session or an operator stop resumes
+from the last confirmed step. A request whose outcome is unknown is reconciled by
+read-only queries and is never resent automatically.
 
-**Verification** checks the system that comes back rather than trusting it: composition,
-box, ion count.
+**Acceptance.** Every returned system is checked against its input: composition, box,
+ions, charge, normal termination of each CHARMM step, the ligand bond graph and pose, and
+GROMACS `grompp`.
 
-Because the input is a file, the system is reproducible and the record of how it was built
-is the file itself.
+**Scale.** Batches and parameter sweeps run unattended with throttled submission. Several
+CHARMM-GUI accounts can be registered, which suits shared HPC installations; each task stays
+bound to the account that started it.
 
-## How it came about
+## Benchmark
 
-It started as a [Dify](https://dify.ai/) workflow while I was setting up systems for the
-[CrtW redesign](/projects/crtw-enzyme/). That worked, but it tied the thing to one
-platform and one UI. I rewrote it as a plain command-line tool so a shell script — or an
-agent — can drive it directly, with no service in between.
+To test equivalence with the established workflow, I rebuilt a set of membrane
+protein–ligand systems with the CLI: one wild type and three variants, in a POPE:POPG (7:3)
+bilayer. The comparison set consists of systems assembled manually through the web
+interface from the same coordinates and ligand file. The tolerances were registered before
+submission, and the full protocol and data are in the
+[repository](https://github.com/X0bang/charmm-gui-cli/tree/main/benchmark).
 
-It is now how I set up every membrane system I run, including the
+{{< figure src="images/projects/charmm-gui-cli/benchmark.png"
+  alt="Benchmark figure comparing CLI and web-assembled membrane systems"
+  caption="CLI and web assembly of identical input (blue, CLI; orange, web). **a**, Assembly routes. **b**, **c**, Superposed systems at the same view and scale. **d**, Spread of five wild-type builds from two accounts, relative to tolerance. **e**, Placement and membrane-environment metrics for seven registered pairs, as (CLI − web) / tolerance. **f**, Bland–Altman plots of system size. **g**, **h**, Ligand RMSD to the input structure." >}}
+
+- **Equivalence:** across seven registered pairs, protein identity, placement and
+  membrane environment agree within tolerance. Cα RMSD is 0.10–0.14 Å and tilt differs by at
+  most 0.07°.
+- **System size:** size follows the membrane input mode. The API takes a lateral margin
+  rather than lipid counts, so the CLI systems are 3–17% larger at the same packing density.
+- **Ligand fidelity:** in all eight CLI systems, the ligand reproduces the input bond graph
+  and all 11 double-bond configurations, with a pose RMSD of 0.12–0.43 Å.
+- **Reproducibility:** five builds from two accounts give identical lipid counts and box
+  dimensions. Water counts vary by 0.07%.
+
+{{< figure src="images/projects/charmm-gui-cli/recovery-timeline.png"
+  caption="Timeline of the eight benchmark builds. The runs included network failures, an operator interruption and resume attempts under a non-matching account. Every interrupted task resumed to completion, and the 16 remote job IDs are unique: no request was submitted twice." >}}
+
+## Origin
+
+The tool began as a [Dify](https://dify.ai/) workflow while I was preparing systems for the
+[CrtW redesign](/projects/crtw-enzyme/). That version tied the process to one platform and
+one interface, so I rewrote it as a standalone command-line program that a shell script, or
+an agent, can drive directly.
+
+It is now how I build every membrane system I simulate, including those in the
 [trimeric TMD work](/projects/procar3-trimer/).
 
-Tools: Python 3.10+, RDKit, Meeko, YAML, GROMACS, GitHub Actions CI.
+Tools: Python 3.10+, RDKit, Meeko, gemmi, YAML, GROMACS, GitHub Actions CI.

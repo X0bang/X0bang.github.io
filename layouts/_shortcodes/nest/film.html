@@ -1,9 +1,12 @@
 {{- /*
-  The team's promotion film, from iGEM's own video server.
+  The team's promotion film, from iGEM's own video server, built the way
+  lumamanta/video.html is: a 16:9 plate of the team's own art, the mascot
+  gliding across it, a play button that keeps sending out a ring, and the
+  title set low on the left.
 
     {{< nest/film id="6626b25e-…" kicker="Project promotion · 2:03"
       name="NEST — A home for cartilage"
-      poster="images/projects/igem-nest/magnetic-assembly-poster.webp"
+      still="images/projects/igem-nest/film-poster.jpg"
       bird="images/projects/igem-nest/bird-fly-a.png" >}}
 
   Nothing is fetched from video.igem.org until the reader asks for it: what
@@ -11,18 +14,18 @@
   nest.js turns a click on it into the player itself, playing, in place.
   Without the script the link simply goes to iGEM.
 
-  The bird is the play button, since it is already the thing leading the
-  reader down this page.
+  The still is a frame of the film, pulled through iGEM's own embed player —
+  the server declines to serve the file directly and says to use the player.
 */ -}}
 {{- $id := .Get "id" -}}
 {{- $name := .Get "name" -}}
-{{- $poster := partial "static-url.html" (.Get "poster") -}}
-{{- with resources.Get (.Get "poster") -}}
-  {{- $poster = ((.Resize "1120x").Process "webp q80").RelPermalink -}}
+{{- $still := partial "static-url.html" (.Get "still") -}}
+{{- with resources.Get (.Get "still") -}}
+  {{- $still = ((.Resize "1600x").Process "webp q80").RelPermalink -}}
 {{- end -}}
 {{- $bird := "" -}}
 {{- with resources.Get (.Get "bird") -}}
-  {{- $bird = ((.Resize "200x").Process "webp q86").RelPermalink -}}
+  {{- $bird = ((.Resize "220x").Process "webp q86").RelPermalink -}}
 {{- end -}}
 
 <figure class="nest-film">
@@ -32,12 +35,13 @@
     rel="noopener"
     data-embed="https://video.igem.org/videos/embed/{{ $id }}?autoplay=1&amp;title=0&amp;warningTitle=0&amp;peertubeLink=0"
     data-title="ZJU-China 2026: {{ $name }} — project promotion video"
-    aria-label="Play the ZJU-China 2026 promotion film on iGEM's video server"
+    aria-label="Play the ZJU-China 2026 promotion film, two minutes, on iGEM's video server"
   >
-    <img src="{{ $poster }}" alt="" loading="lazy" />
+    <img class="nest-film-still" src="{{ $still }}" alt="" width="1920" height="1080" loading="lazy" />
     {{ with $bird }}
       <img class="nest-film-bird" src="{{ . }}" alt="" aria-hidden="true" loading="lazy" />
     {{ end }}
+    <span class="nest-film-play" aria-hidden="true"></span>
     <span class="nest-film-label" aria-hidden="true">
       <span class="nest-film-kicker">{{ .Get "kicker" }}</span>
       <span class="nest-film-name">{{ $name }}</span>

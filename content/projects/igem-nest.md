@@ -72,7 +72,7 @@ the protein design behind the ligation chemistry.
 {{< nest/film id="6626b25e-37f5-4fbc-8f49-a9897496b6b0"
   kicker="Project promotion · 2:03"
   name="NEST — A home for cartilage"
-  poster="images/projects/igem-nest/magnetic-assembly-poster.webp"
+  still="images/projects/igem-nest/film-poster.jpg"
   bird="images/projects/igem-nest/bird-fly-a.png" >}}
 
 ## Predicting the modulus of a construct the model was never fitted to
@@ -215,6 +215,12 @@ moduli — and coarse-grains them upward to the scale a sample is actually measu
   caption="Local axial Young's modulus through the sample, from the four-phase model." >}}
 
 ## Outcome
+
+{{< nest/stats >}}
+0.51 | % | error on 2KY-16, the construct held out of the calibration
+53.05 | kPa | mean predicted modulus, against 53.32 kPa measured
+20 | | PyRosetta models behind every mutation scored
+{{< /nest/stats >}}
 
 ZJU-China took a **Gold Medal** at the iGEM 2026 Grand Jamboree in Paris, and NEST was
 nominated for **Best Biomanufacturing Project** and **Best Entrepreneurship**.

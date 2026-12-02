@@ -1,0 +1,26 @@
+{{- /*
+  Numbers that count up the first time they are seen, as lumamanta/stats.html
+  does.
+
+    {{< nest/stats >}}
+    0.51 | % | error on the construct held out of the calibration
+    53.05 | kPa | predicted modulus, against 53.32 kPa measured
+    {{< /nest/stats >}}
+
+  One line per number: value, unit, label. The markup carries the final value,
+  so without the script — or with reduced motion — the number is simply there.
+  Decimals are kept: the count runs to 0.51, not to 0.
+*/ -}}
+<div class="nest-stats">
+  {{- range split (trim .Inner "\n ") "\n" }}
+    {{- $f := split . "|" }}
+    {{- if ge (len $f) 3 }}
+      {{- $v := trim (index $f 0) " " }}
+      {{- $u := trim (index $f 1) " " }}
+    <div class="nest-stat">
+      <span class="nest-stat-value"><span class="nest-count" data-to="{{ $v }}">{{ $v }}</span>{{ with $u }}<span class="nest-stat-unit{{ if ne . "%" }} is-word{{ end }}">{{ . }}</span>{{ end }}</span>
+      <span class="nest-stat-label">{{ trim (index $f 2) " " | markdownify }}</span>
+    </div>
+    {{- end }}
+  {{- end }}
+</div>

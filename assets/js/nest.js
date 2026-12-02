@@ -267,4 +267,47 @@
       });
     }
   );
+
+  /* ---- 4. Numbers that count up, once, when half of them is in view ------
+
+     As LumaManta's do, with one difference: these carry decimals — 0.51% is
+     the headline number on this page — so the count is run and formatted at
+     the precision the markup already states, rather than floored to an
+     integer on the way up. */
+
+  var counts = document.querySelectorAll(".nest-count");
+  if (counts.length && !reduced && "IntersectionObserver" in window) {
+    var run = function (el) {
+      var raw = el.getAttribute("data-to") || "";
+      var to = parseFloat(raw);
+      if (isNaN(to)) return;
+      var dot = raw.indexOf(".");
+      var dp = dot === -1 ? 0 : raw.length - dot - 1;
+      var t0 = null;
+      var step = function (ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / 1600, 1);
+        var e = p * p * (3 - 2 * p);
+        el.textContent = p < 1 ? (e * to).toFixed(dp) : to.toFixed(dp);
+        if (p < 1) window.requestAnimationFrame(step);
+      };
+      window.requestAnimationFrame(step);
+    };
+    var cio = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          cio.unobserve(en.target);
+          run(en.target);
+        });
+      },
+      { threshold: 0.5 }
+    );
+    Array.prototype.forEach.call(counts, function (el) {
+      var raw = el.getAttribute("data-to") || "";
+      var dot = raw.indexOf(".");
+      el.textContent = (0).toFixed(dot === -1 ? 0 : raw.length - dot - 1);
+      cio.observe(el);
+    });
+  }
 })();
