@@ -8,9 +8,8 @@ bioShort: >-
   physics-grounded machine learning for protein dynamics and design.
 
 
-  My interests are **protein and enzyme design**, **computational biology** and
-  **biophysics** — above all at the point where a computational prediction has to survive
-  contact with a bench experiment.
+  That direction brings together the three areas I work in: **protein and enzyme design**,
+  **molecular simulation**, and **machine learning applied to structure and dynamics**.
 date: 2026-07-31
 ---
 
