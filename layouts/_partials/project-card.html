@@ -16,6 +16,10 @@
 */ -}}
 <div class="pub-card reveal{{ if .Params.mascotPeek }} has-mascot{{ end }}">
   <div class="pub-thumb">
+    {{- /* The picture is a second way into the project. The title below is the
+           same link, so this one is kept out of the tab order and hidden from
+           assistive tech rather than read out twice. */ -}}
+    <a class="pub-thumb-link" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
     {{ with .Params.thumb }}
       {{- /* A still in ./assets is resized and converted; animated files have
              to stay in static/, since the pipeline would flatten them. */ -}}
@@ -60,6 +64,7 @@
       {{- /* TODO: 给项目加 thumb 字段指向 static/images/ 下的图,占位块就会替换掉 */ -}}
       <span class="pub-thumb-empty" aria-hidden="true">No image</span>
     {{ end }}
+    </a>
   </div>
 
   <div class="pub-body">
