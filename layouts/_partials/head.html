@@ -2,6 +2,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+{{ partial "lang-auto.html" . }}
+
 {{- /* The same site is published twice — GitHub Pages at x0bang.github.io and
        a self-hosted copy at the custom domain — so both builds point search
        engines at one address. Without it the two are duplicate content: the
@@ -63,6 +65,17 @@
 {{- end }}
 
 <link rel="canonical" href="{{ $canonical }}" />
+{{- /* The page in each language, on the canonical host. x-default is the
+       English one: what a visitor whose language is neither should get. */ -}}
+{{- if .IsTranslated }}
+  {{- $host := strings.TrimSuffix "/" (site.Params.canonicalHost | default site.BaseURL) -}}
+  {{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale | default .Language.Lang }}" href="{{ $host }}{{ .RelPermalink }}" />
+    {{- if eq .Language.Lang "en" }}
+<link rel="alternate" hreflang="x-default" href="{{ $host }}{{ .RelPermalink }}" />
+    {{- end }}
+  {{- end }}
+{{- end }}
 {{ with .OutputFormats.Get "rss" -}}
   <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}" />
 {{ end -}}

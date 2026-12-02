@@ -7,11 +7,11 @@
 
   The section disappears on its own if the data file is removed.
 */ -}}
-{{- $items := hugo.Data.honors -}}
+{{- $items := partial "lang-data.html" "honors" -}}
 {{- if $items -}}
   <div class="honors" id="honors">
     <div class="section-head">
-      <h2 class="section-title">Selected Honors</h2>
+      <h2 class="section-title">{{ i18n "selectedHonors" }}</h2>
     </div>
 
     <div class="honors-body">

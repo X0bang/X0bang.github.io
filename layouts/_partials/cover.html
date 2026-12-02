@@ -75,7 +75,7 @@
         tabindex="0"
         role="button"
         aria-pressed="false"
-        aria-label="Show the epigraph"
+        aria-label="{{ i18n "showEpigraph" }}"
       >
         {{ with $avatar }}
           <img
@@ -120,11 +120,15 @@
 
         <div class="social-media">
           {{ range sort site.Params.social "weight" }}
+            {{- /* A link into this site follows the page's language (the CV
+                   icon on the Chinese home opens the Chinese CV). */ -}}
+            {{- $href := cond (hasPrefix .url "/") (.url | relLangURL) .url -}}
+            {{- $name := i18n (printf "social_%s" .icon) | default .name -}}
             <a
               class="icon-button {{ .icon }}"
-              href="{{ .url }}"
-              title="{{ .name }}"
-              aria-label="{{ .name }}"
+              href="{{ $href }}"
+              title="{{ $name }}"
+              aria-label="{{ $name }}"
               {{ if not (hasPrefix .url "/") }}rel="me noopener"{{ end }}
             >
               {{ partial "icon.html" .icon }}

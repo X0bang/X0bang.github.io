@@ -18,13 +18,13 @@
       class="theme-toggle"
       id="theme-toggle"
       type="button"
-      aria-label="Switch between light and dark theme"
-      title="Switch theme"
+      aria-label="{{ i18n "themeSwitch" }}"
+      title="{{ i18n "themeSwitchTitle" }}"
     >
       <span class="theme-toggle-icon" aria-hidden="true"></span>
     </button>
 
-    <a class="back-to-top" href="#top" aria-label="Back to top">&uarr;</a>
+    <a class="back-to-top" href="#top" aria-label="{{ i18n "backToTop" }}">&uarr;</a>
 
     {{ with resources.Get "js/main.js" }}
       {{- /* Fingerprinted like the stylesheet. Without it the file kept the

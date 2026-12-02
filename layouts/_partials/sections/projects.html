@@ -8,7 +8,10 @@
   back to every project while none are marked. Year comes from the `year:`
   field; topics come from `tags:`.
 */ -}}
-{{- $projects := where site.RegularPages "Section" "projects" -}}
+{{- /* The project pages exist in English only, so every language lists the
+       default site's — a Chinese home page links straight to them. */ -}}
+{{- $site := index hugo.Sites 0 -}}
+{{- $projects := where $site.RegularPages "Section" "projects" -}}
 {{- if $projects -}}
   {{- $selected := where $projects "Params.selected" true -}}
   {{- if not $selected }}{{ $selected = $projects }}{{ end -}}
@@ -23,13 +26,13 @@
 
   <div class="publications compact" id="projects">
     <div class="section-head">
-      <h2 class="section-title">Projects</h2>
-      <div class="segmented" role="tablist" aria-label="Sort projects">
+      <h2 class="section-title">{{ i18n "projects" }}</h2>
+      <div class="segmented" role="tablist" aria-label="{{ i18n "sortProjects" }}">
         <button type="button" class="active" data-view="selected" aria-pressed="true">
-          Selected
+          {{ i18n "selected" }}
         </button>
-        <button type="button" data-view="by-year" aria-pressed="false">By Year</button>
-        <button type="button" data-view="by-topic" aria-pressed="false">By Topic</button>
+        <button type="button" data-view="by-year" aria-pressed="false">{{ i18n "byYear" }}</button>
+        <button type="button" data-view="by-topic" aria-pressed="false">{{ i18n "byTopic" }}</button>
       </div>
     </div>
 
@@ -55,7 +58,7 @@
       </div>
 
       <div class="proj-view" id="projects-by-topic">
-        {{ with site.Taxonomies.tags }}
+        {{ with $site.Taxonomies.tags }}
           {{ range .Alphabetical }}
             <div class="proj-group">
               <h3 class="proj-group-label">{{ .Term }}</h3>

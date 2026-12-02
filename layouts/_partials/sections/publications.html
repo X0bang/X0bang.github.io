@@ -8,11 +8,11 @@
   projects use for their status: a submitted manuscript and a published one
   must never read alike.
 */ -}}
-{{- $items := hugo.Data.publications -}}
+{{- $items := partial "lang-data.html" "publications" -}}
 {{- if $items -}}
   <div class="talks" id="publications">
     <div class="section-head">
-      <h2 class="section-title">Publications</h2>
+      <h2 class="section-title">{{ i18n "publications" }}</h2>
     </div>
 
     <div class="talks-body">

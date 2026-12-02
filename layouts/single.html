@@ -43,7 +43,7 @@
       <div class="prose">{{ .Content }}</div>
 
       {{ if eq .Section "projects" }}
-        <p class="page-back"><a href="{{ "/projects/" | relURL }}">&larr; All projects</a></p>
+        <p class="page-back"><a href="{{ "/projects/" | relURL }}">&larr; {{ i18n "allProjects" }}</a></p>
       {{ end }}
     </article>
   </div>

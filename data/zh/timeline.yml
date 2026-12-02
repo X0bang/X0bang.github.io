@@ -1,0 +1,32 @@
+# 首页时间线的中文版。字段与 data/timeline.yml 相同，缺这个文件时首页会退回英文版。
+- date: "2027 年 9 月 — 2032 年 6 月（预期）"
+  title: "浙江大学"
+  logo: "images/logos/zju.svg"
+  subtitle: "生物物理学直博生（2027 级）"
+  desc: "导师[周如鸿教授](http://iqb.zju.edu.cn/a/rencai/zzjs/2021/1220/75.html)，欧阳颀院士共同指导"
+  url: "https://www.zju.edu.cn/"
+  brief: true
+
+- date: "2026 年 9 月 — 2026 年 12 月"
+  title: "香港中文大学"
+  logo: "images/logos/cuhk.png"
+  subtitle: "交换生，国际亚洲研究课程（IASP）"
+  desc: ""
+  url: "https://www.cuhk.edu.hk/chinese/index.html"
+  brief: true
+
+- date: "2026 年 6 月 — 2026 年 9 月"
+  title: "沃尔特与伊丽莎·霍尔医学研究所（WEHI）"
+  logo: "images/logos/unimelb.png, images/logos/wehi.png"
+  subtitle: "InSPIRE 项目访问学生（全额资助）"
+  desc: "[墨尔本大学](https://www.unimelb.edu.au/)医学生物学系"
+  url: "https://www.wehi.edu.au/"
+  brief: true
+
+- date: "2023 年 9 月 — 2027 年 6 月（预期）"
+  title: "浙江大学"
+  logo: "images/logos/zju.svg"
+  subtitle: "生物科学学士，生物信息学方向"
+  desc: ""
+  url: "https://www.zju.edu.cn/"
+  brief: true

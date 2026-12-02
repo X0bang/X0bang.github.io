@@ -342,6 +342,109 @@ button {
   top: 6px;
 }
 
+/* ---- The other language ---------------------------------------------------
+
+   A link at the end of the nav, set apart from the page names by a rule
+   rather than by colour: it is not one of the pages. Chinese here is set in
+   the body face — the mono stack has no Han glyphs and the browser would
+   substitute one of its own.
+   -------------------------------------------------------------------------- */
+
+.lang-switch {
+  position: relative;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+.lang-switch::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: 50%;
+  width: 1px;
+  height: 13px;
+  background: var(--chrome-line);
+  transform: translateY(-50%);
+}
+
+/* Stacked, the rule would sit over the link above it. */
+@media screen and (max-width: 600px) {
+  .lang-switch::before {
+    display: none;
+  }
+}
+
+/* The note shown when the page has followed the browser's language. It names
+   what happened and offers the other language; it is not a question, so it
+   leaves on its own after a while. */
+.lang-note {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 32px);
+  padding: 9px 10px 9px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+  color: var(--body);
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  transition: opacity 0.35s ease, transform 0.35s var(--ease);
+}
+
+.lang-note.is-shown {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.lang-note-undo {
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.lang-note-undo:hover {
+  border-color: var(--rule);
+  background: var(--seg-bg);
+}
+
+.lang-note-close {
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--subtle);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lang-note-close:hover {
+  color: var(--ink);
+}
+
+@media screen and (max-width: 480px) {
+  .lang-note {
+    font-size: 12.5px;
+    gap: 8px;
+    padding-left: 13px;
+  }
+}
+
 /* --------------------------------------------------------------------------
    4. Cover: portrait card, epigraph face
    -------------------------------------------------------------------------- */

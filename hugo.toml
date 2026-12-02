@@ -1,6 +1,10 @@
 baseURL = "https://x0bang.github.io/"
 locale = "en-us"
 defaultContentLanguage = "en"
+# English stays at the root, as every existing link expects; Chinese lives
+# under /zh/. Only the home page, the CV and the contact page are translated
+# (content/*.zh.md, data/zh/); the project pages are English for everyone.
+defaultContentLanguageInSubdir = false
 title = "Boyue Zhang"
 enableEmoji = true
 enableRobotsTXT = true
@@ -190,3 +194,53 @@ enableRobotsTXT = true
   # entry, so the "you are here" state never rendered.
   pageRef = "/contact/"
   weight = 3
+
+# ---------------------------------------------------------------------------
+# Languages. Strings in the templates come from i18n/<lang>.yaml; data files
+# fall back to the English ones unless data/zh/ has its own. Visitors are sent
+# to the version their browser asks for first and told so — see
+# _partials/lang-auto.html.
+# ---------------------------------------------------------------------------
+[languages]
+  [languages.en]
+    weight = 1
+    label = "English"
+    locale = "en-us"
+
+  [languages.zh]
+    weight = 2
+    label = "中文"
+    locale = "zh-cn"
+    title = "张博越"
+
+    [languages.zh.params]
+      author = "张博越"
+      authorAlternate = "Boyue Zhang"
+      description = "张博越，浙江大学生物科学专业（生物信息学方向）本科生，2027 年起直博攻读生物物理学，研究方向为基于物理的机器学习与蛋白质动力学和设计。"
+      affiliation = "浙江大学生命科学学院"
+      tagline = [
+        "浙江大学生物科学专业本科生",
+        "2027 级生物物理学直博生",
+        "@ [浙江大学](https://www.zju.edu.cn/)",
+      ]
+
+      [languages.zh.params.epigraph]
+        text = "设计，是与演化早已写下的东西对话。"
+        translation = ""
+        source = ""
+
+    [[languages.zh.menus.main]]
+      name = "项目"
+      url = "/projects/"
+      weight = 1
+
+    [[languages.zh.menus.main]]
+      name = "简历"
+      pageRef = "/cv/"
+      weight = 2
+
+    [[languages.zh.menus.main]]
+      name = "联系"
+      pageRef = "/contact/"
+      weight = 3
+

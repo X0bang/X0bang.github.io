@@ -10,8 +10,8 @@
         <ul class="contact-list">
           {{ range sort site.Params.social "weight" }}
             <li>
-              <a href="{{ .url }}" {{ if not (hasPrefix .url "/") }}rel="me noopener"{{ end }}>
-                {{ partial "icon.html" .icon }}<span>{{ .name }}</span>
+              <a href="{{ cond (hasPrefix .url "/") (.url | relLangURL) .url }}" {{ if not (hasPrefix .url "/") }}rel="me noopener"{{ end }}>
+                {{ partial "icon.html" .icon }}<span>{{ i18n (printf "social_%s" .icon) | default .name }}</span>
               </a>
             </li>
           {{ end }}
@@ -29,8 +29,7 @@
             {{ site.Params.since }}&ndash;{{ now.Year }}
           {{- end }}
           {{ site.Params.author }}.<br />
-          Built with <a href="https://gohugo.io/">Hugo</a>, hosted on
-          <a href="https://pages.github.com/">GitHub Pages</a>.
+          {{ i18n "footerBuilt" (dict "Hugo" `<a href="https://gohugo.io/">Hugo</a>` "Pages" `<a href="https://pages.github.com/">GitHub Pages</a>`) | safeHTML }}
         </p>
       </div>
     </div>

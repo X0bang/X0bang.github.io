@@ -2,23 +2,23 @@
   <div class="wrapper">
     {{- /* On the home page this is the site's name and goes nowhere useful; on
            every other page it is the way back, and should say so. */ -}}
-    <a class="site-title{{ if not .IsHome }} is-back{{ end }}" href="{{ "/" | relURL }}"
-      {{- if not .IsHome }} aria-label="Back to the home page"{{ end }}>
+    <a class="site-title{{ if not .IsHome }} is-back{{ end }}" href="{{ "/" | relLangURL }}"
+      {{- if not .IsHome }} aria-label="{{ i18n "backHome" }}"{{ end }}>
       {{- if .IsHome -}}
         {{ site.Title }}
       {{- else -}}
-        <span class="back-arrow" aria-hidden="true">&larr;</span> Home
+        <span class="back-arrow" aria-hidden="true">&larr;</span> {{ i18n "home" }}
       {{- end -}}
     </a>
 
-    <nav class="site-nav" aria-label="Main">
+    <nav class="site-nav" aria-label="{{ i18n "mainNav" }}">
       <button
         class="nav-toggle"
         id="nav-toggle"
         type="button"
         aria-expanded="false"
         aria-controls="site-nav-links"
-        aria-label="Toggle navigation"
+        aria-label="{{ i18n "toggleNav" }}"
       >
         <span class="menu-icon"></span>
       </button>
@@ -31,6 +31,7 @@
             >{{ .Name }}</a
           >
         {{ end }}
+        {{ partial "lang-switch.html" . }}
       </div>
     </nav>
   </div>
