@@ -1,19 +1,20 @@
 ---
-title: "charmm-gui-cli — A Scriptable Client for Membrane-System Construction"
+title: "molsysforge — A Scriptable Client for Membrane-System Construction"
 date: 2026-10-01
+aliases: ["/projects/charmm-gui-cli/"]
 year: "2026"
 weight: 2
 selected: true
 venue: "Open source"
 status: "Ongoing"
-thumbPoster: "images/projects/charmm-gui-cli/poster.jpg"
-thumb: "images/projects/charmm-gui-cli/assembly.mp4"
+thumbPoster: "images/projects/molsysforge/poster.jpg"
+thumb: "images/projects/molsysforge/assembly.mp4"
 tags: ["molecular dynamics", "tooling", "open source"]
 links:
   - name: "Code"
-    url: "https://github.com/X0bang/charmm-gui-cli"
+    url: "https://github.com/X0bang/molsysforge"
   - name: "Benchmark"
-    url: "https://github.com/X0bang/charmm-gui-cli/tree/main/benchmark"
+    url: "https://github.com/X0bang/molsysforge/tree/main/benchmark"
 summary: "A command-line client for CHARMM-GUI membrane building: verified inputs, resumable batch runs without duplicate submission, and acceptance checks on every system. Benchmarked against manual web assembly at 0.10–0.14 Å Cα RMSD."
 draft: false
 ---
@@ -33,7 +34,7 @@ anywhere.
 
 ## Design
 
-`charmm-gui-cli` runs the full path from a protein and ligand file, or a YAML
+`molsysforge` runs the full path from a protein and ligand file, or a YAML
 configuration, to a validated simulation system: local preflight, upload, parameterisation,
 membrane assembly, download and acceptance. It uses CHARMM-GUI's REST API and drives the
 web interface only for the steps the API does not expose.
@@ -68,9 +69,9 @@ protein–ligand systems with the CLI: one wild type and three variants, in a PO
 bilayer. The comparison set consists of systems assembled manually through the web
 interface from the same coordinates and ligand file. The tolerances were registered before
 submission, and the full protocol and data are in the
-[repository](https://github.com/X0bang/charmm-gui-cli/tree/main/benchmark).
+[repository](https://github.com/X0bang/molsysforge/tree/main/benchmark).
 
-{{< figure src="images/projects/charmm-gui-cli/benchmark.png"
+{{< figure src="images/projects/molsysforge/benchmark.png"
   alt="Benchmark figure comparing CLI and web-assembled membrane systems"
   caption="CLI and web assembly of identical input (blue, CLI; orange, web). **a**, Assembly routes. **b**, **c**, Superposed systems at the same view and scale. **d**, Spread of five wild-type builds from two accounts, relative to tolerance. **e**, Placement and membrane-environment metrics for seven registered pairs, as (CLI − web) / tolerance. **f**, Bland–Altman plots of system size. **g**, **h**, Ligand RMSD to the input structure." >}}
 
@@ -84,7 +85,7 @@ submission, and the full protocol and data are in the
 - **Reproducibility:** five builds from two accounts give identical lipid counts and box
   dimensions. Water counts vary by 0.07%.
 
-{{< figure src="images/projects/charmm-gui-cli/recovery-timeline.png"
+{{< figure src="images/projects/molsysforge/recovery-timeline.png"
   caption="Timeline of the eight benchmark builds. The runs included network failures, an operator interruption and resume attempts under a non-matching account. Every interrupted task resumed to completion, and the 16 remote job IDs are unique: no request was submitted twice." >}}
 
 ## Origin
@@ -92,7 +93,8 @@ submission, and the full protocol and data are in the
 The tool began as a [Dify](https://dify.ai/) workflow while I was preparing systems for the
 [CrtW redesign](/projects/crtw-enzyme/). That version tied the process to one platform and
 one interface, so I rewrote it as a standalone command-line program that a shell script, or
-an agent, can drive directly.
+an agent, can drive directly. It was released as charmm-gui-cli and renamed molsysforge in
+December 2026.
 
 It is now how I build every membrane system I simulate, including those in the
 [trimeric TMD work](/projects/procar3-trimer/).

@@ -30,7 +30,7 @@ Redesigned CrtW, the rate-limiting ketolase in the pathway: A234L, **+46.7% yiel
 vitro**.
 {{< /cv >}}
 
-{{< cv title="**charmm-gui-cli** — a scriptable client for membrane-system construction" when="Oct 2026 – Present" meta="Open source · Python, RDKit, Meeko, GROMACS" link="/projects/charmm-gui-cli/" >}}
+{{< cv title="**molsysforge** — a scriptable client for membrane-system construction" when="Oct 2026 – Present" meta="Open source · Python, RDKit, Meeko, GROMACS" link="/projects/molsysforge/" >}}
 CHARMM-GUI's membrane builder only runs in a browser. This drives it from a file instead,
 so batches and parameter sweeps run unattended and a job that dies **resumes** rather than
 starting over.
