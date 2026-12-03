@@ -49,6 +49,8 @@
   {{ with .Get "meta" }}<div class="cv-meta">{{ . | markdownify }}</div>{{ end }}
   {{ with .Inner }}<div class="cv-body">{{ . | markdownify }}</div>{{ end }}
   {{ with .Get "link" }}
-    <a class="cv-link" href="{{ . }}">{{ $.Get "linkText" | default "Read more" }} &rarr;</a>
+    {{- /* relLangURL: every `link` is a path inside this site, and the
+           Chinese copy of the page has to reach the Chinese copy of it. */ -}}
+    <a class="cv-link" href="{{ . | relLangURL }}">{{ $.Get "linkText" | default (i18n "readMore") }} &rarr;</a>
   {{ end }}
 </div>

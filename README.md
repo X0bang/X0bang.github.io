@@ -22,6 +22,7 @@ hugo build --gc       # production build into ./public
 | Projects | `content/projects/*.md` |
 | CV page and PDF | `content/cv/_index.md`, `static/files/` |
 | Timeline, honours | `data/timeline.yml`, `data/honors.yml` |
+| Chinese copy of a page | the `.zh.md` beside it, `data/zh/`, `i18n/zh.yaml` |
 | Layouts, styles, behaviour | `layouts/`, `assets/css/main.css`, `assets/js/main.js` |
 | Cover animation | `structure-analysis/` (see its README) |
 

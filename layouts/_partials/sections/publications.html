@@ -17,11 +17,15 @@
 
     <div class="talks-body">
       {{ range $items }}
+        {{- /* A url that is a path into this site has to reach this language's
+               copy of the page; a DOI or a preprint link is left alone. */ -}}
+        {{- $url := .url | default "" -}}
+        {{- if hasPrefix $url "/" }}{{ $url = $url | relLangURL }}{{ end -}}
         <div class="entry reveal">
           <div class="entry-date">{{ .year }}</div>
           <div class="entry-body">
             <span class="entry-title">
-              {{- if .url }}<a href="{{ .url }}">{{ .title | markdownify }}</a>
+              {{- if $url }}<a href="{{ $url }}">{{ .title | markdownify }}</a>
               {{- else }}{{ .title | markdownify }}{{ end -}}
             </span>
             <span class="entry-meta">{{ .authors | markdownify }}</span>

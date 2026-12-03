@@ -2,8 +2,9 @@ baseURL = "https://x0bang.github.io/"
 locale = "en-us"
 defaultContentLanguage = "en"
 # English stays at the root, as every existing link expects; Chinese lives
-# under /zh/. Only the home page, the CV and the contact page are translated
-# (content/*.zh.md, data/zh/); the project pages are English for everyone.
+# under /zh/. Everything is translated: the home page, the CV, the contact page
+# and every project page (content/**/*.zh.md), with data/zh/ for the timeline
+# and the honours.
 defaultContentLanguageInSubdir = false
 title = "Boyue Zhang"
 enableEmoji = true
@@ -231,7 +232,9 @@ enableRobotsTXT = true
 
     [[languages.zh.menus.main]]
       name = "项目"
-      url = "/projects/"
+      # pageRef, like the English side: a plain url cannot match
+      # IsMenuCurrent, and would also drop the /zh/ prefix.
+      pageRef = "/projects/"
       weight = 1
 
     [[languages.zh.menus.main]]

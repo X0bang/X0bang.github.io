@@ -5,8 +5,8 @@
         <h1 class="page-title">404</h1>
       </header>
       <div class="prose">
-        <p>That page does not exist.</p>
-        <p><a href="{{ "/" | relURL }}">Back to the home page</a></p>
+        <p>{{ i18n "notFound" }}</p>
+        <p><a href="{{ "/" | relLangURL }}">{{ i18n "backHome" }}</a></p>
       </div>
     </article>
   </div>

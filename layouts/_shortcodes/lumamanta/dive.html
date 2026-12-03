@@ -13,7 +13,7 @@
   rest.
 */ -}}
 {{- $w := "images/projects/igem-lumamanta/wiki/" -}}
-<section class="lm-dive" aria-label="LumaManta — illuminating the unseen">
+<section class="lm-dive" aria-label="{{ i18n "lmDiveLabel" }}">
   <div class="lm-dive-stage">
     <div class="lm-dive-scene">
       {{- range $i := seq 0 3 }}
@@ -26,7 +26,7 @@
     </div>
     <img class="lm-dive-manta" src="{{ partial "static-url.html" (printf "%smanta-hero.svg" $w) }}"
       alt="" aria-hidden="true" width="267" height="276" />
-    <p class="lm-dive-prompt" aria-hidden="true">Dive down<br />to<br />find more</p>
+    <p class="lm-dive-prompt" aria-hidden="true">{{ i18n "lmDivePrompt" | safeHTML }}</p>
     <div class="lm-dive-rail" aria-hidden="true">
       {{- range seq 0 3 }}<span{{ if eq . 0 }} class="is-active"{{ end }}></span>{{ end -}}
     </div>

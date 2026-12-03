@@ -6,11 +6,10 @@
   script, the three are simply stacked.
 */ -}}
 {{- $w := "images/projects/igem-lumamanta/wiki/" -}}
-{{- $alts := slice
-  "Aim one: establish a continuous, spatiotemporal, multi-scale information network to grasp essential water body information in three-dimensional space at any time, and timely monitor pollution crises and ecological conditions."
-  "Aim two: adopt an integrated design of replaceable modules, from information detection to collection, enabling on-demand replacement of detection layers and processing layers to build a user-oriented one-stop platform."
-  "Aim three: detect trace eDNA information to realise on-spot molecular ecological analysis in water, track endangered species, and depict interspecific interaction mechanisms." -}}
-<section class="lm-aims" aria-label="What LumaManta set out to do">
+{{- /* The three slides' own words, from i18n/<lang>.yaml — the alt text is
+       the slide for anyone not seeing it, so it is translated with the rest. */ -}}
+{{- $alts := slice (i18n "lmAim1") (i18n "lmAim2") (i18n "lmAim3") -}}
+<section class="lm-aims" aria-label="{{ i18n "lmAimsLabel" }}">
   <div class="lm-aims-frame">
     {{- range $i, $a := $alts }}
     <img class="lm-aim{{ if eq $i 0 }} is-active{{ end }}" data-slide="{{ $i }}"
@@ -22,7 +21,7 @@
     <span class="lm-aims-count"><b>01</b> / 03</span>
     {{- range $i := seq 0 2 }}
     <button type="button" class="lm-aims-dot{{ if eq $i 0 }} is-active{{ end }}" data-go="{{ $i }}"
-      aria-label="Aim {{ add $i 1 }}"></button>
+      aria-label="{{ i18n "lmAim" }} {{ add $i 1 }}"></button>
     {{- end }}
   </div>
 </section>

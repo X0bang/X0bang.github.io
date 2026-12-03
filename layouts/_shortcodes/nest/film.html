@@ -42,8 +42,8 @@
     href="{{ $watch }}"
     rel="noopener"
     data-embed="https://video.igem.org/videos/embed/{{ $id }}?autoplay=1&amp;title=0&amp;warningTitle=0&amp;peertubeLink=0{{ with $stop }}&amp;stop={{ . }}{{ end }}"
-    data-title="ZJU-China 2026: {{ $name }} — project promotion video"
-    aria-label="Play the ZJU-China 2026 promotion film, two minutes, on iGEM's video server"
+    data-title="{{ printf (i18n "nestFilmTitle") $name }}"
+    aria-label="{{ i18n "nestFilmLabel" }}"
   >
     <img class="nest-film-still" src="{{ $still }}" alt="" width="1920" height="1080" loading="lazy" />
     {{ with $bird }}

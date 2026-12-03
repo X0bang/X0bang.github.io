@@ -20,7 +20,7 @@
             {{ with .Params.tags }}
               <span class="page-meta-tags">
                 {{ range . }}
-                  <a class="tag-btn" href="{{ (printf "/tags/%s/" (urlize .)) | relURL }}">{{ . }}</a>
+                  <a class="tag-btn" href="{{ (printf "/tags/%s/" (urlize .)) | relLangURL }}">{{ . }}</a>
                 {{ end }}
               </span>
             {{ end }}
@@ -43,7 +43,7 @@
       <div class="prose">{{ .Content }}</div>
 
       {{ if eq .Section "projects" }}
-        <p class="page-back"><a href="{{ "/projects/" | relURL }}">&larr; {{ i18n "allProjects" }}</a></p>
+        <p class="page-back"><a href="{{ "/projects/" | relLangURL }}">&larr; {{ i18n "allProjects" }}</a></p>
       {{ end }}
     </article>
   </div>

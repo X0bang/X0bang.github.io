@@ -62,7 +62,7 @@
       {{ end }}
     {{ else }}
       {{- /* TODO: 给项目加 thumb 字段指向 static/images/ 下的图,占位块就会替换掉 */ -}}
-      <span class="pub-thumb-empty" aria-hidden="true">No image</span>
+      <span class="pub-thumb-empty" aria-hidden="true">{{ i18n "noImage" }}</span>
     {{ end }}
     </a>
   </div>
@@ -125,7 +125,7 @@
     {{ with .Params.tags }}
       <div class="pub-tags">
         {{ range . }}
-          <a class="tag-btn" href="{{ (printf "/tags/%s/" (urlize .)) | relURL }}">{{ . }}</a>
+          <a class="tag-btn" href="{{ (printf "/tags/%s/" (urlize .)) | relLangURL }}">{{ . }}</a>
         {{ end }}
       </div>
     {{ end }}

@@ -18,13 +18,13 @@
   <div class="lm-device-frame">
     <img class="lm-device-base" src="{{ partial "static-url.html" (printf "%sdetection-hero-poster.webp" $p) }}"
       data-anim="{{ partial "static-url.html" (printf "%sdetection-hero.webp" $p) }}"
-      alt="The LumaManta device opening up: a manta-shaped housing in the middle, and around it the four modules it carries — symbiosis, treatment, light-controlled production and detection."
+      alt="{{ i18n "lmDeviceAlt" }}"
       width="860" height="573" loading="lazy" />
     {{- range $i, $m := slice
-        (dict "id" "symbiosis" "name" "Algal–bacterial symbiosis module")
-        (dict "id" "treatment" "name" "Treatment module")
-        (dict "id" "production" "name" "Light-controlled production module")
-        (dict "id" "detection" "name" "Detection module") }}
+        (dict "id" "symbiosis" "name" (i18n "lmModuleSymbiosis"))
+        (dict "id" "treatment" "name" (i18n "lmModuleTreatment"))
+        (dict "id" "production" "name" (i18n "lmModuleProduction"))
+        (dict "id" "detection" "name" (i18n "lmModuleDetection")) }}
     <button type="button" class="lm-module lm-module-{{ $m.id }}" style="--i: {{ $i }}"
       data-anim="{{ partial "static-url.html" (printf "%smodule-%s-anim.webp" $w $m.id) }}"
       aria-label="{{ $m.name }}">

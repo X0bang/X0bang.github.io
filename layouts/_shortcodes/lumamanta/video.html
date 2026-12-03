@@ -11,13 +11,13 @@
 <figure class="lm-video">
   <a class="lm-video-poster" href="https://video.igem.org/w/{{ $id }}" rel="noopener"
     data-embed="https://video.igem.org/videos/embed/{{ $id }}?autoplay=1&amp;title=0&amp;warningTitle=0&amp;peertubeLink=0"
-    aria-label="Play the ZJU-China 2025 promotion video, two minutes, on iGEM's video server">
+    aria-label="{{ i18n "lmVideoLabel" }}">
     <img class="lm-video-map" src="{{ partial "static-url.html" (printf "%smap-0.svg" $w) }}" alt="" width="1920" height="1080" loading="lazy" />
     <img class="lm-video-manta" src="{{ partial "static-url.html" (printf "%smanta-hero.svg" $w) }}" alt="" width="267" height="276" loading="lazy" />
     <span class="lm-video-play" aria-hidden="true"></span>
     <span class="lm-video-label" aria-hidden="true">
-      <span class="lm-video-kicker">Project promotion · 2:00</span>
-      <span class="lm-video-name">LumaManta — an all-in-one device for continuous water detection</span>
+      <span class="lm-video-kicker">{{ i18n "lmVideoKicker" }}</span>
+      <span class="lm-video-name">{{ i18n "lmVideoName" }}</span>
     </span>
     {{ partial "waves.html" "lm-video-waves" }}
   </a>

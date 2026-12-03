@@ -29,10 +29,10 @@
 {{- end -}}
 
 <figure class="fig nest-showcase">
-  <a href="{{ $full }}" class="nest-showcase-open" aria-label="Open the project sheet at full size">
+  <a href="{{ $full }}" class="nest-showcase-open" aria-label="{{ i18n "nestShowcaseLabel" }}">
     <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy"
       {{ with $w }}width="{{ . }}"{{ end }} {{ with $h }}height="{{ . }}"{{ end }} />
-    <span class="nest-showcase-hint" aria-hidden="true">Open full size</span>
+    <span class="nest-showcase-hint" aria-hidden="true">{{ i18n "nestShowcaseHint" }}</span>
   </a>
   {{ with $caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
 </figure>

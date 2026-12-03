@@ -8,9 +8,11 @@
   back to every project while none are marked. Year comes from the `year:`
   field; topics come from `tags:`.
 */ -}}
-{{- /* The project pages exist in English only, so every language lists the
-       default site's — a Chinese home page links straight to them. */ -}}
-{{- $site := index hugo.Sites 0 -}}
+{{- /* Each language lists its own project pages: content/projects/*.md for
+       English, the .zh.md translations beside them for Chinese. Tags are
+       translated too, so the By Topic groups come from this language's own
+       taxonomy. */ -}}
+{{- $site := site -}}
 {{- $projects := where $site.RegularPages "Section" "projects" -}}
 {{- if $projects -}}
   {{- $selected := where $projects "Params.selected" true -}}
@@ -60,8 +62,14 @@
       <div class="proj-view" id="projects-by-topic">
         {{ with $site.Taxonomies.tags }}
           {{ range .Alphabetical }}
+            {{- /* .Term is the urlized key, which lowercases a brand whose
+                   casing is part of its name. The term page's own title is
+                   what content/tags/<term>/_index.md sets, and what Hugo
+                   title-cases for the rest. */ -}}
+            {{- $label := .Term -}}
+            {{- with .Page }}{{ $label = .Title }}{{ end -}}
             <div class="proj-group">
-              <h3 class="proj-group-label">{{ .Term }}</h3>
+              <h3 class="proj-group-label">{{ $label }}</h3>
               {{ range .Pages.ByWeight }}
                 {{ if eq .Section "projects" }}{{ partial "project-card.html" . }}{{ end }}
               {{ end }}

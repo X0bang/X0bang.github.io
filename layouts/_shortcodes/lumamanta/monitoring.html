@@ -10,10 +10,12 @@
   cut to the slice that actually shows — it fills a panel at 10% opacity.
 */ -}}
 {{- $w := "images/projects/igem-lumamanta/wiki/" -}}
+{{- /* Both sentences of each band, in the page's language — the art carries
+       them in English, and this is what a reader not looking at it gets. */ -}}
 {{- $bands := slice
-  (dict "id" "satellite" "h" 398 "text" "Satellite monitoring enables large-scale, real-time water body observation — but its low resolution and susceptibility to cloud and atmospheric interference leave gaps in the data.")
-  (dict "id" "fixed-point" "h" 295 "text" "Fixed-point monitoring provides continuous, long-term data at specific locations — but its spatial coverage is limited, and it misses what lies between monitoring sites, so it cannot reflect the water body as a whole.")
-  (dict "id" "manual" "h" 405 "text" "Manual monitoring allows targeted, on-site sampling of specific environments — but it is labour-intensive, infrequent and exposed to human error and harsh weather, which makes rapid changes in water quality hard to track.") -}}
+  (dict "id" "satellite" "h" 398 "text" (i18n "lmMonitorSatellite"))
+  (dict "id" "fixed-point" "h" 295 "text" (i18n "lmMonitorFixed"))
+  (dict "id" "manual" "h" 405 "text" (i18n "lmMonitorManual")) -}}
 <figure class="lm-flip">
   {{- range $bands }}
   <button type="button" class="lm-flip-box" aria-pressed="false" style="aspect-ratio: 2116 / {{ .h }}">
