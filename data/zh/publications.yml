@@ -1,0 +1,12 @@
+# 首页「论文」一节的中文版。字段与 data/publications.yml 相同，缺这个文件时首页会
+# 退回英文版。论文标题、期刊名和作者署名照搬原文 —— 它们是文献本身的写法，不翻译；
+# 翻的是投稿状态和那一行说明。
+- authors: "Zhou W., Jin S., **Zhang B.**, et al."
+  title: >-
+    Sex-biased serum metabolic trajectories during DEN/TCPOBOP-induced
+    hepatocarcinogenesis and their modulation by estrogen receptor signaling
+  venue: "Nature Cancer"
+  status: "已投稿"
+  year: "2026"
+  url: "/projects/hcc-multiomics/"
+  note: "174 个样本的配对血清代谢组与肝脏转录组。"
