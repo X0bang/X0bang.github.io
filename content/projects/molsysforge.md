@@ -25,10 +25,10 @@ Every membrane simulation starts with the same step: a protein, often with a bou
 has to be embedded in a lipid bilayer, solvated, neutralised and parameterised. CHARMM-GUI
 is the standard tool for this, and its membrane builder runs in a browser.
 
-Interactive assembly works for a single system. It does not scale to how the work actually
-proceeds: four transmembrane designs mean four systems, and a lipid-composition sweep
-means a dozen. Each system is built by repeating the same wizard, and each repetition can
-quietly diverge in a terminal patch or a protonation state. A build that fails midway has
+Interactive assembly works for a single system. It does not scale to building them in
+batches. A set of design variants, or a single parameter sweep, is a dozen systems, each one
+built by repeating the same wizard, and each repetition can quietly diverge in a terminal
+patch or a protonation state. A build that fails midway has
 to be restarted from the first page, and the provenance of the final system is not recorded
 anywhere.
 
@@ -38,6 +38,10 @@ anywhere.
 configuration, to a validated simulation system: local preflight, upload, parameterisation,
 membrane assembly, download and acceptance. It uses CHARMM-GUI's REST API and drives the
 web interface only for the steps the API does not expose.
+
+{{< figure src="images/projects/molsysforge/workflow.png"
+  alt="The molsysforge pipeline: protein and ligand, local preflight, CHARMM-GUI, download, acceptance, ready to simulate"
+  caption="From protein and ligand files to a system ready to simulate. Only the CHARMM-GUI step runs remotely; everything either side of it runs locally." >}}
 
 **Preflight.** Inputs are checked locally before anything is submitted. This covers
 alternate locations, selenomethionine, terminal patches, histidine states and chain breaks,
@@ -93,8 +97,7 @@ submission, and the full protocol and data are in the
 The tool began as a [Dify](https://dify.ai/) workflow while I was preparing systems for the
 [CrtW redesign](/projects/crtw-enzyme/). That version tied the process to one platform and
 one interface, so I rewrote it as a standalone command-line program that a shell script, or
-an agent, can drive directly. It was released as charmm-gui-cli and renamed molsysforge in
-December 2026.
+an agent, can drive directly.
 
 It is now how I build every membrane system I simulate, including those in the
 [trimeric TMD work](/projects/procar3-trimer/).
