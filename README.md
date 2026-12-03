@@ -20,7 +20,7 @@ hugo build --gc       # production build into ./public
 | Site config, social links, cover artwork | `hugo.toml` |
 | Home page bio | `content/_index.md` |
 | Projects | `content/projects/*.md` |
-| CV page and PDF | `content/cv/_index.md`, `static/files/` |
+| CV page | `content/cv/_index.md` — the page is the CV; no PDF is published |
 | Timeline, honours | `data/timeline.yml`, `data/honors.yml` |
 | Chinese copy of a page | the `.zh.md` beside it, `data/zh/`, `i18n/zh.yaml` |
 | Layouts, styles, behaviour | `layouts/`, `assets/css/main.css`, `assets/js/main.js` |

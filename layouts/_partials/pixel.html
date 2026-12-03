@@ -12,6 +12,12 @@
   Only on the mirror. Matched against the mirror's own address rather than
   "anything that is not canonical", because `hugo server` builds with a
   localhost baseURL and the looser test reported every local preview.
+
+  All four names below exist in static/images/marks/ as byte-identical files,
+  and all four are needed: the name is chosen by hashing the page's path, so
+  removing one as an unused asset would 404 for every page that hashes to it.
+  Nothing in the built site links to them by name, which is what makes them
+  look unused.
 */ -}}
 {{- $canonical := site.Params.canonicalHost -}}
 {{- $mirror := site.Params.mirrorHost -}}
