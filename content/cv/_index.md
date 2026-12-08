@@ -1,25 +1,25 @@
 ---
 title: "Curriculum Vitae"
 date: 2026-07-31
-description: "Curriculum vitae of Boyue Zhang — education, research experience, skills and awards."
+description: "Curriculum vitae of Boyue Zhang: education, research experience, skills and awards."
 ---
 
 ## Education
 
-{{< cv title="**Zhejiang University** — Incoming Ph.D. in Biophysics" when="Sep 2027 – Jun 2032 (Expected)" meta="Joint doctoral training, School of Life Sciences & Institute of Fundamental and Transdisciplinary Research · Advised by [Prof. Ruhong Zhou](http://iqb.zju.edu.cn/en/a/rencai/zzjs/2021/1220/75.html)" logo="images/logos/zju.svg" >}}
+{{< cv title="**Zhejiang University**, Incoming Ph.D. in Biophysics" when="Sep 2027 – Jun 2032 (Expected)" meta="Joint doctoral training, School of Life Sciences & Institute of Fundamental and Transdisciplinary Research · Advised by [Prof. Ruhong Zhou](http://iqb.zju.edu.cn/en/a/rencai/zzjs/2021/1220/75.html)" logo="images/logos/zju.svg" >}}
 - **Direction:** Physics-grounded machine learning for protein dynamics and design
 {{< /cv >}}
 
-{{< cv title="**The Chinese University of Hong Kong** — Exchange Student" when="Sep 2026 – Dec 2026" meta="International Asian Studies Programme (IASP)" logo="images/logos/cuhk.png" >}}{{< /cv >}}
+{{< cv title="**The Chinese University of Hong Kong**, Exchange Student" when="Sep 2026 – Dec 2026" meta="International Asian Studies Programme (IASP)" logo="images/logos/cuhk.png" >}}{{< /cv >}}
 
-{{< cv title="**Zhejiang University** — B.S. in Biological Sciences, Bioinformatics track" when="Sep 2023 – Jun 2027 (Expected)" meta="GPA 3.65 / 4.0" logo="images/logos/zju.svg" >}}
+{{< cv title="**Zhejiang University**, B.S. in Biological Sciences (Bioinformatics track)" when="Sep 2023 – Jun 2027 (Expected)" meta="GPA 3.65 / 4.0" logo="images/logos/zju.svg" >}}
 - **Coursework:** Computational Biology (98/100), Bioinformatics (97/100), Biophysics (96/100)
 - **Honors:** Professional Excellence Scholarship, Academic Excellence Model
 {{< /cv >}}
 
 ## Publications
 
-{{< cv title="Sex-biased serum metabolic trajectories during DEN/TCPOBOP-induced hepatocarcinogenesis and their modulation by estrogen receptor signaling" when="2026" meta="Zhou W., Jin S., **Zhang B.**, et al. — submitted to *Nature Cancer*" link="/projects/hcc-multiomics/" linkText="The work behind it" >}}{{< /cv >}}
+{{< cv title="Sex-biased serum metabolic trajectories during DEN/TCPOBOP-induced hepatocarcinogenesis and their modulation by estrogen receptor signaling" when="2026" meta="Zhou W., Jin S., **Zhang B.**, et al. · Submitted to *Nature Cancer*" link="/projects/hcc-multiomics/" linkText="The work behind it" >}}{{< /cv >}}
 
 ## Research Experience
 
@@ -33,7 +33,7 @@ in position for 96.6% of the trajectory, the other for only 10.2%. A single subs
 enzyme carrying it produced **46.7% more astaxanthin than the wild type** in vitro.
 {{< /cv >}}
 
-{{< cv title="**molsysforge** — a scriptable client for membrane-system construction" when="Oct 2026 – Present" meta="Open source · Python, RDKit, Meeko, GROMACS" link="/projects/molsysforge/" >}}
+{{< cv title="**molsysforge**, a scriptable client for membrane-system construction" when="Oct 2026 – Present" meta="Open source · Python, RDKit, Meeko, GROMACS" link="/projects/molsysforge/" >}}
 Every membrane simulation starts by embedding a protein in a lipid bilayer, and the
 standard tool for it runs only in a browser. A dozen systems built by hand are slow to
 assemble and hard to keep identical, and an interrupted build has to be started again.
@@ -54,7 +54,7 @@ the redesigned receptor reached the cell surface in **73–74%** of transfected 
 activated T cells in a degranulation assay.
 {{< /cv >}}
 
-{{< cv title="**iGEM 2026: *NEST* — Advisor in Dry&Wet Lab**" when="Oct 2025 – Nov 2026" meta="Zhejiang University · ZJU-China" logo="images/logos/igem.svg" link="/projects/igem-nest/" >}}
+{{< cv title="**iGEM 2026: *NEST*, Advisor in Dry&Wet Lab**" when="Oct 2025 – Nov 2026" meta="Zhejiang University · ZJU-China" logo="images/logos/igem.svg" link="/projects/igem-nest/" >}}
 Measuring the stiffness of this injectable hydrogel costs months of protein expression per
 variant, so the dry lab's task was to supply the number before the bench could. I built a
 coarse-grained model of the crosslinked network, calibrated it on two variants, then
@@ -72,7 +72,7 @@ Biomanufacturing Project and Best Entrepreneurship.
 Liver cancer runs differently in males and females, and the difficulty is telling which
 metabolic differences drive that rather than follow from how advanced the tumour is.
 Pairing serum metabolomics with liver transcriptomics across **174 samples** left roughly
-190 candidate metabolites — too many to pursue, and most would not survive a second
+190 candidate metabolites, too many to pursue and most unlikely to survive a second
 method. Each was therefore required to clear four independent tests: a sex-by-disease
 interaction, independence from tumour burden, reversal under intervention, and a
 corroborating enzyme in the transcriptome. **About 20 passed all four**, some **13 of them
@@ -118,19 +118,19 @@ Rated **Outstanding**.
 
 ## Honors & Awards
 
-{{< cv title="**Gold Medal, iGEM 2026 (world's largest synthetic biology competition)**" when="Nov 2026" place="Paris, France" event="iGEM Grand Jamboree" logo="images/logos/igem.svg, images/logos/igem-zjuchina.png" meta="Advisor in Dry&Wet Lab, ZJU-China — *NEST*; also nominated for Best Biomanufacturing Project and Best Entrepreneurship" >}}{{< /cv >}}
+{{< cv title="**Gold Medal, iGEM 2026 (world's largest synthetic biology competition)**" when="Nov 2026" place="Paris, France" event="iGEM Grand Jamboree" logo="images/logos/igem.svg, images/logos/igem-zjuchina.png" meta="Advisor in Dry&Wet Lab, ZJU-China, for *NEST*; also nominated for Best Biomanufacturing Project and Best Entrepreneurship" >}}{{< /cv >}}
 
-{{< cv title="**WEHI InSPIRE Scholarship, UniMelb (A$8,000)**" when="Jun 2026" place="Melbourne, Australia" logo="images/logos/unimelb.png, images/logos/wehi.png" meta="Walter and Eliza Hall Institute, Department of Medical Biology, University of Melbourne — competitively selected, ZJU-nominated" >}}{{< /cv >}}
+{{< cv title="**WEHI InSPIRE Scholarship, UniMelb (A$8,000)**" when="Jun 2026" place="Melbourne, Australia" logo="images/logos/unimelb.png, images/logos/wehi.png" meta="Walter and Eliza Hall Institute, Department of Medical Biology, University of Melbourne · Competitively selected, ZJU-nominated" >}}{{< /cv >}}
 
 {{< cv title="**Silver Medal, iGEM 2025 (world's largest synthetic biology competition)**" when="Oct 2025" place="Paris, France" event="iGEM Grand Jamboree" logo="images/logos/igem.svg, images/logos/igem-zjuchina.png" meta="Technical Lead, ZJU-China" >}}{{< /cv >}}
 
-{{< cv title="**Grand Prize (Champion), [SynBio Challenges](http://www.synbiochallenges.com/)**" when="Aug 2025" place="Shenzhen, China" logo="images/logos/synbio-competition.png, images/logos/csbt.png" meta="1st nationally — Chinese Society for Biotechnology & Shenzhen Institute of Synthetic Biology" >}}{{< /cv >}}
+{{< cv title="**Grand Prize (Champion), [SynBio Challenges](http://www.synbiochallenges.com/)**" when="Aug 2025" place="Shenzhen, China" logo="images/logos/synbio-competition.png, images/logos/csbt.png" meta="1st nationally · Chinese Society for Biotechnology & Shenzhen Institute of Synthetic Biology" >}}{{< /cv >}}
 
-{{< cv title="**Gold Medal, 18th &ldquo;Dandelion&rdquo; Undergraduate Innovation Competition**" when="Apr 2026" place="Zhejiang University" logo="images/logos/zju-eagle.png" meta="CTO — LumaManta eDNA-based aquatic pathogen detection" >}}{{< /cv >}}
+{{< cv title="**Gold Medal, 18th &ldquo;Dandelion&rdquo; Undergraduate Innovation Competition**" when="Apr 2026" place="Zhejiang University" logo="images/logos/zju-eagle.png" meta="CTO, LumaManta eDNA-based aquatic pathogen detection" >}}{{< /cv >}}
 
 {{< cv title="**First Prize (Champion), National Pet Industry Innovation Competition**" when="Jan 2026" place="Shanghai, China" logo="images/logos/fubei.png, images/logos/g60-corridor.png" meta="Led the &ldquo;Pet Smart Health&rdquo; team" >}}{{< /cv >}}
 
-{{< cv title="**Provincial SRTP Research Grant** — rated Outstanding" when="Feb 2025" place="Zhejiang University" logo="images/logos/zju-eagle.png" meta="Zhejiang Provincial Department of Science and Technology — 12,000 RMB" >}}{{< /cv >}}
+{{< cv title="**Provincial SRTP Research Grant**, rated Outstanding" when="Feb 2025" place="Zhejiang University" logo="images/logos/zju-eagle.png" meta="Zhejiang Provincial Department of Science and Technology · 12,000 RMB" >}}{{< /cv >}}
 
 {{< cv title="**Academic Honors & Scholarships**" when="2023 – 2025" place="Zhejiang University" logo="images/logos/zju-eagle.png" >}}
 - Professional Excellence Scholarship (2023–2024)
@@ -143,7 +143,7 @@ Rated **Outstanding**.
 
 ## Leadership & Volunteering
 
-{{< cv title="**Advisor in Dry&Wet Lab, ZJU-China iGEM 2026 Team**" when="2026" meta="Zhejiang University — led the modelling and protein-design work behind *NEST*" logo="images/logos/igem.svg" link="/projects/igem-nest/" >}}{{< /cv >}}
+{{< cv title="**Advisor in Dry&Wet Lab, ZJU-China iGEM 2026 Team**" when="2026" meta="Zhejiang University · Led the modelling and protein-design work behind *NEST*" logo="images/logos/igem.svg" link="/projects/igem-nest/" >}}{{< /cv >}}
 
 {{< cv title="**Class Monitor**" when="Sep 2023 – Jul 2025" meta="School of Life Sciences & College of Yunfeng, Zhejiang University" >}}
 - Led 30+ students across two cohorts, organising 10+ career seminars and coordinating peer

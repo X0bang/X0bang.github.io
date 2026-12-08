@@ -31,12 +31,12 @@ enableRobotsTXT = true
   # search for the Chinese name actually matches, and this tells a crawler the
   # two names are one person rather than two.
   authorAlternate = "张博越"
-  description = "Boyue Zhang — undergraduate in Biological Sciences (Bioinformatics track) at Zhejiang University and incoming Ph.D. student in Biophysics, working on physics-grounded machine learning for protein dynamics and design."
+  description = "Boyue Zhang, undergraduate in Biological Sciences (Bioinformatics track) at Zhejiang University and incoming Ph.D. student in Biophysics, working on physics-grounded machine learning for protein dynamics and design."
   keywords = "computational biology,protein design,biophysics,molecular dynamics,machine learning,bioinformatics,Zhejiang University"
 
   # Under the name: the role, then the institution on its own line with a link.
   # A plain string works too if you ever want them on one line.
-  # Three lines, and they are styled by position — the degree, then what comes
+  # Three lines, and they are styled by position: the degree, then what comes
   # next, then where (see `.title-line` in main.css). They are set in mono
   # caps with wide letter-spacing, so a line much longer than these wraps and
   # the card grows: keep each one about this length.
@@ -53,7 +53,7 @@ enableRobotsTXT = true
   # the line. The first address is also the one the Email icon links to.
   emails = ["boyue@zju.edu.cn"]
 
-  # The picture on the cover card, relative to ./assets — square-cropped to
+  # The picture on the cover card, relative to ./assets, square-cropped to
   # 336px and converted to WebP at build time, so commit the full-size original.
   # Empty = monogram.
   avatar = "images/avatar.png"
@@ -77,14 +77,14 @@ enableRobotsTXT = true
   canonicalHost = "https://boyuezhang.com/"
 
   # The GitHub Pages copy. It keeps no access log and offers no way to read
-  # one, so the build for this address — and only that build — carries a
+  # one, so the build for this address, and only that build, carries a
   # counting pixel pointing at canonicalHost, which does keep one. Matched
   # against baseURL exactly: `hugo server` runs on localhost, and a looser
   # test read that as the mirror and reported every local preview.
   mirrorHost = "https://x0bang.github.io/"
 
   # Fed to the Person description in _partials/schema.html. Every entry has to
-  # be visible on the page as well — this says the same thing to a machine that
+  # be visible on the page as well, and this says the same thing to a machine that
   # the bio and the timeline say to a reader, and nothing more.
   [[params.schemaAffiliation]]
     name = "Zhejiang University"
@@ -104,7 +104,7 @@ enableRobotsTXT = true
 
   # ---------------------------------------------------------------------
   # Cover artwork. Paths are relative to ./assets, so the sources are never
-  # published as-is — Hugo converts them to WebP at build time.
+  # published as-is, since Hugo converts them to WebP at build time.
   #   image     always visible behind the profile card
   #   imageDeep optional "painted twin" that fades in while the portrait is
   #             hovered, alongside the epigraph. Omit for a single still.
@@ -119,7 +119,7 @@ enableRobotsTXT = true
     #   "sweep"     a slow light sweep that brightens the structures it crosses
     #   "meteors"   thin streaks falling across the band
     #   "backbone"  protein Cα traces that draw themselves (reads as scribble
-    #               at this scale next to the real ribbon art — kept for reference)
+    #               at this scale next to the real ribbon art, kept for reference)
     #   "chain"     the artwork's own structures light up along their backbone
     #   "grid"      squares flickering on the artwork's own pixel pitch
     #   "off"       nothing
@@ -129,7 +129,7 @@ enableRobotsTXT = true
     effect = "chain pixels spark"
 
     # The band spans the full window and takes the artwork's aspect ratio, so
-    # on a 1920px screen a 2:1 image would stand 960px tall — the whole first
+    # on a 1920px screen a 2:1 image would stand 960px tall, the whole first
     # screen. This caps it; past the cap the image crops again (biased to keep
     # the top). Any CSS length works: "52vh", "560px", "min(52vh, 560px)".
     maxHeight = "min(42vh, 400px)"
@@ -138,7 +138,7 @@ enableRobotsTXT = true
   [params.epigraph]
     text = "To design is to converse with what evolution has already written."
     translation = ""   # optional second line, e.g. a translation
-    source = ""        # optional attribution — empty for your own words
+    source = ""        # optional attribution, empty for your own words
 
 # ---------------------------------------------------------------------------
 # Social links. `icon` selects an inline SVG from layouts/_partials/icon.html,
@@ -199,7 +199,7 @@ enableRobotsTXT = true
 # ---------------------------------------------------------------------------
 # Languages. Strings in the templates come from i18n/<lang>.yaml; data files
 # fall back to the English ones unless data/zh/ has its own. Visitors are sent
-# to the version their browser asks for first and told so — see
+# to the version their browser asks for first and told so. See
 # _partials/lang-auto.html.
 # ---------------------------------------------------------------------------
 [languages]

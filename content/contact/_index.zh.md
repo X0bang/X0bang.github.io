@@ -1,7 +1,7 @@
 ---
 title: "联系"
 date: 2026-07-31
-description: "如何联系张博越 —— 邮箱、GitHub 与所在单位。"
+description: "如何联系张博越：邮箱、GitHub 与所在单位。"
 ---
 
 - **邮箱**：[boyue@zju.edu.cn](mailto:boyue@zju.edu.cn)

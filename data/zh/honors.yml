@@ -4,7 +4,7 @@
   place: "法国巴黎"
   event: "iGEM 全球总决赛"
   desc:
-    - "干湿实验顾问 —— ZJU-China，NEST"
+    - "干湿实验顾问，ZJU-China，负责 NEST"
     - "获最佳生物制造项目与最佳创业项目提名"
   url: "https://2026.igem.wiki/zju-china/"
   logos:
@@ -14,7 +14,7 @@
 
 - date: "2026 年 6 月"
   title: "WEHI InSPIRE 奖学金，墨尔本大学（8,000 澳元）"
-  org: "沃尔特与伊丽莎·霍尔医学研究所 —— 墨尔本大学医学生物学系"
+  org: "沃尔特与伊丽莎·霍尔医学研究所，墨尔本大学医学生物学系"
   place: "澳大利亚墨尔本"
   desc: "竞争性选拔，浙江大学推荐"
   url: "https://www.wehi.edu.au/education/undergraduate/inspire/"
@@ -28,7 +28,7 @@
   title: "银奖，iGEM 2025（国际遗传工程机器大赛）"
   place: "法国巴黎"
   event: "iGEM 全球总决赛"
-  desc: "技术负责人 —— ZJU-China，LumaManta"
+  desc: "技术负责人，ZJU-China，负责 LumaManta"
   url: "https://2025.igem.wiki/zju-china/"
   logos:
     - "images/logos/igem.svg"
@@ -51,7 +51,7 @@
 - date: "2026 年 4 月"
   title: "金奖，第十八届「蒲公英」本科生创新创业竞赛"
   place: "浙江大学"
-  desc: "技术负责人 —— LumaManta 基于 eDNA 的水体病原检测"
+  desc: "技术负责人，LumaManta 基于 eDNA 的水体病原检测"
   logo: "images/logos/zju-eagle.png"
   brief: true
 
@@ -66,22 +66,22 @@
   brief: true
 
 - date: "2025 年 2 月"
-  title: "浙江省大学生科技创新活动计划（新苗人才计划）—— 结题优秀"
+  title: "浙江省大学生科技创新活动计划（新苗人才计划），结题优秀"
   org: "浙江省科学技术厅"
   place: "浙江大学"
   desc: "经费 12,000 元"
   logos:
     - "images/logos/zju-eagle.png"
 
-- date: "2023 — 2025 年"
+- date: "2023 – 2025 年"
   title: "学业荣誉与奖学金"
   place: "浙江大学"
   logo: "images/logos/zju-eagle.png"
   desc:
-    - "专业优秀奖学金（2023—2024）"
-    - "二等奖学金（2024—2025）"
-    - "创新创业先进个人（2024—2025）"
-    - "学业优秀先进个人（2024—2025）"
+    - "专业优秀奖学金（2023–2024）"
+    - "二等奖学金（2024–2025）"
+    - "创新创业先进个人（2024–2025）"
+    - "学业优秀先进个人（2024–2025）"
 
 - date: "2025 年 6 月"
   title: "桨板 200 米第五名"

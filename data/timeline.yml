@@ -1,29 +1,29 @@
 # Education / experience timeline, rendered on the home page (section "Timeline").
 #
-# Newest first — the template renders them in the order given.
+# Newest first. The template renders them in the order given.
 # Fields:
 #   date     required. Free text, shown in mono caps.
 #   title    required. Institution.
 #   subtitle optional. Degree / role.
 #   desc     optional. One line of detail.
 #   url      optional. Links the title.
-#   logo     optional. Institution mark, relative to ./assets — shown at the
+#   logo     optional. Institution mark, relative to ./assets, shown at the
 #            right of the entry.
 #   brief    optional, default false. `true` keeps the entry visible when the
 #            timeline is collapsed; entries without it live behind "show all".
 
-- date: "Sep 2027 — Jun 2032 (Expected)"
+- date: "Sep 2027 – Jun 2032 (Expected)"
   title: "Zhejiang University"
   logo: "images/logos/zju.svg"
   subtitle: "Incoming Ph.D. in Biophysics"
-  # One line, like the others — the programme and the joint training are set
+  # One line, like the others. The programme and the joint training are set
   # out on the CV page. A desc much longer than this wraps and the whole
   # column grows.
   desc: "Advised by [Prof. Ruhong Zhou](http://iqb.zju.edu.cn/en/a/rencai/zzjs/2021/1220/75.html)"
   url: "https://www.zju.edu.cn/english/"
   brief: true
 
-- date: "Sep 2026 — Dec 2026"
+- date: "Sep 2026 – Dec 2026"
   title: "The Chinese University of Hong Kong"
   logo: "images/logos/cuhk.png"
   subtitle: "Exchange Student, International Asian Studies Programme (IASP)"
@@ -31,7 +31,7 @@
   url: "https://www.cuhk.edu.hk/"
   brief: true
 
-- date: "Jun 2026 — Sep 2026"
+- date: "Jun 2026 – Sep 2026"
   title: "Walter and Eliza Hall Institute (WEHI)"
   logo: "images/logos/unimelb.png, images/logos/wehi.png"
   subtitle: "Internship Student, InSPIRE Program (Fully Funded)"
@@ -39,7 +39,7 @@
   url: "https://www.wehi.edu.au/"
   brief: true
 
-- date: "Sep 2023 — Jun 2027 (Expected)"
+- date: "Sep 2023 – Jun 2027 (Expected)"
   title: "Zhejiang University"
   logo: "images/logos/zju.svg"
   subtitle: "B.S. in Biological Sciences, Bioinformatics track"

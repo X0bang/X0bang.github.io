@@ -1,21 +1,21 @@
 # Honors and awards, rendered on the home page (section "Selected Honors").
 #
-# Shown in the order listed here — not sorted, so rearranging these entries
+# Shown in the order listed here, not sorted, so rearranging these entries
 # rearranges the section. Fields:
 #   date  required. Free text, shown in mono caps (e.g. "Oct 2025").
 #   title required. The award.
 #   org   optional. Awarding body.
-#   desc  optional. One line of detail — scale, rank, or your role. A list
+#   desc  optional. One line of detail: scale, rank, or your role. A list
 #         instead of a string renders as bullets.
 #   url   optional. Links the title.
-#   place optional. Where it was handed over — shown with a pin.
+#   place optional. Where it was handed over, shown with a pin.
 #   event optional. The occasion it was handed over at, e.g. a jamboree. Shares
 #         the line with `place`, because they are one fact; `org` is the body
 #         that gave the award, which is another, and gets its own line.
-#   logoSize optional. "lg" draws this entry's marks larger — for crests
+#   logoSize optional. "lg" draws this entry's marks larger, for crests
 #         whose name is set small beneath the device, which go illegible at
 #         the size a wordmark reads fine at.
-#   logos optional. List of awarding-body marks, relative to ./assets — one
+#   logos optional. List of awarding-body marks, relative to ./assets. One
 #         per body, all shown. `logo:` with a single path also works.
 #         See assets/images/logos/README.md. Omit and the row is text only.
 #   brief optional, default false. `true` keeps the entry visible when the
@@ -26,7 +26,7 @@
   place: "Paris, France"
   event: "iGEM Grand Jamboree"
   desc:
-    - "Advisor in Dry&Wet Lab — ZJU-China, NEST"
+    - "Advisor in Dry&Wet Lab, ZJU-China, for NEST"
     - "Nominated for Best Biomanufacturing Project and Best Entrepreneurship"
   url: "https://2026.igem.wiki/zju-china/"
   logos:
@@ -36,7 +36,7 @@
 
 - date: "Jun 2026"
   title: "WEHI InSPIRE Scholarship, UniMelb (A$8,000)"
-  org: "Walter and Eliza Hall Institute — Department of Medical Biology, University of Melbourne"
+  org: "Walter and Eliza Hall Institute, Department of Medical Biology, University of Melbourne"
   place: "Melbourne, Australia"
   desc: "Competitively selected, ZJU-nominated"
   url: "https://www.wehi.edu.au/education/undergraduate/inspire/"
@@ -50,7 +50,7 @@
   title: "Silver Medal, iGEM 2025 (world’s largest synthetic biology competition)"
   place: "Paris, France"
   event: "iGEM Grand Jamboree"
-  desc: "Technical Lead — ZJU-China, LumaManta"
+  desc: "Technical Lead, ZJU-China, for LumaManta"
   url: "https://2025.igem.wiki/zju-china/"
   logos:
     - "images/logos/igem.svg"
@@ -73,7 +73,7 @@
 - date: "Apr 2026"
   title: 'Gold Medal, 18th "Dandelion" Undergraduate Innovation Competition'
   place: "Zhejiang University"
-  desc: "CTO — LumaManta eDNA-based aquatic pathogen detection"
+  desc: "CTO, LumaManta eDNA-based aquatic pathogen detection"
   logo: "images/logos/zju-eagle.png"
   brief: true
 
@@ -88,7 +88,7 @@
   brief: true
 
 - date: "Feb 2025"
-  title: "Provincial SRTP Research Grant — rated Outstanding"
+  title: "Provincial SRTP Research Grant, rated Outstanding"
   org: "Zhejiang Provincial Department of Science and Technology"
   place: "Zhejiang University"
   desc: "12,000 RMB"

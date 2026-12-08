@@ -33,29 +33,29 @@ noImage: "No image"
 
 # ---------------------------------------------------------------------------
 # Set pieces on the two iGEM project pages. The copy below is baked into
-# layouts/_shortcodes/{lumamanta,nest}/ — alt text, aria labels and the few
-# words drawn over the artwork — so it has to live here to be translated.
+# layouts/_shortcodes/{lumamanta,nest}/ for alt text, aria labels and the few
+# words drawn over the artwork, so it has to live here to be translated.
 # ---------------------------------------------------------------------------
-lmDiveLabel: "LumaManta — illuminating the unseen"
+lmDiveLabel: "LumaManta: illuminating the unseen"
 lmDivePrompt: "Dive down<br />to<br />find more"
 lmAimsLabel: "What LumaManta set out to do"
 lmAim: "Aim"
 lmAim1: "Aim one: establish a continuous, spatiotemporal, multi-scale information network to grasp essential water body information in three-dimensional space at any time, and timely monitor pollution crises and ecological conditions."
 lmAim2: "Aim two: adopt an integrated design of replaceable modules, from information detection to collection, enabling on-demand replacement of detection layers and processing layers to build a user-oriented one-stop platform."
 lmAim3: "Aim three: detect trace eDNA information to realise on-spot molecular ecological analysis in water, track endangered species, and depict interspecific interaction mechanisms."
-lmDeviceAlt: "The LumaManta device opening up: a manta-shaped housing in the middle, and around it the four modules it carries — symbiosis, treatment, light-controlled production and detection."
+lmDeviceAlt: "The LumaManta device opening up: a manta-shaped housing in the middle, and around it the four modules it carries: symbiosis, treatment, light-controlled production and detection."
 lmModuleSymbiosis: "Algal–bacterial symbiosis module"
 lmModuleTreatment: "Treatment module"
 lmModuleProduction: "Light-controlled production module"
 lmModuleDetection: "Detection module"
-lmMonitorSatellite: "Satellite monitoring enables large-scale, real-time water body observation — but its low resolution and susceptibility to cloud and atmospheric interference leave gaps in the data."
-lmMonitorFixed: "Fixed-point monitoring provides continuous, long-term data at specific locations — but its spatial coverage is limited, and it misses what lies between monitoring sites, so it cannot reflect the water body as a whole."
-lmMonitorManual: "Manual monitoring allows targeted, on-site sampling of specific environments — but it is labour-intensive, infrequent and exposed to human error and harsh weather, which makes rapid changes in water quality hard to track."
+lmMonitorSatellite: "Satellite monitoring enables large-scale, real-time water body observation, but its low resolution and susceptibility to cloud and atmospheric interference leave gaps in the data."
+lmMonitorFixed: "Fixed-point monitoring provides continuous, long-term data at specific locations, but its spatial coverage is limited, and it misses what lies between monitoring sites, so it cannot reflect the water body as a whole."
+lmMonitorManual: "Manual monitoring allows targeted, on-site sampling of specific environments, but it is labour-intensive, infrequent and exposed to human error and harsh weather, which makes rapid changes in water quality hard to track."
 lmVideoLabel: "Play the ZJU-China 2025 promotion video, two minutes, on iGEM's video server"
 lmVideoKicker: "Project promotion · 2:00"
-lmVideoName: "LumaManta — an all-in-one device for continuous water detection"
+lmVideoName: "LumaManta: an all-in-one device for continuous water detection"
 nestFilmLabel: "Play the ZJU-China 2026 promotion film, two minutes, on iGEM's video server"
-nestFilmTitle: "ZJU-China 2026: %s — project promotion video"
+nestFilmTitle: "ZJU-China 2026: %s (project promotion video)"
 nestShowcaseLabel: "Open the project sheet at full size"
 nestShowcaseHint: "Open full size"
 
