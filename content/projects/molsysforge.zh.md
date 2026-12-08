@@ -58,7 +58,7 @@ draft: false
 规模，其来源是 API 接受侧向边距，而网页表单接受的是脂质数目。
 
 {{< figure src="images/projects/molsysforge/recovery-timeline.png"
-  caption="基准构建的时间线。过程中出现了网络故障、一次人工中断，以及在不匹配账号下的续跑尝试。所有被中断的任务均恢复并运行至完成，没有任何请求被提交两次。" >}}
+  caption="基准构建的时间线。" >}}
 
 ## 来由
 

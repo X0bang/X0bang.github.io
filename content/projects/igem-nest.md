@@ -87,7 +87,7 @@ concentration the wet lab actually gels.
 {{< video src="images/projects/igem-nest/famd.mp4"
   poster="images/projects/igem-nest/famd-poster.webp"
   autoplay="true"
-  caption="Enhanced sampling on one chain, four replicas side by side. Each starts from the same extended structure and collapses; the warmer replicas explore further, which is the point of running them at several temperatures rather than one." >}}
+  caption="Enhanced sampling on one chain, four replicas side by side. Each starts from the same extended structure and collapses; the warmer replicas explore further." >}}
 
 Crosslinks are then written into the box explicitly. The first networks built this way
 showed several characteristic problems: chains clustered locally, the connectivity closed
@@ -201,7 +201,7 @@ the measurements the models were trying to get ahead of.
 
 {{< nest/showcase src="images/projects/igem-nest/project-showcase.png"
   alt="A one-sheet summary of NEST: a five-step technical route of program, produce, ligate, photocure and deliver, above eight panels of wet-lab results."
-  caption="NEST on one sheet. **Top**, the route: the scaffold and the functional peptides encoded and expressed separately in *E. coli*, joined through the ligation interface, then injected, aligned in a magnetic field and set under blue light. **Bottom**, what the bench measured: gelation, network morphology, the stiffness that rises with repeat number, cartilage gene expression, and the four plug-in modules. Figure numbers are the wiki's Proof of Concept page. Open it full size for the axes." >}}
+  caption="NEST on one sheet. **Top**, the route: the scaffold and the functional peptides encoded and expressed separately in *E. coli*, joined through the ligation interface, then injected, aligned in a magnetic field and set under blue light. **Bottom**, what the bench measured: gelation, network morphology, the stiffness that rises with repeat number, cartilage gene expression, and the four plug-in modules. Figure numbers are the wiki's Proof of Concept page." >}}
 
 The bird that has been reading over your shoulder is the team's, from the
 [NEST wiki](https://2026.igem.wiki/zju-china/), as is the nest it has just

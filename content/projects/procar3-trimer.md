@@ -50,7 +50,7 @@ equilibrated in stages before production.
   caption="For the free energy of assembly, one chain is pulled away from the other two in the plane of the membrane and the path is sampled window by window." >}}
 
 {{< figure src="images/projects/procar3-trimer/cg-method.png"
-  caption="The complementary experiment, coarse-grained: three separated helices, free to diffuse in the bilayer until they meet, or do not." >}}
+  caption="The complementary experiment, coarse-grained: three separated helices, free to diffuse in the bilayer." >}}
 
 **Wet lab, functional validation.** Working with the team, I helped optimise the TMD
 variants, then ran flow cytometry and degranulation assays against tumour cell lines,

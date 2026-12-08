@@ -70,7 +70,7 @@ box dimensions. The one systematic difference is system size, and it follows fro
 taking a lateral margin where the web form takes lipid counts.
 
 {{< figure src="images/projects/molsysforge/recovery-timeline.png"
-  caption="Timeline of the benchmark builds. The runs included network failures, an operator interruption and resume attempts under a non-matching account. Every interrupted task resumed to completion, and no request was submitted twice." >}}
+  caption="Timeline of the benchmark builds." >}}
 
 ## Origin
 
