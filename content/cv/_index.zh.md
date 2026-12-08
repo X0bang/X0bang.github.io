@@ -25,7 +25,7 @@ description: "张博越的简历：教育背景、科研经历、技能与获奖
 
 访问[项目页面](/zh/projects/)了解更多。
 
-{{< cv title="**CrtW 与 CrtZ 的计算设计以提高虾青素合成效率**" when="2025 年 9 月 – 至今" meta="浙江大学周如鸿课题组 · 蒋杨伟博士指导 · PI [周如鸿教授](http://iqb.zju.edu.cn/a/rencai/zzjs/2021/1220/75.html)" logo="images/logos/zju-eagle.png" link="/projects/crtw-enzyme/" >}}
+{{< cv title="**β-胡萝卜素酮化酶 CrtW 的底物通道机制解析与计算辅助半理性改造**" when="2025 年 9 月 – 至今" meta="浙江大学周如鸿课题组 · 蒋杨伟博士指导 · PI [周如鸿教授](http://iqb.zju.edu.cn/a/rencai/zzjs/2021/1220/75.html)" logo="images/logos/zju-eagle.png" link="/projects/crtw-enzyme/" >}}
 虾青素的产量受制于通路中的酮化酶 CrtW，该酶必须把 β-胡萝卜素的两端都送到反应中心。模拟给出了它反应慢的原因：一端在 96.6% 的轨迹时间里处于正确位置，另一端只有 10.2%。单点突变 **A234L** 把后者提高到 96.4%，同时没有挤走前者；携带该突变的酶在体外使**虾青素产量比野生型提高 46.7%**。
 {{< /cv >}}
 

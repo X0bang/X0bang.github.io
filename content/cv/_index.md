@@ -25,7 +25,7 @@ description: "Curriculum vitae of Boyue Zhang: education, research experience, s
 
 Visit the [project pages](/projects/) to read more.
 
-{{< cv title="**Computational Design of CrtW and CrtZ for Enhanced Astaxanthin Biosynthesis**" when="Sep 2025 – Present" meta="Zhou Lab, Zhejiang University · Supervised by Dr. Yangwei Jiang · PI [Prof. Ruhong Zhou](http://iqb.zju.edu.cn/en/a/rencai/zzjs/2021/1220/75.html)" logo="images/logos/zju-eagle.png" link="/projects/crtw-enzyme/" >}}
+{{< cv title="**Mechanistic Dissection of Substrate Channeling in the β-Carotene Ketolase CrtW and Computationally Guided Semi-Rational Engineering**" when="Sep 2025 – Present" meta="Zhou Lab, Zhejiang University · Supervised by Dr. Yangwei Jiang · PI [Prof. Ruhong Zhou](http://iqb.zju.edu.cn/en/a/rencai/zzjs/2021/1220/75.html)" logo="images/logos/zju-eagle.png" link="/projects/crtw-enzyme/" >}}
 Astaxanthin yield is held back by one enzyme, the ketolase CrtW, which has to bring both
 ends of β-carotene to its reaction centre. Simulation showed why it is slow: one end sits
 in position for 96.6% of the trajectory, the other for only 10.2%. A single substitution,
