@@ -95,6 +95,32 @@
   );
   onScroll();
 
+  /* ---- Talk panel -----------------------------------------------------
+
+     Private build only; on every other page the elements are absent and this
+     does nothing. head.html has already put the class on the root, so all
+     that is left is the two buttons and remembering the choice. */
+
+  var talkHide = document.querySelector(".talk-hide");
+  var talkShow = document.querySelector(".talk-show");
+
+  if (talkHide && talkShow) {
+    var talkSet = function (open) {
+      root.classList.toggle("talk-open", open);
+      try {
+        localStorage.setItem("talk", open ? "on" : "off");
+      } catch (e) {}
+      (open ? talkHide : talkShow).focus();
+    };
+
+    talkHide.addEventListener("click", function () {
+      talkSet(false);
+    });
+    talkShow.addEventListener("click", function () {
+      talkSet(true);
+    });
+  }
+
   /* ---- Scroll reveal ------------------------------------------------ */
 
   var revealables = document.querySelectorAll(".reveal");

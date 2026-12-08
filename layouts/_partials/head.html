@@ -120,6 +120,23 @@
   {{ end }}
 {{ end }}
 
+{{- if site.Params.private }}
+{{- /* The script panel shifts the page, so its state has to be settled before
+       first paint too, or the whole column jumps once the script runs. Open
+       unless it was closed; a browser that refuses localStorage gets it
+       open. */ -}}
+<script>
+  (function () {
+    try {
+      if (localStorage.getItem("talk") !== "off")
+        document.documentElement.classList.add("talk-open");
+    } catch (e) {
+      document.documentElement.classList.add("talk-open");
+    }
+  })();
+</script>
+{{- end }}
+
 {{- /* Apply the stored theme before first paint so there is no flash. */ -}}
 <script>
   (function () {

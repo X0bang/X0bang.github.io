@@ -1,0 +1,29 @@
+{{- /*
+  The speaking script, docked to the right of every private page so it can be
+  read while the page it describes is open. The page shifts left to make room
+  rather than being covered, because the point is to have both at once.
+
+  Private build only, and never on the script's own page, where it would be
+  the same text twice. If content/talk.zh.md is absent nothing is emitted, so
+  the public build and a private build without the page both come out clean.
+
+  The open/closed state is applied before first paint; see head.html.
+*/ -}}
+{{- if site.Params.private -}}
+  {{- $talk := site.GetPage "/talk" -}}
+  {{- if and $talk (ne $talk.RelPermalink .RelPermalink) -}}
+    <aside class="talk" id="talk" aria-label="{{ $talk.Title }}">
+      <div class="talk-bar">
+        <span class="talk-name">{{ $talk.Title }}</span>
+        <a class="talk-full" href="{{ $talk.RelPermalink }}">整页</a>
+        <button class="talk-hide" type="button" aria-controls="talk" aria-label="收起{{ $talk.Title }}">
+          &rsaquo;
+        </button>
+      </div>
+      <div class="talk-scroll prose">{{ $talk.Content }}</div>
+    </aside>
+    <button class="talk-show" type="button" aria-controls="talk" aria-label="展开{{ $talk.Title }}">
+      {{ $talk.Title }}
+    </button>
+  {{- end -}}
+{{- end -}}
