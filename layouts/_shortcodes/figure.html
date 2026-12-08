@@ -3,15 +3,18 @@
 
     {{< figure src="images/projects/foo.png" caption="What it shows" >}}
 
-  Pass width= to cap it — a logo or a portrait-shaped panel should not run the
-  full column. `src` is relative to ./assets — the source is resized to 1440px
+  Pass width= to cap it. A logo or a portrait-shaped panel should not run the
+  full column. `src` is relative to ./assets, and the source is resized to 1440px
   wide (2x the 720px a figure displays at) and
   converted to WebP, so full-resolution originals can be committed without
   shipping them. A path outside ./assets is used as-is.
 */ -}}
 {{- $src := .Get "src" -}}
 {{- $caption := .Get "caption" -}}
-{{- $alt := .Get "alt" | default $caption -}}
+{{- /* Falling back to the caption means the alt text would otherwise carry its
+       markdown, so a panel label reads as "star star a star star". Render the
+       caption and strip the tags to leave the words alone. */ -}}
+{{- $alt := .Get "alt" | default ($caption | markdownify | plainify) -}}
 {{- $width := .Get "width" -}}
 {{- $w := "" -}}{{- $h := "" -}}
 
