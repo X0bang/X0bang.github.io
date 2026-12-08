@@ -5,12 +5,12 @@
   title set low on the left.
 
     {{< nest/film id="6626b25e-…" kicker="Project promotion · 2:01"
-      name="NEST — A home for cartilage"
+      name="NEST: A home for cartilage"
       still="images/projects/igem-nest/film-poster.jpg"
       bird="images/projects/igem-nest/bird-fly-a.png"
       stop="121" >}}
 
-  `stop` is a whole second at which the player stops, short of the end —
+  `stop` is a whole second at which the player stops, short of the end,
   PeerTube takes it on the embed and on the watch page alike, so the link
   behaves the same way for a reader without the script.
 
@@ -19,7 +19,7 @@
   nest.js turns a click on it into the player itself, playing, in place.
   Without the script the link simply goes to iGEM.
 
-  The still is a frame of the film, pulled through iGEM's own embed player —
+  The still is a frame of the film, pulled through iGEM's own embed player,
   the server declines to serve the file directly and says to use the player.
 */ -}}
 {{- $id := .Get "id" -}}

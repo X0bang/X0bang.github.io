@@ -5,7 +5,7 @@
 
          The mirror lists nothing at all. Every page it serves already points
          its canonical at the main host, and a sitemap saying "index these
-         github.io addresses" contradicts that — which is how Google came to
+         github.io addresses" contradicts that, which is how Google came to
          pick a canonical of its own rather than the declared one. One host
          nominates pages for indexing, and it is the one the canonicals name. */ -}}
   {{- $mirror := and site.Params.mirrorHost (eq (strings.TrimSuffix "/" site.BaseURL) (strings.TrimSuffix "/" site.Params.mirrorHost)) -}}

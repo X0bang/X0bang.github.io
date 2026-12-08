@@ -2,7 +2,7 @@
   Section: Selected Honors. Data lives in data/honors.yml (newest first).
 
   Every entry is shown. There were eight, three of them behind a "Show all"
-  toggle — a click to reveal three lines, which is not a trade worth making.
+  toggle, a click to reveal three lines, which is not a trade worth making.
   `brief` is still honoured for the reveal animation only.
 
   The section disappears on its own if the data file is removed.
@@ -19,7 +19,7 @@
         <div class="entry reveal">
           <div class="entry-date">{{ .date }}</div>
           <div class="entry-body">
-            {{- /* `logos` takes a list — an award with several awarding bodies
+            {{- /* `logos` takes a list. An award with several awarding bodies
                    shows all of their marks. `logo` stays valid for one. */ -}}
             {{- $logos := slice -}}
             {{- with .logos }}{{ $logos = . }}
@@ -60,7 +60,7 @@
                    thing, and the place is the fastest way to see which. */ -}}
             {{- /* `event` is the occasion the award was handed over at, and it
                    shares the line with the place because they are the same
-                   fact — a jamboree in Paris. `org` is the body that gave it,
+                   fact, a jamboree in Paris. `org` is the body that gave it,
                    which is a different fact and gets its own line. */ -}}
             {{- $place := .place -}}
             {{- $event := .event -}}

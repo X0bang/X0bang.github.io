@@ -9,7 +9,7 @@ layouts/_partials/fx/chain.html. Run from the repository root:
 The shapes are the artwork's own. Each silhouette is laid back over the cells it
 was cut from, so nothing is duplicated and nothing is invented; what animates is
 a light travelling along that structure's backbone. Detection lives in
-detect.py — see its notes for why the threshold and the width-based separation
+detect.py. See its notes for why the threshold and the width-based separation
 are what they are.
 
 Sizing and rhythm are derived, not guessed:
@@ -45,7 +45,7 @@ HEAD = '''{{{{- /*
   The shapes are the artwork's own. The cover is quantised back onto its 7px
   cell grid, flood-filled into {ncomp} connected components, and {n} of them are
   exported as 1-bit silhouettes. Each is laid back exactly over the structure it
-  was cut from, so nothing is duplicated and nothing is invented — the picture
+  was cut from, so nothing is duplicated and nothing is invented. The picture
   simply lights up along one chain at a time, from the head of that chain.
 
   Each silhouette masks a stroke drawn along the structure's own centreline
@@ -90,7 +90,7 @@ def join_chain(members):
     adjacency does not separate them (elements one cell apart are as often in
     different chains as the same one), and neither does the shape of the merged
     result. It is read off the picture by eye and kept in groups.json, whose
-    order is also the chain's direction — so each element's own path is flipped
+    order is also the chain's direction, so each element's own path is flipped
     if need be to carry on from where the last one ended.
     """
     cells, path = [], []
@@ -223,7 +223,7 @@ def main():
         # Period from chain length, so every trace travels at the same speed.
         want = chain_cells / CELLS_PER_SEC / DRAW_FRACTION
         # Nearest prime, and repeats are allowed. Forcing 36 distinct periods
-        # pushed the long chains up to 170s — three minutes between showings,
+        # pushed the long chains up to 170s, or three minutes between showings,
         # and the light crawling at 4.9 cells/s instead of 7.5. Two structures
         # sharing a period is invisible anyway: their phases differ.
         period = min(PRIMES, key=lambda q: (abs(q - want), q))

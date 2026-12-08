@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NEST — the project page's set pieces
+   NEST, the project page's set pieces
    Loaded only on that page (front matter `pageAssets: nest`). The team drew a
    guide bird for the ZJU-China 2026 wiki and sent it down the page ahead of
    the reader; this keeps the bird and the habit, at this site's volume.
@@ -20,7 +20,7 @@
 
 /* A zero-width marker at the end of the heading. The drawing hangs off it and
    is out of flow, so a heading is laid out identically whether the bird is on
-   it or four sections away — an earlier version reserved a slot in the line
+   it or four sections away. An earlier version reserved a slot in the line
    and left a hole beside every heading the bird was not on. */
 .nest-perch {
   display: inline-block;
@@ -88,7 +88,7 @@
   display: block;
 }
 
-/* The back-to-top arrow becomes the bird carrying one — the drawing the team
+/* The back-to-top arrow becomes the bird carrying one, the drawing the team
    made for exactly this button. */
 .has-nest-bird .back-to-top {
   font-size: 0;

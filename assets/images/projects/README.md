@@ -2,7 +2,7 @@ One directory per project, named exactly as the page under content/projects/.
 The same directory name is used in static/images/projects/, so a project's
 stills and its animation sit under the same path in both roots.
 
-  assets/  figures that go through Hugo's pipeline — resized, converted to
+  assets/  figures that go through Hugo's pipeline: resized, converted to
            WebP, fingerprinted. Anything not referenced by a template or a
            {{< figure >}} shortcode is never published.
   static/  served byte-for-byte. Animations live here because the pipeline

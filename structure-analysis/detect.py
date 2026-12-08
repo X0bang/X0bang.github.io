@@ -1,6 +1,6 @@
 """Find the secondary structures in the cover artwork.
 
-The cover is pixel art — 6px squares on a 7px pitch — so it can be read back as
+The cover is pixel art, 6px squares on a 7px pitch, so it can be read back as
 the grid it was drawn on. This module recovers that grid, separates it into
 secondary-structure elements, classifies them, and traces a centreline along
 each one. `gen_traces.py` turns the result into the site's animation;
@@ -11,13 +11,13 @@ Two decisions carry most of the weight:
 * **Threshold.** The cell-luminance histogram has a background mode at 8-18 and
   a flat tail of structure cells from 24 up, with the valley at 22-26. An
   earlier value of 42 sat in the middle of that tail and cut real structure
-  away — chiefly the dimmer cells where one element runs into the next, which
+  away, chiefly the dimmer cells where one element runs into the next, which
   split single helices into three or four pieces.
 
 * **Separation by width, not connectivity.** At a threshold low enough to keep
   every real cell, a whole protein is one connected component: the loops that
   join its helices and sheets are real pixels too. Chemically correct, useless
-  here — one light would crawl over an entire domain. Loops run 1-2 cells wide
+  here, since one light would crawl over an entire domain. Loops run 1-2 cells wide
   and helices and sheets 4-8, so a distance transform separates them cleanly.
 """
 
@@ -35,7 +35,7 @@ PITCH = 7        # the artwork's cell pitch, in source px
 SQUARE = 6       # lit part of a cell; the remainder is the grid gap
 # The cell-luminance histogram has a background mode at 8-18 and a flat tail of
 # structure cells from 24 up, with the valley at 22-26. The old value of 42 sat
-# in the middle of that tail and cut real structure away — chiefly the dimmer
+# in the middle of that tail and cut real structure away, chiefly the dimmer
 # cells where one secondary structure runs into the next, which split single
 # helices into three or four pieces.
 # Raising this also straightens out ordering: the gaps the artwork draws between
@@ -47,7 +47,7 @@ CORE_D = 2       # a cell this far inside the ribbon is "wide", i.e. not a loop
 MIN_CORE = 6     # cells; smaller cores are noise, not a structure element
 MIN_CELLS = 20        # below this a component is noise, not structure
 # Two ways to be acceptable, because they catch different shapes. A stroke
-# small in absolute terms is fine however stubby the element — it simply reads
+# small in absolute terms is fine however stubby the element, since it simply reads
 # as lighting up as a unit, which for a two-turn fragment is right. A stroke
 # large in absolute terms is still fine if it is small against the chain, since
 # that is what decides whether the light travels: 27 cells over a 67-cell chain
@@ -99,7 +99,7 @@ def elements(grid, rows, cols):
 
     At a threshold low enough to keep every real cell, a whole protein is one
     connected component: the loops that join its helices and sheets are real
-    pixels too. Chemically correct, useless here — one light would crawl over an
+    pixels too. Chemically correct, useless here, since one light would crawl over an
     entire domain.
 
     So the split is by ribbon width instead, which is what actually separates
@@ -167,7 +167,7 @@ def elements(grid, rows, cols):
         out[i].append(p)
 
     # Connectors that are thin end to end never touch a core, so the flood never
-    # reaches them. They are still real chain — the loops between structures —
+    # reaches them. They are still real chain, the loops between structures,
     # so anything long enough becomes an element in its own right.
     rest, seen2 = lit - set(owner), set()
     for start in rest:
@@ -273,7 +273,7 @@ def stroke_cells(cs, line):
     """Stroke wide enough to reach the structure, sized off its 95th-percentile
     cell rather than its furthest. One cell in a blob's far corner would
     otherwise set a width half the chain's length, and a stroke that wide
-    uncovers the whole shape at once — there is no travelling light left."""
+    uncovers the whole shape at once, and there is no travelling light left."""
     d = []
     for r, c in cs:
         best = 1e9
@@ -299,7 +299,7 @@ def classify(cs, line, chain):
                     turn of a coil is 2*pi, so anything past ~5 rad is winding.
                     Strands measure 2.3-5.8, coils 4.0-22.5.
 
-    Counting axis reversals instead — the obvious approach — misses a coil
+    Counting axis reversals instead, the obvious approach, misses a coil
     standing vertically, because it never reverses in x.
     """
     n = len(cs)
@@ -328,7 +328,7 @@ def silhouette(cs, src, ox, oy, path, lift=LIFT):
 
     A flat ink would paint every cell the same, flattening the artwork's
     blue-to-green gradients into one stripe. Sampling the source instead means a
-    lit cell brightens from whatever colour it already is — the page composites
+    lit cell brightens from whatever colour it already is, and the page composites
     these with `screen`, so the result is that cell's own hue, raised. `lift`
     only sets how far.
     """

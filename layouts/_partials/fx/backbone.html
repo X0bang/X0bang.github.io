@@ -2,18 +2,18 @@
   Backbone traces: three protein Cα paths that draw themselves over the cover
   artwork and fade, on long coprime cycles.
 
-  The geometry is real. α-helices come from the helical parameters — rise over
+  The geometry is real. α-helices come from the helical parameters: rise over
   radius ≈ 0.27, the ratio that produces the overlapping coil of a genuine side
   view; larger and it unwinds into a wave. β-strands are a shallow pleat, not a
   sine. The connecting loops are Catmull-Rom splines seeded with the preceding
   tangent, and each helix starts and ends at t = 3π/2, where the tangent points
-  along +x — otherwise a loop leaves at whatever phase the helix was cut at and
+  along +x. Otherwise a loop leaves at whatever phase the helix was cut at and
   visibly kinks.
 
   Placement: the artwork is itself a ribbon diagram and its structures fill the
   top ~62% of the frame (p95 luminance 32–96 there, 8–11 below). Backbones drawn
   over backbones read as scratches, so each trace is its own small SVG anchored
-  by CSS to the bottom of the cover — which stays in the clear dark band however
+  by CSS to the bottom of the cover, which stays in the clear dark band however
   the artwork happens to be cropped. One shared viewBox cannot do this: the
   artwork is positioned at `center 30%`, and preserveAspectRatio only offers
   0/50/100%, so the two croppings drift apart as the band's ratio changes.
@@ -21,7 +21,7 @@
   pathLength="1" puts the dash animation in normalised units, so one set of
   keyframes drives all three whatever their real length. The <use> re-renders
   the same geometry with a short dash, which rides the drawing frontier as a
-  bright head — same `d`, no duplicated path data.
+  bright head, on the same `d`, with no duplicated path data.
 
   Tunables live on `.backbone` in css/main.css (§ cover).
 */ -}}

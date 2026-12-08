@@ -7,7 +7,7 @@
       </header>
 
       {{ if eq .Kind "taxonomy" }}
-        {{- /* /tags/ — a list of topics, not of projects. */ -}}
+        {{- /* /tags/, a list of topics, not of projects. */ -}}
         <div class="pub-tags">
           {{ range .Pages }}
             <a class="tag-btn" href="{{ .RelPermalink }}">{{ .Title }}</a>

@@ -30,7 +30,7 @@
      Scroll sets a target; a frame loop eases the manta a twelfth of the way
      to it each frame, which is what makes it swim rather than snap to the
      scrollbar. Before the first quarter it idles, bobbing a vh up and down;
-     after it, it travels out along the wiki's path — eight widths to the
+     after it, it travels out along the wiki's path, eight widths to the
      right, a shallow rise, and a rotation keyed in three phases. */
 
   var dive = document.querySelector(".lm-dive");
@@ -227,7 +227,7 @@
       frame.className = "lm-video-frame";
       var f = document.createElement("iframe");
       f.src = a.getAttribute("data-embed");
-      f.title = "ZJU-China 2025: LumaManta — project promotion video";
+      f.title = "ZJU-China 2025: LumaManta (project promotion video)";
       f.allow = "autoplay; fullscreen; picture-in-picture";
       f.allowFullscreen = true;
       f.setAttribute("sandbox", "allow-same-origin allow-scripts allow-popups");

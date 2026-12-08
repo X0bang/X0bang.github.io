@@ -1,4 +1,4 @@
-/* Site behaviour — no framework, no dependencies.
+/* Site behaviour. No framework, no dependencies.
    Theme toggle, mobile nav, scroll progress, scroll reveal, the cover's
    epigraph face, the expanders, the Projects view switch, the card glow,
    and the pointer: a lit patch of the dot field and the custom cursor. */
@@ -32,15 +32,15 @@
   }
 
   /* A stored theme is an *override*, and an override only means anything while
-     it disagrees with the system. Once the two coincide — because the system
-     changed, or because the toggle was clicked back — drop it and resume
+     it disagrees with the system. Once the two coincide, because the system
+     changed, or because the toggle was clicked back, drop it and resume
      following the system. Without this, one click on a dark evening pins the
      site to that theme permanently, which is the bug this replaces. */
   function syncTheme() {
     var sys = mq.matches ? "dark" : "light";
     if (stored() === sys) store(null);
     /* Applies the override too, rather than leaving that to the inline script
-       in head.html — same result on load, but this stays correct on its own. */
+       in head.html. Same result on load, but this stays correct on its own. */
     root.setAttribute("data-theme", stored() || sys);
   }
 
@@ -205,7 +205,7 @@
         if (views[key]) views[key].classList.toggle("is-active", key === view);
       });
 
-      // Cards in a newly shown view have never intersected — reveal them.
+      // Cards in a newly shown view have never intersected, so reveal them.
       if (views[view]) {
         Array.prototype.forEach.call(
           views[view].querySelectorAll(".reveal"),
@@ -219,7 +219,7 @@
 
   /* ---- Animated thumbnails -------------------------------------------
      They start as a still and swap to the animation once the card scrolls
-     into view, and from then on they keep running — scrolling past one no
+     into view, and from then on they keep running. Scrolling past one no
      longer stops it.
 
      The observer is still what starts them, and that is deliberate: only the
@@ -284,7 +284,7 @@
 
   /* ---- Mascots: the colour copy answers the pointer -------------------
 
-     Each plate holds the drawings twice over — greyscale underneath, full
+     Each plate holds the drawings twice over: greyscale underneath, full
      colour on top behind a circular mask. The mask is positioned in each
      drawing's own box, so one listener on the plate lights whichever figure
      the pointer is over and leaves the rest grey. The radius lives in the
@@ -321,7 +321,7 @@
 
      The plate is drawn twice, grey and in colour, and the colour copy shows
      only in a pool around the manta (--sx/--sy feed its mask). The manta
-     chases a target and eases toward it the way the 2025 wiki's did — a
+     chases a target and eases toward it the way the 2025 wiki's did, with a
      fraction of the gap each frame, plus a slow vertical sway. With a mouse
      over the plate the target is the pointer; otherwise it is a slow figure
      of eight, so the scene works untouched and on a phone.
@@ -423,7 +423,7 @@
      and darken, a moving pointer pushes them aside and they spring back, and a
      click sends a ring out through them. Only dots that have been disturbed
      carry any state, and the frame loop stops as soon as the field is still.
-     With reduced motion the dots only brighten — nothing moves, nothing rings.
+     With reduced motion the dots only brighten. Nothing moves, nothing rings.
 
      The cursor is a dot on the pointer and a ring trailing it. Over running
      text it steps aside for the system cursor, so text can still be selected
@@ -434,7 +434,7 @@
     var HALF = 13;
     var REACH = 190; // px around the pointer that the field feels
     var K = 110; // spring stiffness, 1/s²
-    var C = 11; // damping, 1/s — a little under critical, so one soft overshoot
+    var C = 11; // damping, 1/s, a little under critical, so one soft overshoot
 
     var canvas = document.createElement("canvas");
     var ctx = canvas.getContext && canvas.getContext("2d");
@@ -921,7 +921,7 @@
   /* ---- Where readers came from ---------------------------------------
 
      Only on /visitors/. stats.json is written by the server from its own
-     access log — no analytics service, no cookie, no beacon, and nothing
+     access log. No analytics service, no cookie, no beacon, and nothing
      about a visitor reaches this page beyond a country and a count. */
 
   var visitors = document.getElementById("visitors");
@@ -942,7 +942,7 @@
       return n;
     }
 
-    // The mirror keeps no log of its own — read the totals from the host that
+    // The mirror keeps no log of its own, so read the totals from the host that
     // does. Cross-origin there, which is why that response carries an
     // Access-Control-Allow-Origin header.
     var local =
@@ -978,7 +978,7 @@
             n.classList.add("is-hit");
             n.style.setProperty("--t", t.toFixed(3));
             var t2 = n.querySelector("title") || el("title");
-            t2.textContent = c.name + " — " + c.n;
+            t2.textContent = c.name + " · " + c.n;
             n.appendChild(t2);
           });
         });

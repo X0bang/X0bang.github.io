@@ -1,6 +1,6 @@
 {{- /*
   The project's own clip, at the top of its page. Same media as the card on the
-  index — a `thumb` ending .mp4/.webm becomes a muted looping <video>, anything
+  index. A `thumb` ending .mp4/.webm becomes a muted looping <video>, anything
   else is an <img> that swaps to the animation once it is in view.
 
   Only for a thumb that actually moves: a still one is either already a figure
@@ -8,7 +8,7 @@
   marked by carrying a `thumbPoster` to stand in for it, a clip by its
   extension.
 
-  If a `-hero` sibling exists next to the thumb it wins — the card copies are
+  If a `-hero` sibling exists next to the thumb it wins. The card copies are
   cut down for a small tile (the animations are 300px wide) and would be a 3x
   upscale in this box. Animated sources live under static/, since the asset
   pipeline would flatten them.

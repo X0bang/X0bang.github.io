@@ -1,6 +1,6 @@
 Awarding-body marks for the Selected Honors section.
 
-Reference them from data/honors.yml with a `logos:` list — one entry per body,
+Reference them from data/honors.yml with a `logos:` list, one entry per body,
 all of them shown. `logo:` with a single path also works. SVGs are served as-is;
 raster files are resized to 48px tall (2x the 24px they display at) and
 converted to WebP. Entries without a logo simply show no mark.
@@ -22,7 +22,7 @@ organisation's own file, used unaltered, to identify who granted the award.
 
 Still without a mark: the provincial SRTP grant.
 
-Prefer a square emblem over a horizontal wordmark — at 24px tall, lettering in a
+Prefer a square emblem over a horizontal wordmark. At 24px tall, lettering in a
 combination mark is hard to read. Keep filenames ASCII, and make sure the
 extension matches the actual format: Hugo picks the decoder by extension.
 
@@ -30,7 +30,7 @@ Project cards also use these: `venueLogo` in a project's front matter puts the
 host institution's mark inside its first pill, followed by a `lab` pill.
 
 Lab names as verified:
-  WEHI            Call Lab — https://www.wehi.edu.au/laboratory/call-lab/
+  WEHI            Call Lab, https://www.wehi.edu.au/laboratory/call-lab/
   Ming Chen       formally "Ming Chen's Group of Bioinformatics"
                   (https://bis.zju.edu.cn/binfo/), shortened to "Chen Lab" so
                   the pill does not crowd the title

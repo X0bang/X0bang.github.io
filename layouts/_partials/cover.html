@@ -1,5 +1,5 @@
 {{- /*
-  Cover: a translucent card holding the portrait and two stacked "faces" —
+  Cover: a translucent card holding the portrait and two stacked "faces",
   the contact face, and the epigraph face that replaces it while the portrait
   is hovered or focused (JS toggles `.deep` on #profile-cover).
 */ -}}
@@ -53,7 +53,7 @@
   {{ with $bgDeep }}
     {{- /* The URL is handed over as data, not as a background: the warm twin
            only ever appears while the portrait is hovered, but an element at
-           opacity 0 still fetches its background image — 117KB on every load,
+           opacity 0 still fetches its background image, 117KB on every load,
            the largest single asset on the page. main.js attaches it the first
            time the card is opened. */ -}}
     <div class="cover-deep" aria-hidden="true" data-src="{{ . }}"></div>
@@ -61,7 +61,7 @@
 
   {{- /* Above both artwork layers, below the name card, so the motion passes
          behind the card and is dimmed by it. Pick the effect in hugo.toml. */ -}}
-  {{- /* Space-separated, so effects can be layered — "chain grid" runs the
+  {{- /* Space-separated, so effects can be layered. "chain grid" runs the
          structures over the ambient flicker. */ -}}
   {{- range split (site.Params.cover.effect | default "chain") " " }}
     {{- with . }}{{ if ne . "off" }}{{ partial (printf "fx/%s.html" .) $ }}{{ end }}{{ end }}

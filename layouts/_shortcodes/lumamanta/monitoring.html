@@ -1,16 +1,16 @@
 {{- /*
   How water is watched today, as the 2025 wiki drew it: three bands that join
-  into one picture — satellites above, a fixed buoy in the water, a sampling
+  into one picture: satellites above, a fixed buoy in the water, a sampling
   boat below. Each band states what that method gives; pointed at, tapped or
   pressed, it turns over to what it misses. Each is a button, and both
   sentences of every band are in the markup for anyone not looking at it.
 
   The middle and bottom bands carried full-size PNGs inside them as
   published (1.4 and 5.9 MB each). Here those are WebP, and the bottom one is
-  cut to the slice that actually shows — it fills a panel at 10% opacity.
+  cut to the slice that actually shows, and it fills a panel at 10% opacity.
 */ -}}
 {{- $w := "images/projects/igem-lumamanta/wiki/" -}}
-{{- /* Both sentences of each band, in the page's language — the art carries
+{{- /* Both sentences of each band, in the page's language. The art carries
        them in English, and this is what a reader not looking at it gets. */ -}}
 {{- $bands := slice
   (dict "id" "satellite" "h" 398 "text" (i18n "lmMonitorSatellite"))

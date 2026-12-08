@@ -1,7 +1,7 @@
 /* NEST project page: the guide bird, the one-shot figure, and the film.
    Loaded only on that page. Every part degrades to a still: with reduced
    motion the bird stops flying and the props hold, and without the script at
-   all the page is the page — the bird is decoration and the film's poster is
+   all the page is the page. The bird is decoration and the film's poster is
    a plain link to iGEM. */
 
 (function () {
@@ -209,7 +209,7 @@
   /* ---- 2. Figures that play once ------------------------------------------
 
      Held back until the figure is scrolled to, run for one pass, then
-     replaced by the poster — which is the animation's last frame, so the
+     replaced by the poster, which is the animation's last frame, so the
      picture settles on the state it just arrived at rather than snapping
      back to the start. */
 
@@ -272,7 +272,7 @@
 
      {{< video autoplay="true" >}} leaves `preload="none"` on the element and
      marks it instead, so the file is still not fetched until the reader is
-     at it — and then it is fetched and played rather than waiting for a
+     at it, and then it is fetched and played rather than waiting for a
      click. Muted, so no autoplay policy stands in the way; `controls` stay,
      so it can be replayed or scrubbed. If play() is refused the poster is
      simply still there with its button, which is where this started. */
@@ -300,8 +300,8 @@
 
   /* ---- 5. Numbers that count up, once, when half of them is in view ------
 
-     As LumaManta's do, with one difference: these carry decimals — 0.51% is
-     the headline number on this page — so the count is run and formatted at
+     As LumaManta's do, with one difference: these carry decimals, and 0.51% is
+     the headline number on this page, so the count is run and formatted at
      the precision the markup already states, rather than floored to an
      integer on the way up. */
 

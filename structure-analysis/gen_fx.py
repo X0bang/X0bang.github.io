@@ -10,17 +10,17 @@ Both sit in the same registered box as the chain traces, so every position here
 is a plain percentage of the 2172x724 source and lands on the artwork's own
 cell grid at any viewport width.
 
-pixels — cells surfacing and going out again, at the artwork's pitch and in the
+pixels, cells surfacing and going out again, at the artwork's pitch and in the
 colour that cell already is. A full grid would be ~27,000 cells with a couple
 of dozen alight at any instant, so only the candidates are emitted; on screen
 the result is identical. Positions are drawn from cells the artwork itself
 leaves dark, because a cell that surfaces where a structure already sits is
 invisible.
 
-spark — a streak crossing the band and bursting into fragments where it lands.
+spark, a streak crossing the band and bursting into fragments where it lands.
 The streak is not a smooth gradient: it is a repeating-linear-gradient on the
 cell pitch, so it reads as a trail of squares rather than a drawn line. That
-was the whole objection to the first attempt at this — a smooth streak beside
+was the whole objection to the first attempt at this. A smooth streak beside
 pixel art looks like something laid on top of the picture instead of part of it.
 
 Colours come from the artwork on both counts. Every colour in it has R = 0, and
@@ -102,8 +102,8 @@ def main():
         '\n'
         '  Cells on the artwork\'s own 7px pitch, each in the colour that cell\n'
         '  already is, lifted until it reads against the field. Only cells the\n'
-        '  artwork leaves dark are used — one surfacing inside a structure is\n'
-        '  invisible — and no two sit within three cells of each other, so they\n'
+        '  artwork leaves dark are used, because one surfacing inside a structure is\n'
+        '  invisible, and no two sit within three cells of each other, so they\n'
         '  scatter instead of clumping.\n'
         '\n'
         '  Tunables live on `.fx-px` in css/main.css (§ cover).\n'
@@ -125,7 +125,7 @@ def main():
         # The registered box is the whole artwork, but the band only shows a
         # slice of it, and which slice depends on the viewport: 11-74% at
         # 1920x400, 16-63% at 2560x400, 6-85% at 1440x378. Impacts have to sit
-        # inside the intersection or the meteor lands off-screen — which is
+        # inside the intersection or the meteor lands off-screen, which is
         # exactly what 0.58-0.90 was doing on a wide display.
         ix = rng.uniform(0.14, 0.86) * W          # impact point, source px
         iy = rng.uniform(0.30, 0.60) * H
@@ -165,7 +165,7 @@ def main():
         '\n'
         '  A streak crosses the band and bursts into fragments where it lands.\n'
         '  The streak is a repeating-linear-gradient on the cell pitch, not a\n'
-        '  smooth gradient, so it reads as a trail of squares — a drawn line\n'
+        '  smooth gradient, so it reads as a trail of squares. A drawn line\n'
         '  beside pixel art looks like something laid over the picture rather\n'
         '  than part of it.\n'
         '\n'

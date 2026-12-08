@@ -5,7 +5,7 @@ JavaScript framework.
 
 ## Running it
 
-Needs Hugo **extended** 0.164.0 or newer — the version pinned in the deploy
+Needs Hugo **extended** 0.164.0 or newer, the version pinned in the deploy
 workflow.
 
 ```bash
@@ -20,7 +20,7 @@ hugo build --gc       # production build into ./public
 | Site config, social links, cover artwork | `hugo.toml` |
 | Home page bio | `content/_index.md` |
 | Projects | `content/projects/*.md` |
-| CV page | `content/cv/_index.md` — the page is the CV; no PDF is published |
+| CV page | `content/cv/_index.md`. The page is the CV; no PDF is published |
 | Timeline, honours | `data/timeline.yml`, `data/honors.yml` |
 | Chinese copy of a page | the `.zh.md` beside it, `data/zh/`, `i18n/zh.yaml` |
 | Layouts, styles, behaviour | `layouts/`, `assets/css/main.css`, `assets/js/main.js` |
@@ -32,7 +32,7 @@ Every push to `main` runs `.github/workflows/hugo.yml`, which builds with the
 pinned Hugo version and publishes to GitHub Pages at `x0bang.github.io`.
 
 Repository settings → Pages → Build and deployment → Source must be
-**GitHub Actions**, and the Custom domain field must be **empty** — set it and
+**GitHub Actions**, and the Custom domain field must be **empty**. Set it and
 `x0bang.github.io` starts redirecting there instead of serving the site.
 
 To build the same site for another host, override the base URL:

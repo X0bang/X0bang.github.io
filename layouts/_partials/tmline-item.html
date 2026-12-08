@@ -10,7 +10,7 @@
     {{ with .desc }}<div class="tmline-host">{{ . | markdownify }}</div>{{ end }}
   </div>
 
-  {{- /* `logo` takes one path or several separated by commas — WEHI is the
+  {{- /* `logo` takes one path or several separated by commas. WEHI is the
          University of Melbourne's Department of Medical Biology and carries
          both marks. */ -}}
   {{- with .logo -}}

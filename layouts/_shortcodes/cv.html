@@ -1,5 +1,5 @@
 {{- /*
-  One CV entry — an optional institution mark, a title with the dates pushed to
+  One CV entry: an optional institution mark, a title with the dates pushed to
   the right, an optional line of supervisors, then whatever the shortcode wraps.
 
     {{< cv title="…" when="…" meta="…" logo="images/logos/wehi.png"
@@ -12,7 +12,7 @@
 <div class="cv-entry">
   <div class="cv-head">
     {{- /* One path, or several separated by commas for a joint affiliation.
-           `logoSize="lg"` draws this entry's marks larger — a crest that sets
+           `logoSize="lg"` draws this entry's marks larger, for a crest that sets
            its name small beneath the device goes illegible at the size a
            wordmark reads fine at. */ -}}
     {{- $lg := eq (.Get "logoSize" | default "") "lg" -}}

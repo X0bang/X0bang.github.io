@@ -29,7 +29,7 @@ from gen_traces import load_groups
 from PIL import Image, ImageDraw, ImageFont
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
-# Loops are detected but never lit, so they are not drawn here either — the
+# Loops are detected but never lit, so they are not drawn here either. The
 # numbering has to match the s0..sN the generator writes.
 COLOUR = {"helix": (80, 245, 140), "strand": (80, 175, 255),
           "turn": (255, 190, 70)}

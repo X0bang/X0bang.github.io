@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LumaManta — the project page's set pieces
+   LumaManta, the project page's set pieces
    Loaded only on that page (front matter `pageAssets: lumamanta`). Each block
    is one section of the ZJU-China 2025 wiki's landing page, rebuilt from its
    own art and its own timings, inside this site's page.
@@ -8,7 +8,7 @@
 /* ---- 1. The dive --------------------------------------------------------- */
 
 /* The scene is the width of the text, like every other figure here, and is
-   pinned in the middle of the window — not across it — while the scroll that
+   pinned in the middle of the window, not across it, while the scroll that
    drives it goes by. Its height is 9/16 of the column (56.25cqw). */
 .lm-dive {
   position: relative;
@@ -48,7 +48,7 @@
 }
 
 /* The bare map is shown at full strength, then sinks back to make room for
-   the wordmark — the wiki's timing, a second after load. */
+   the wordmark, on the wiki's timing of a second after load. */
 .lm-map[data-layer="0"].is-active {
   animation: lm-map-recede 1s ease-out 0.5s forwards;
 }
@@ -117,7 +117,7 @@
   }
 }
 
-/* Which of the four layers is up — this site's own addition, so the reader
+/* Which of the four layers is up. This site's own addition, so the reader
    can tell the scroll is doing something while the page holds still. */
 .lm-dive-rail {
   position: absolute;
@@ -334,8 +334,8 @@
   height: 100%;
 }
 
-/* A button over each bay. At rest it shows nothing — the banner already has
-   the module drawn there — and the first time the figure is seen each bay
+/* A button over each bay. At rest it shows nothing, since the banner already has
+   the module drawn there, and the first time the figure is seen each bay
    gives one soft pulse, in turn, to say it can be pointed at. */
 .lm-module {
   position: absolute;
