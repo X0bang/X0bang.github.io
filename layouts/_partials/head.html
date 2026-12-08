@@ -58,8 +58,12 @@
 <meta name="twitter:title" content="{{ $title }}" />
 <meta name="twitter:description" content="{{ $desc }}" />
 
-{{- with site.Params.googleSiteVerification }}
+{{- /* Only the public site is verified to a search console; the private
+       build must not claim the same property. */ -}}
+{{- if not site.Params.private }}
+  {{- with site.Params.googleSiteVerification }}
   <meta name="google-site-verification" content="{{ . }}" />
+  {{- end }}
 {{- end }}
 
 <link rel="canonical" href="{{ $canonical }}" />
@@ -93,7 +97,7 @@
 {{- /* Pages that exist but are not for finding. Not listed in robots.txt on
        purpose: that file is public, and naming a path there is the surest way
        to tell everyone it exists. */ -}}
-{{ if .Params.noindex }}<meta name="robots" content="noindex, nofollow" />{{ end }}
+{{ if or .Params.noindex site.Params.private }}<meta name="robots" content="noindex, nofollow" />{{ end }}
 
 {{ partial "schema.html" . }}
 

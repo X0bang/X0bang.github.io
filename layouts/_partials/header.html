@@ -31,6 +31,15 @@
             >{{ .Name }}</a
           >
         {{ end }}
+        {{- /* The detailed write-ups exist only in the password-protected
+               build, so the link to them is emitted only there. */ -}}
+        {{ if site.Params.private }}
+          <a
+            class="page-link{{ if hasPrefix $.RelPermalink `/brief/` }} is-current{{ end }}"
+            href="{{ `/brief/` | relURL }}"
+            >详述</a
+          >
+        {{ end }}
         {{ partial "lang-switch.html" . }}
       </div>
     </nav>
