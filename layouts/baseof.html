@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="{{ site.Language.Locale | default "en-us" }}">
+{{- /* The private build marks itself here so the script can read it before
+       anything is drawn. Its pages are long technical write-ups meant to be
+       read, and a cursor that replaces the system one gets in the way of
+       reading and selecting. */ -}}
+<html lang="{{ site.Language.Locale | default "en-us" }}"{{ if site.Params.private }} data-no-pointer-fx{{ end }}>
   <head>
     {{ partial "head.html" . }}
   </head>

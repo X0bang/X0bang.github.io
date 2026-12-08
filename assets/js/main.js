@@ -427,9 +427,17 @@
 
      The cursor is a dot on the pointer and a ring trailing it. Over running
      text it steps aside for the system cursor, so text can still be selected
-     with an I-beam. */
+     with an I-beam.
 
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+     `data-no-pointer-fx` on the root turns both off, as the private build
+     does. Neither the canvas nor the cursor element is created, so the page
+     falls back to the plain CSS lattice and the system cursor, the same as
+     on touch. */
+
+  if (
+    !root.hasAttribute("data-no-pointer-fx") &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches
+  ) {
     var GAP = 26;
     var HALF = 13;
     var REACH = 190; // px around the pointer that the field feels
