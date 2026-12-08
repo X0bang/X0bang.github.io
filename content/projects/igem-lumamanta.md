@@ -1,5 +1,5 @@
 ---
-title: "LumaManta — Programmable Biosensing for Water Monitoring"
+title: "LumaManta: Programmable Biosensing for Water Monitoring"
 date: 2024-08-01
 year: "2025"
 weight: 6
@@ -41,7 +41,7 @@ draft: false
 
 ## Background
 
-*LumaManta* was ZJU-China's entry to **iGEM 2025** — the International Genetically
+*LumaManta* was ZJU-China's entry to **iGEM 2025**, the International Genetically
 Engineered Machine competition, the largest synthetic-biology contest for university
 teams, judged each year at the Grand Jamboree in Paris.
 
@@ -65,8 +65,8 @@ dry lab, hardware, and software.
 
 The core of the design is **BiChromaLogic**, a light-controlled genetic circuit built on
 CRISPR-based logic gates. It takes **2 light inputs** and converts them into **4 distinct
-sensor proteins on demand** — so the device can be reprogrammed for a target by changing
-illumination rather than by rebuilding the biology.
+sensor proteins on demand**, so the device can be retargeted by changing the illumination
+rather than by rebuilding the biology.
 
 Tools and techniques: CRISPR-i/a, optogenetics, confocal microscopy, Python, R, GROMACS,
 AlphaFold3.
@@ -102,8 +102,8 @@ AlphaFold3.
 
 ### Hardware
 
-The device is four modules in one housing — algal–bacterial symbiosis, treatment,
-light-controlled production and detection — each replaceable on its own.
+The device integrates four modules in one housing: algal–bacterial symbiosis, treatment,
+light-controlled production and detection. Each is replaceable on its own.
 
 {{< lumamanta/device >}}
 

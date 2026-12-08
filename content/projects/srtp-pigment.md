@@ -27,8 +27,8 @@ Microbial pigment production offers a route away from petrochemical dyes, but it
 clear two bars at once: the pathway must be productive enough to be worth running, and the
 output must be controllable rather than constitutive.
 
-This Provincial SRTP grant project addressed both — enzyme and flux engineering for yield,
-and genetic circuit design for control.
+This Provincial SRTP grant project addressed both, with enzyme and flux engineering for
+yield and genetic circuit design for control.
 
 ## Method
 
