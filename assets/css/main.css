@@ -4201,7 +4201,7 @@ button {
    -------------------------------------------------------------------------- */
 
 :root {
-  --talk-w: 400px;
+  --talk-w: clamp(360px, 29vw, 480px);
 }
 
 .talk {
@@ -4243,11 +4243,28 @@ html.talk-open .scroll-progress {
 }
 
 .talk-name {
+  flex: none;
   font-family: var(--mono);
   font-size: 0.8rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--chrome-text);
+}
+
+/* Which beat the page is on. It can be long, so it takes what room is left
+   and gives up the rest. */
+.talk-where {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.78rem;
+  color: var(--chrome-dim);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.talk-where:not(:empty)::before {
+  content: "· ";
 }
 
 .talk-full {
@@ -4305,9 +4322,15 @@ html:not(.talk-open) .talk-show {
 }
 
 .talk-scroll {
+  /* Positioned, so a beat's offsetTop is measured from the top of the
+     scrolled content and main.js can scroll straight to it. */
+  position: relative;
   flex: 1 1 auto;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* html is set to smooth; this panel is scrolled by hand in both modes and
+     decides its own animation per call. */
+  scroll-behavior: auto;
   padding: 18px 20px 60px;
   font-size: 0.93rem;
   line-height: 1.75;
@@ -4328,7 +4351,43 @@ html:not(.talk-open) .talk-show {
 }
 
 .talk-scroll h3 {
+  margin: 1.2em 0 0.3em;
   font-size: 0.95rem;
+}
+
+/* A beat: a passage of the script that answers to one heading of the page.
+   Clicking it scrolls the page back to that heading. */
+.talk-scroll .cue {
+  cursor: pointer;
+}
+
+.talk-scroll .cue:hover,
+.talk-scroll .cue:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+/* Where the page has got to. The rule sits in the panel's padding so the
+   text does not move when the mark arrives. */
+.talk-scroll .cue-on {
+  position: relative;
+  color: var(--ink);
+}
+
+.talk-scroll .cue-on::before {
+  content: "";
+  position: absolute;
+  top: 0.1em;
+  bottom: 0.1em;
+  left: -12px;
+  width: 3px;
+  background: var(--accent);
+}
+
+.talk-scroll h2.cue-on::before {
+  top: 0.6em;
 }
 
 .talk-scroll table {

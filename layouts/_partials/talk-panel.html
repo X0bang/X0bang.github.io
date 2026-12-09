@@ -3,6 +3,20 @@
   read while the page it describes is open. The page shifts left to make room
   rather than being covered, because the point is to have both at once.
 
+  The two are tied together. talk.zh.md gives each section an id named after
+  the page it belongs to (cue-crtw-enzyme) and each beat inside it an id named
+  after the heading it answers to on that page (cue-crtw-enzyme-方法). This
+  partial passes the current page's key down in data-talk-key; main.js pairs
+  the page's own headings with those ids and scrolls the panel as the page
+  scrolls. A beat the script does not cover keeps the previous one on screen,
+  and renaming a heading only costs the pairing for that one section, so the
+  panel degrades to a plain scrolling script rather than breaking.
+
+  The script's own ids are namespaced to talk-* on the way in. Its headings
+  are deliberately named after the pages' headings, so without the prefix the
+  two would collide on every project page and the page's own anchors would
+  stop working. Internal links are rewritten to match.
+
   Private build only, and never on the script's own page, where it would be
   the same text twice. If content/talk.zh.md is absent nothing is emitted, so
   the public build and a private build without the page both come out clean.
@@ -12,15 +26,21 @@
 {{- if site.Params.private -}}
   {{- $talk := site.GetPage "/talk" -}}
   {{- if and $talk (ne $talk.RelPermalink .RelPermalink) -}}
-    <aside class="talk" id="talk" aria-label="{{ $talk.Title }}">
+    {{- $html := $talk.Content | string -}}
+    {{- $html = replaceRE `(<[^>]+\s)id="([^"]*)"` `${1}id="talk-${2}"` $html -}}
+    {{- $html = replaceRE `href="#([^"]*)"` `href="#talk-${1}"` $html -}}
+    {{- $slug := strings.Trim .RelPermalink "/" -}}
+    {{- $key := cond (eq $slug "") "home" (path.Base $slug) -}}
+    <aside class="talk" id="talk" aria-label="{{ $talk.Title }}" data-talk-key="{{ $key }}">
       <div class="talk-bar">
         <span class="talk-name">{{ $talk.Title }}</span>
+        <span class="talk-where" aria-live="polite"></span>
         <a class="talk-full" href="{{ $talk.RelPermalink }}">整页</a>
         <button class="talk-hide" type="button" aria-controls="talk" aria-label="收起{{ $talk.Title }}">
           &rsaquo;
         </button>
       </div>
-      <div class="talk-scroll prose">{{ $talk.Content }}</div>
+      <div class="talk-scroll prose">{{ $html | safeHTML }}</div>
     </aside>
     <button class="talk-show" type="button" aria-controls="talk" aria-label="展开{{ $talk.Title }}">
       {{ $talk.Title }}

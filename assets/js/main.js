@@ -98,9 +98,10 @@
   /* ---- Talk panel -----------------------------------------------------
 
      Private build only; on every other page the elements are absent and this
-     does nothing. head.html has already put the class on the root, so all
-     that is left is the two buttons and remembering the choice. */
+     does nothing. head.html has already put the class on the root, so the
+     toggle is just the two buttons and remembering the choice. */
 
+  var talk = document.getElementById("talk");
   var talkHide = document.querySelector(".talk-hide");
   var talkShow = document.querySelector(".talk-show");
 
@@ -119,6 +120,134 @@
     talkShow.addEventListener("click", function () {
       talkSet(true);
     });
+  }
+
+  /* ---- Talk panel: follow the page ------------------------------------
+
+     The script and the page it describes are paired by id. talk.zh.md names
+     each section after a page (cue-crtw-enzyme) and each beat inside it after
+     the heading it answers to on that page (cue-crtw-enzyme-方法); the panel
+     namespaces those to talk-*. So the pairing lives in the two documents
+     that have to agree, and this code only reads it.
+
+     A heading the script skips inherits the beat before it, and a heading
+     whose beat is gone costs the pairing for that one section. Either way the
+     panel stays a scrolling script rather than breaking. */
+
+  if (talk) {
+    var deck = talk.querySelector(".talk-scroll");
+    var where = talk.querySelector(".talk-where");
+    var talkKey = talk.getAttribute("data-talk-key") || "";
+    var opening = document.getElementById("talk-cue-" + talkKey);
+
+    var pairs = [];
+    var carried = opening;
+    Array.prototype.forEach.call(
+      document.querySelectorAll("#content h2[id]"),
+      function (head) {
+        var beat = document.getElementById(
+          "talk-cue-" + talkKey + "-" + head.id
+        );
+        if (beat) {
+          // The pairing runs both ways: a beat is also the way back to the
+          // part of the page it describes. It stays a heading rather than
+          // becoming a link, because the panel's outline is what a screen
+          // reader needs from it first.
+          var jump = function () {
+            head.scrollIntoView({
+              behavior: reduced ? "auto" : "smooth",
+              block: "start"
+            });
+          };
+          beat.classList.add("cue");
+          beat.setAttribute("tabindex", "0");
+          beat.setAttribute("title", "回到页面的「" + head.textContent.trim() + "」");
+          beat.addEventListener("click", jump);
+          beat.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              jump();
+            }
+          });
+          carried = beat;
+        }
+        pairs.push({ head: head, beat: carried });
+      }
+    );
+
+    var live = null;
+    var driving = false;
+    var heldUntil = 0;
+
+    // Reading ahead in the script is a reasonable thing to do mid-rehearsal,
+    // so a scroll of the panel's own suspends the following for a few seconds
+    // instead of being fought.
+    deck.addEventListener(
+      "scroll",
+      function () {
+        if (!driving) heldUntil = Date.now() + 5000;
+      },
+      { passive: true }
+    );
+
+    var bring = function (beat, animate) {
+      // .talk-scroll is positioned, so offsetTop is already measured from the
+      // top of the scrolled content.
+      var top = Math.max(0, beat.offsetTop - 14);
+      driving = true;
+      if (animate && deck.scrollTo) {
+        deck.scrollTo({ top: top, behavior: "smooth" });
+      } else {
+        deck.scrollTop = top;
+      }
+      window.setTimeout(
+        function () {
+          driving = false;
+        },
+        animate ? 700 : 60
+      );
+    };
+
+    var follow = function () {
+      var hit = null;
+      pairs.forEach(function (p) {
+        if (p.head.getBoundingClientRect().top <= window.innerHeight * 0.3) {
+          hit = p;
+        }
+      });
+      var beat = hit ? hit.beat : opening;
+      if (!beat || beat === live) return;
+      if (live) live.classList.remove("cue-on");
+      live = beat;
+      live.classList.add("cue-on");
+      if (where) where.textContent = live.textContent.trim();
+      if (Date.now() > heldUntil) bring(live, !reduced);
+    };
+
+    var following = false;
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!following) {
+          following = true;
+          window.requestAnimationFrame(function () {
+            following = false;
+            follow();
+          });
+        }
+      },
+      { passive: true }
+    );
+
+    // On arrival the panel opens at this page's own section rather than at the
+    // top of an eighteen-minute script.
+    if (opening) {
+      live = opening;
+      opening.classList.add("cue-on");
+      if (where) where.textContent = opening.textContent.trim();
+      bring(opening, false);
+    }
+    follow();
   }
 
   /* ---- Scroll reveal ------------------------------------------------ */
