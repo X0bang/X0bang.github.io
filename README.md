@@ -25,6 +25,7 @@ hugo build --gc       # production build into ./public
 | Chinese copy of a page | the `.zh.md` beside it, `data/zh/`, `i18n/zh.yaml` |
 | Layouts, styles, behaviour | `layouts/`, `assets/css/main.css`, `assets/js/main.js` |
 | Cover animation | `structure-analysis/` (see its README) |
+| Diagrams drawn by script | `figures/` (see its README) |
 
 ## Deployment
 
