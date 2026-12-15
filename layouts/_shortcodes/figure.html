@@ -18,12 +18,18 @@
 {{- $width := .Get "width" -}}
 {{- $w := "" -}}{{- $h := "" -}}
 
+{{- /* A drawing is served as it was committed: an SVG has no raster to resize
+       and answers none of the image methods, so asking it for its width is an
+       error rather than a no-op. It carries its own size, so the browser scales
+       it to the column by itself. */ -}}
 {{- with resources.Get $src -}}
   {{- $img := . -}}
-  {{- if gt .Width 1440 }}{{ $img = .Resize "1440x" }}{{ end -}}
-  {{- if ne .MediaType.SubType "svg" }}{{ $img = $img.Process "webp q82" }}{{ end -}}
+  {{- if ne .MediaType.SubType "svg" -}}
+    {{- if gt .Width 1440 }}{{ $img = .Resize "1440x" }}{{ end -}}
+    {{- $img = $img.Process "webp q82" -}}
+    {{- $w = $img.Width -}}{{- $h = $img.Height -}}
+  {{- end -}}
   {{- $src = $img.RelPermalink -}}
-  {{- $w = $img.Width -}}{{- $h = $img.Height -}}
 {{- else -}}
   {{- $src = $src | relURL -}}
 {{- end -}}
