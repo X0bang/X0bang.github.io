@@ -121,12 +121,11 @@ combination of coordinates locates the rate-limiting point.
 
 ## In parallel: design instead of mutation
 
-The thesis improves the natural enzyme. This second line of work asks whether a protein
-that does not exist in nature can hold β-carotene against a di-iron centre. Only the
-catalytic residues are taken from CrtW, and the rest of the chain is generated.
+This track designs a protein that holds β-carotene against a di-iron centre. Only the
+catalytic residues come from CrtW, and the rest of the chain is generated.
 
 {{< figure src="images/projects/crtw-enzyme/denovo-pipeline.svg"
-  caption="The design pipeline. The notes on the right give the direction each model works in." >}}
+  caption="The design pipeline. The motif RMSD of the criterion is taken over every heavy atom of the fixed residues." >}}
 
 RFdiffusion3 generates a backbone around the retained side chains and the substrate, and
 that backbone carries no real sequence. LigandMPNN then reads the coordinates and writes

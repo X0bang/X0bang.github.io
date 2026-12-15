@@ -1,87 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  The de novo design pipeline on the CrtW project page. Drawn on a white sheet
-  with dark ink, the way the photographic figures beside it are: a figure in a
-  dark page keeps a white background (see `[data-theme="dark"] .fig img`), so a
-  transparent drawing would be inked in black on white anyway.
-
-  The Chinese twin is denovo-pipeline.zh.svg. Edit the two together.
--->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 636" width="760" height="636"
-     font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" role="img">
-  <defs>
-    <marker id="dn-head" viewBox="0 0 10 10" refX="9" refY="5"
-            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,1 L9,5 L0,9 z" fill="#9aa3b0" />
-    </marker>
-    <marker id="dn-head-back" viewBox="0 0 10 10" refX="9" refY="5"
-            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,1 L9,5 L0,9 z" fill="#b6bdc8" />
-    </marker>
-    <style>
-      .bx { fill: #fafbfc; stroke: #dde1e8; stroke-width: 1.2; }
-      .ti { fill: #14171c; font-size: 17px; font-weight: 600; }
-      .sb { fill: #626b78; font-size: 12.5px; }
-      .an { fill: #8b95a3; font-size: 11.5px;
-            font-family: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace; }
-      .ar { stroke: #9aa3b0; stroke-width: 1.4; fill: none; }
-      .bk { stroke: #b6bdc8; stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; }
-    </style>
-  </defs>
-
-  <rect width="760" height="636" fill="#ffffff" />
-
-  <!-- 1. the motif -->
-  <rect class="bx" x="96" y="26" width="440" height="72" rx="8" />
-  <text class="ti" x="120" y="57">Catalytic geometry</text>
-  <text class="sb" x="120" y="78">nine histidines and one aspartate, side chains only</text>
-  <text class="an" x="556" y="55">kept from CrtW,</text>
-  <text class="an" x="556" y="71">backbone unconstrained</text>
-
-  <line class="ar" x1="316" y1="98" x2="316" y2="132" marker-end="url(#dn-head)" />
-
-  <!-- 2. RFdiffusion3 -->
-  <rect class="bx" x="96" y="136" width="440" height="72" rx="8" />
-  <text class="ti" x="120" y="167">RFdiffusion3</text>
-  <text class="sb" x="120" y="188">20 backbones, 280 to 300 residues each</text>
-  <text class="an" x="556" y="165">noise + restraints</text>
-  <text class="an" x="556" y="181">&#8594; coordinates</text>
-
-  <line class="ar" x1="316" y1="208" x2="316" y2="242" marker-end="url(#dn-head)" />
-
-  <!-- 3. LigandMPNN -->
-  <rect class="bx" x="96" y="246" width="440" height="72" rx="8" />
-  <text class="ti" x="120" y="277">LigandMPNN</text>
-  <text class="sb" x="120" y="298">eight sequences per backbone, substrate in view</text>
-  <text class="an" x="556" y="275">coordinates</text>
-  <text class="an" x="556" y="291">&#8594; sequence</text>
-
-  <line class="ar" x1="316" y1="318" x2="316" y2="352" marker-end="url(#dn-head)" />
-
-  <!-- 4. the refold -->
-  <rect class="bx" x="96" y="356" width="440" height="72" rx="8" />
-  <text class="ti" x="120" y="387">ESMFold · AlphaFold3 · Chai-1</text>
-  <text class="sb" x="120" y="408">none of the three took part in the design</text>
-  <text class="an" x="556" y="385">sequence</text>
-  <text class="an" x="556" y="401">&#8594; coordinates</text>
-
-  <line class="ar" x1="316" y1="428" x2="316" y2="462" marker-end="url(#dn-head)" />
-
-  <!-- the criterion -->
-  <rect x="96" y="466" width="440" height="60" rx="8"
-        fill="#ffffff" stroke="#14171c" stroke-width="1.6" />
-  <text class="ti" x="120" y="493" font-size="15.5">Chai-1 motif RMSD below 1.5 Å</text>
-  <text class="sb" x="120" y="512">every heavy atom of the pinned residues</text>
-
-  <line class="ar" x1="316" y1="526" x2="316" y2="560" marker-end="url(#dn-head)" />
-
-  <rect x="236" y="564" width="160" height="34" rx="17" fill="#14171c" />
-  <text x="316" y="586" fill="#ffffff" font-size="13.5" font-weight="600"
-        text-anchor="middle">wet-lab candidate</text>
-
-  <!-- the way back -->
-  <path class="bk" d="M96,496 H56 V62 H92" marker-end="url(#dn-head-back)" />
-  <text class="an" x="48" y="279" text-anchor="middle" transform="rotate(-90 48 279)">
-    otherwise, pin a different set
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" width="220.0mm" height="164.0mm" viewBox="0 0 220.0 164.0" font-family="'Times New Roman','Liberation Serif','Nimbus Roman','TeX Gyre Termes',SimSun,'Songti SC','Source Han Serif SC','Noto Serif CJK SC',serif" role="img">
+<defs><filter id="sh" x="-60%" y="-70%" width="220%" height="280%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="0.04" result="e0"/><feGaussianBlur in="e0" stdDeviation="0.45" result="b0"/><feOffset in="b0" dy="0.38" result="o0"/><feFlood flood-color="#243040" flood-opacity="0.56" result="f0"/><feComposite in="f0" in2="o0" operator="in" result="L0"/><feMorphology in="SourceAlpha" operator="erode" radius="0.08" result="e1"/><feGaussianBlur in="e1" stdDeviation="1.9" result="b1"/><feOffset in="b1" dy="1.25" result="o1"/><feFlood flood-color="#243040" flood-opacity="0.40" result="f1"/><feComposite in="f1" in2="o1" operator="in" result="L1"/><feMerge><feMergeNode in="L1"/><feMergeNode in="L0"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="shb" x="-60%" y="-70%" width="220%" height="280%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="0.04" result="e0"/><feGaussianBlur in="e0" stdDeviation="0.45" result="b0"/><feOffset in="b0" dy="0.38" result="o0"/><feFlood flood-color="#243040" flood-opacity="0.56" result="f0"/><feComposite in="f0" in2="o0" operator="in" result="L0"/><feMorphology in="SourceAlpha" operator="erode" radius="0.08" result="e1"/><feGaussianBlur in="e1" stdDeviation="1.9" result="b1"/><feOffset in="b1" dy="1.25" result="o1"/><feFlood flood-color="#243040" flood-opacity="0.40" result="f1"/><feComposite in="f1" in2="o1" operator="in" result="L1"/><feMerge><feMergeNode in="L1"/><feMergeNode in="L0"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="220.0" height="164.0" fill="#FFFFFF"/>
+<rect x="4.00" y="8.00" width="212.00" height="44.00" rx="0" fill="#EDF3FA" stroke="#8C939C" stroke-width="0.4" filter="url(#shb)"/>
+<rect x="12.00" y="3.65" width="93.24" height="8.70" rx="1.3" fill="#CFDFEF" stroke="#1F4E79" stroke-width="0.25" filter="url(#sh)"/>
+<text x="14.50" y="9.45" font-size="4.88" fill="#000000" text-anchor="start" font-weight="bold">1  Generate</text>
+<text x="43.34" y="9.30" font-size="3.3" fill="#4A5563" text-anchor="start">: backbones with candidate sequences</text>
+<rect x="10.00" y="20.00" width="60.00" height="22.00" rx="2.4" fill="#FFFFFF" stroke="#8C939C" stroke-width="0.26" filter="url(#sh)"/>
+<text x="40.00" y="26.60" font-size="4.4" fill="#1E2630" text-anchor="middle" font-weight="bold">Catalytic geometry</text>
+<text x="40.00" y="31.90" font-size="3.5" fill="#4A5563" text-anchor="middle">nine histidines, one aspartate</text>
+<text x="40.00" y="36.20" font-size="3.5" fill="#4A5563" text-anchor="middle">side chains only</text>
+<rect x="80.00" y="20.00" width="60.00" height="22.00" rx="2.4" fill="#FFFFFF" stroke="#8C939C" stroke-width="0.26" filter="url(#sh)"/>
+<text x="110.00" y="26.60" font-size="4.4" fill="#1E2630" text-anchor="middle" font-weight="bold">RFdiffusion3</text>
+<text x="110.00" y="31.90" font-size="3.5" fill="#4A5563" text-anchor="middle">280–300 residues · 20 backbones</text>
+<text x="110.00" y="36.20" font-size="3.5" fill="#4A5563" text-anchor="middle">restraints → coordinates</text>
+<rect x="150.00" y="20.00" width="60.00" height="22.00" rx="2.4" fill="#FFFFFF" stroke="#8C939C" stroke-width="0.26" filter="url(#sh)"/>
+<text x="180.00" y="26.60" font-size="4.4" fill="#1E2630" text-anchor="middle" font-weight="bold">LigandMPNN</text>
+<text x="180.00" y="31.90" font-size="3.5" fill="#4A5563" text-anchor="middle">8 sequences per backbone</text>
+<text x="180.00" y="36.20" font-size="3.5" fill="#4A5563" text-anchor="middle">coordinates → sequence</text>
+<path d="M70.00,31.00 L77.70,31.00" fill="none" stroke="#2E3A48" stroke-width="0.45" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="77.70,31.00 75.40,29.95 75.40,32.05" fill="#2E3A48"/>
+<path d="M140.00,31.00 L147.70,31.00" fill="none" stroke="#2E3A48" stroke-width="0.45" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="147.70,31.00 145.40,29.95 145.40,32.05" fill="#2E3A48"/>
+<rect x="4.00" y="60.00" width="212.00" height="50.00" rx="0" fill="#EEF5E9" stroke="#8C939C" stroke-width="0.4" filter="url(#shb)"/>
+<rect x="12.00" y="55.65" width="78.46" height="8.70" rx="1.3" fill="#DBEBD0" stroke="#1F4E79" stroke-width="0.25" filter="url(#sh)"/>
+<text x="14.50" y="61.45" font-size="4.88" fill="#000000" text-anchor="start" font-weight="bold">2  Refold</text>
+<text x="38.46" y="61.30" font-size="3.3" fill="#4A5563" text-anchor="start">: three independent structures</text>
+<path d="M180.00,42.00 L180.00,56.00 L110.00,56.00 L110.00,74.00" fill="none" stroke="#2E3A48" stroke-width="0.45" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M40.00,74.00 L180.00,74.00" fill="none" stroke="#2E3A48" stroke-width="0.45" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M40.00,74.00 L40.00,77.70" fill="none" stroke="#2E3A48" stroke-width="0.45" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="40.00,77.70 38.95,75.40 41.05,75.40" fill="#2E3A48"/>
+<path d="M110.00,74.00 L110.00,77.70" fill="none" stroke="#2E3A48" stroke-width="0.45" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="110.00,77.70 108.95,75.40 111.05,75.40" fill="#2E3A48"/>
+<path d="M180.00,74.00 L180.00,77.70" fill="none" stroke="#2E3A48" stroke-width="0.45" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="180.00,77.70 178.95,75.40 181.05,75.40" fill="#2E3A48"/>
+<rect x="7.00" y="70.00" width="206.00" height="34.00" rx="1.6" fill="none" stroke="#C0392B" stroke-width="0.4" stroke-dasharray="1.30 0.90"/>
+<text x="10.00" y="68.50" font-size="3.3" fill="#C0392B" text-anchor="start" font-weight="bold">sequence → coordinates; none of the three took part above</text>
+<rect x="10.00" y="80.00" width="60.00" height="22.00" rx="2.4" fill="#FFFFFF" stroke="#8C939C" stroke-width="0.26" filter="url(#sh)"/>
+<text x="40.00" y="86.60" font-size="4.4" fill="#1E2630" text-anchor="middle" font-weight="bold">ESMFold</text>
+<text x="40.00" y="91.90" font-size="3.5" fill="#4A5563" text-anchor="middle">sequence alone</text>
+<rect x="80.00" y="80.00" width="60.00" height="22.00" rx="2.4" fill="#FFFFFF" stroke="#8C939C" stroke-width="0.26" filter="url(#sh)"/>
+<text x="110.00" y="86.60" font-size="4.4" fill="#1E2630" text-anchor="middle" font-weight="bold">AlphaFold3</text>
+<text x="110.00" y="91.90" font-size="3.5" fill="#4A5563" text-anchor="middle">no sequence alignment</text>
+<rect x="150.00" y="80.00" width="60.00" height="22.00" rx="2.4" fill="#FFFFFF" stroke="#8C939C" stroke-width="0.26" filter="url(#sh)"/>
+<text x="180.00" y="86.60" font-size="4.4" fill="#1E2630" text-anchor="middle" font-weight="bold">Chai-1</text>
+<text x="180.00" y="91.90" font-size="3.5" fill="#4A5563" text-anchor="middle">substrate and both irons</text>
+<text x="180.00" y="96.20" font-size="3.5" fill="#4A5563" text-anchor="middle">the verdict</text>
+<rect x="4.00" y="118.00" width="212.00" height="40.00" rx="0" fill="#FDF2E7" stroke="#8C939C" stroke-width="0.4" filter="url(#shb)"/>
+<rect x="12.00" y="113.65" width="64.47" height="8.70" rx="1.3" fill="#F7DCC3" stroke="#1F4E79" stroke-width="0.25" filter="url(#sh)"/>
+<text x="14.50" y="119.45" font-size="4.88" fill="#000000" text-anchor="start" font-weight="bold">3  Judge</text>
+<text x="36.02" y="119.30" font-size="3.3" fill="#4A5563" text-anchor="start">: designs for the bench</text>
+<path d="M110.00,104.00 L110.00,128.70" fill="none" stroke="#2E3A48" stroke-width="0.45" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="110.00,128.70 108.95,126.40 111.05,126.40" fill="#2E3A48"/>
+<polygon points="110.00,131.00 148.00,141.00 110.00,151.00 72.00,141.00" fill="#FFFFFF" stroke="#8C939C" stroke-width="0.26" filter="url(#sh)"/>
+<text x="110.00" y="142.40" font-size="4.0" fill="#1E2630" text-anchor="middle" font-weight="bold">motif RMSD &lt; 1.5 Å</text>
+<path d="M148.00,141.00 L153.70,141.00" fill="none" stroke="#2E3A48" stroke-width="0.45" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="153.70,141.00 151.40,139.95 151.40,142.05" fill="#2E3A48"/>
+<text x="152.00" y="139.30" font-size="3.3" fill="#4A5563" text-anchor="middle">yes</text>
+<rect x="156.00" y="133.00" width="54.00" height="16.00" rx="2.4" fill="#FFFFFF" stroke="#1E2630" stroke-width="0.9" filter="url(#sh)"/>
+<text x="183.00" y="139.60" font-size="4.4" fill="#1E2630" text-anchor="middle" font-weight="bold">wet-lab candidate</text>
+<text x="183.00" y="144.90" font-size="3.5" fill="#4A5563" text-anchor="middle">synthesis and assay</text>
+<path d="M72.00,141.00 L66.30,141.00" fill="none" stroke="#B4502F" stroke-width="0.45" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="66.30,141.00 68.60,139.95 68.60,142.05" fill="#B4502F"/>
+<text x="68.00" y="139.30" font-size="3.3" fill="#B4502F" text-anchor="middle">no</text>
+<rect x="10.00" y="133.00" width="54.00" height="16.00" rx="2.4" fill="#FFFFFF" stroke="#B4502F" stroke-width="0.45" filter="url(#sh)"/>
+<text x="37.00" y="139.60" font-size="4.4" fill="#1E2630" text-anchor="middle" font-weight="bold">fix a different set</text>
+<text x="37.00" y="144.90" font-size="3.5" fill="#4A5563" text-anchor="middle">re-declare and run again</text>
+<path d="M10.00,141.00 L6.00,141.00 L6.00,31.00 L7.70,31.00" fill="none" stroke="#B4502F" stroke-width="0.45" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="7.70,31.00 5.40,29.95 5.40,32.05" fill="#B4502F"/>
 </svg>

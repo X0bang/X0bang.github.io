@@ -103,11 +103,11 @@ draft: false
 
 ## 另一条路线：从头设计
 
-毕业论文改造的是天然酶。这条路线则问能否造出自然界中不存在的蛋白，使其在双铁中心旁结合 β-胡萝卜素。其
-中取自 CrtW 的只有催化残基，其余序列全部由模型生成。
+这条路线从头设计一个在双铁中心旁结合 β-胡萝卜素的蛋白。取自 CrtW 的只有催化残基，
+其余序列全部由模型生成。
 
 {{< figure src="images/projects/crtw-enzyme/denovo-pipeline.zh.svg"
-  caption="设计流程。右侧标注各模型的输入输出方向。" >}}
+  caption="设计流程。判据中的 motif RMSD 取被固定残基的全部重原子。" >}}
 
 RFdiffusion3 围绕保留下来的侧链与底物生成骨架，该骨架不带真正的序列。LigandMPNN 读入坐标，为每条骨架
 写出 8 条候选序列，设计时可见底物，因而会用芳香族残基夹住它。RFdiffusion3 由约束得到坐标，LigandMPNN 由
