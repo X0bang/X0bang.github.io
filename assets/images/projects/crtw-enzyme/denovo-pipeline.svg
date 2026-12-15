@@ -36,7 +36,7 @@
   <text class="ti" x="120" y="57">Catalytic geometry</text>
   <text class="sb" x="120" y="78">nine histidines and one aspartate, side chains only</text>
   <text class="an" x="556" y="55">kept from CrtW,</text>
-  <text class="an" x="556" y="71">backbone left free</text>
+  <text class="an" x="556" y="71">backbone unconstrained</text>
 
   <line class="ar" x1="316" y1="98" x2="316" y2="132" marker-end="url(#dn-head)" />
 

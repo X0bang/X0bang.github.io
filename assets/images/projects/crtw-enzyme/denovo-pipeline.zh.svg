@@ -35,7 +35,7 @@
   <text class="ti" x="120" y="57">催化几何</text>
   <text class="sb" x="120" y="78">九个组氨酸与一个天冬氨酸，只固定侧链</text>
   <text class="an" x="556" y="55">自 CrtW 保留，</text>
-  <text class="an" x="556" y="71">主链放开</text>
+  <text class="an" x="556" y="71">主链不加约束</text>
 
   <line class="ar" x1="316" y1="98" x2="316" y2="132" marker-end="url(#dn-head)" />
 

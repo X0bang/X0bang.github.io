@@ -121,54 +121,57 @@ combination of coordinates locates the rate-limiting point.
 
 ## In parallel: design instead of mutation
 
-A second line of work asks whether a protein that does not exist in nature can hold
-β-carotene against a di-iron centre. Only the catalytic residues are taken from CrtW, and
-the rest of the chain is generated.
+The thesis improves the natural enzyme. This second line of work asks whether a protein
+that does not exist in nature can hold β-carotene against a di-iron centre. Only the
+catalytic residues are taken from CrtW, and the rest of the chain is generated.
 
 {{< figure src="images/projects/crtw-enzyme/denovo-pipeline.svg"
-  caption="The pipeline. The notes on the right give each model's direction, which is what makes the last step a test rather than a restatement of the first two." >}}
+  caption="The design pipeline. The notes on the right give the direction each model works in." >}}
 
-Three models do three different jobs. RFdiffusion3 grows a backbone around the retained
-side chains and the substrate, and that backbone carries no real sequence. LigandMPNN reads
-the coordinates and writes eight candidate sequences for each, with the substrate in view, so
-it packs aromatic residues against it. Neither model has claimed that those sequences fold
-into that backbone: the first works from restraints to coordinates and the second from
-coordinates to sequence, while the claim that matters runs the other way. Testing it needs a
-predictor that took no part in the design, so the verdict belongs to Chai-1, which is also
-the only one of the three that can carry the substrate and both irons at once. ESMFold and
-AlphaFold3 run alongside as independent checks, AlphaFold3 without a multiple sequence
-alignment, since a designed sequence has no relatives to align it to.
+RFdiffusion3 generates a backbone around the retained side chains and the substrate, and
+that backbone carries no real sequence. LigandMPNN then reads the coordinates and writes
+eight candidate sequences for each backbone, with the substrate in view, so it packs
+aromatic residues against it. RFdiffusion3 works from restraints to coordinates and
+LigandMPNN from coordinates to sequence. Whether a designed sequence folds into its own
+backbone is a third claim, and testing it needs a predictor that took no part in the design.
+The verdict belongs to Chai-1, the only one of the three that carries the substrate and both
+irons at once. ESMFold and AlphaFold3 run alongside as independent checks, AlphaFold3
+without a multiple sequence alignment, since a designed sequence has no relatives to align
+it to.
 
-What gets retained was rewritten in December. The six iron-binding histidines inherited from
-the earlier pipeline had been assigned from the distances between their side-chain nitrogens,
-measured in a reference structure that contained no iron. A published alanine scan
-of the *Paracoccus* enzyme maps nine histidines onto ours, and of the three left out,
-two abolish activity when mutated and the third reduces it; an aspartate in the conserved
-DPDF motif stops the reaction at the single-keto intermediate. Counting which residues
-actually reach each iron settles it without any folding prediction at all: the natural site
-coordinates five and four, the designs only three and three.
+The set of retained residues was reassigned in December. The six iron-binding histidines
+inherited from the earlier pipeline came from the distances between their side-chain
+nitrogens, measured in a reference structure that contained no iron. A published alanine
+scan of the *Paracoccus* enzyme maps nine histidines onto ours; of the three left out, two
+abolish activity when mutated and the third reduces it. An aspartate in the conserved DPDF
+motif stops the reaction at the single-keto intermediate. Counting which residues reach each
+iron gives the same answer without a folding prediction. The natural site coordinates five
+and four, the designs three and three.
 
-So the motif changed shape. Rather than copying four continuous stretches of the natural
-backbone, the design now pins the side chains of nine histidines and one aspartate in space
-and leaves the backbone free to find its own course, which is a theozyme. The stretches it
-replaced were carrying the local geometry of a membrane protein into a soluble design, and
-they were where most of the error sat: the six coordinating histidines deviated by 1.39 Å at
-the median, the sixteen flanking residues by 1.88 Å.
+The motif was redefined on that basis. Instead of copying four continuous stretches of the
+natural backbone, the design fixes the side chains of nine histidines and one aspartate in
+space and leaves the backbone unconstrained, which is a theozyme. Those four stretches
+imposed the local backbone geometry of a membrane protein on a soluble design, and most of
+the error fell on them. The six coordinating histidines departed from their design positions
+by 1.39 Å at the median, the sixteen flanking residues by 1.88 Å.
 
 {{< figure src="images/projects/crtw-enzyme/denovo-best-overview.png"
-  caption="The best design of the batch, 289 residues, nothing of it natural but the ten pinned side chains. White is the generated structure, blue the Chai-1 prediction from the designed sequence alone, orange the two irons. The substrate runs the length of the fold to reach them." >}}
+  caption="The best design of the batch, 289 residues, with nothing natural in it but the ten fixed side chains. White is the generated structure, blue the Chai-1 prediction from the designed sequence alone, orange the two irons. The substrate runs the length of the fold to reach them." >}}
 
 {{< figure src="images/projects/crtw-enzyme/denovo-best-site.png"
-  caption="The same design at the active site, under the same colouring. The pinned side chains come back closely enough to cage the two irons between them." >}}
+  caption="The same design at the active site, under the same colouring, showing the ten fixed side chains and the two irons they enclose." >}}
 
-This round is the first to return designs that meet the published criterion, 6 backbones out
-of 20, and substrate placement improved on a measure that did not move between rounds:
-sequences putting β-carotene within 2.5 Å of where it was designed to sit went from 2 to 14
-out of 160. The best design of the batch folds to 1.209 Å and places its two irons 5.66 Å
-apart, against the 6.40 Å measured in the one experimental structure of a comparable
-all-histidine di-iron site.
+{{< figure src="images/projects/crtw-enzyme/denovo-batch.png"
+  caption="The eighteen sequences of the batch that met the criterion, drawn from six backbones, in the same colouring. Under each panel: backbone RMSD, motif RMSD over the 98 fixed atoms, substrate RMSD, and the widest iron to nitrogen distance, in Å." >}}
 
-What is left to solve is the active site rather than the fold. These designs fold well, and
-it is the cage around the irons that still opens. The next round pins the irons themselves.
+This round is the first to return designs that meet the published criterion on their own
+retained residues, 6 backbones of 20. Substrate placement improved on a measure that did not
+change between rounds. Sequences placing β-carotene within 2.5 Å of its designed position
+went from 2 to 14 of 160. The best design of the batch has a backbone RMSD of 1.209 Å and
+places its two irons 5.66 Å apart, against the 6.40 Å measured in the one experimental
+structure of a comparable all-histidine di-iron site.
+
+The fold is no longer the obstacle. These designs reach the intended backbone, while the
+cage around the irons still opens. The next round fixes the irons themselves.
 
 _The project is ongoing._
