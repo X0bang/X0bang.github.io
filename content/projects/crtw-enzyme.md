@@ -119,4 +119,67 @@ combination of coordinates locates the rate-limiting point.
 {{< figure src="images/projects/crtw-enzyme/technical-route.png"
   caption="The technical route for this project." >}}
 
+## In parallel: design instead of mutation
+
+A second line of work asks whether a protein that does not exist in nature can hold
+β-carotene against a di-iron centre. Only the catalytic residues are taken from CrtW, and
+the rest of the chain is generated.
+
+{{< figure src="images/projects/crtw-enzyme/denovo-pipeline.svg"
+  caption="The pipeline. The notes on the right give each model's direction, which is what makes the last step a test rather than a restatement of the first two." >}}
+
+Three models do three different jobs. RFdiffusion3 grows a backbone around the retained
+side chains and the substrate, and that backbone carries no real sequence. LigandMPNN reads
+the coordinates and writes eight candidate sequences for each, with the substrate in view, so
+it packs aromatic residues against it. Neither model has claimed that those sequences fold
+into that backbone: the first works from restraints to coordinates and the second from
+coordinates to sequence, while the claim that matters runs the other way. Testing it needs a
+predictor that took no part in the design, so the verdict belongs to Chai-1, which is also
+the only one of the three that can carry the substrate and both irons at once. ESMFold and
+AlphaFold3 run alongside as independent checks, AlphaFold3 without a multiple sequence
+alignment, since a designed sequence has no relatives to align it to.
+
+What gets retained was rewritten in December. The six iron-binding histidines inherited from
+the earlier pipeline had been assigned from the distances between their side-chain nitrogens,
+measured in a reference structure that contained no iron. A published alanine scan
+of the *Paracoccus* enzyme maps nine histidines onto ours, and of the three left out,
+two abolish activity when mutated and the third reduces it; an aspartate in the conserved
+DPDF motif stops the reaction at the single-keto intermediate. Counting which residues
+actually reach each iron settles it without any folding prediction at all: the natural site
+coordinates five and four, the designs only three and three.
+
+So the motif changed shape. Rather than copying four continuous stretches of the natural
+backbone, the design now pins the side chains of nine histidines and one aspartate in space
+and leaves the backbone free to find its own course, which is a theozyme. The stretches it
+replaced were carrying the local geometry of a membrane protein into a soluble design, and
+they were where most of the error sat: the six coordinating histidines deviated by 1.39 Å at
+the median, the sixteen flanking residues by 1.88 Å.
+
+{{< figure src="images/projects/crtw-enzyme/denovo-best-overview.png"
+  caption="The best design of the batch, 289 residues, nothing of it natural but the ten pinned side chains. White is the generated structure, blue the Chai-1 prediction from the designed sequence alone, orange the two irons. The substrate runs the length of the fold to reach them." >}}
+
+{{< figure src="images/projects/crtw-enzyme/denovo-best-site.png"
+  caption="The same design at the active site, under the same colouring. The pinned side chains are reproduced closely enough to bind the metal; the designs that fail do so by letting this cage open." >}}
+
+Nothing has passed the whole stack yet. Of 20 backbones and 160 sequences in the current
+batch, 6 backbones meet the published criterion on their own retained residues, 3 of those
+also place the substrate within 5 Å of where it was designed to sit, and 1 also holds the
+irons in a cage tight enough to bind them. That one folds to 1.209 Å and puts its irons
+5.66 Å apart, against the 6.40 Å measured in the only experimental structure of a comparable
+all-histidine di-iron site.
+
+Six is not the improvement on zero that it looks like, and saying so is part of the result.
+The criterion is measured over the retained residues, so its atom count follows from how many
+residues a batch declared: 204 for the old motif, 98 for the theozyme. Scored on the six
+histidines both batches share, the two are indistinguishable, 8 of 20 against 10 of 20. The
+theozyme earned a non-zero count by declaring a smaller motif, not by building the site more
+accurately. What did improve on a measure that never moved is substrate placement, where
+sequences putting β-carotene within 2.5 Å of its designed position went from 2 to 14 out
+of 160.
+
+The failure has at least changed shape. The short designs used to collapse outright; these
+fold well and the active site opens instead, until the irons no longer have a cage to sit in.
+The problem is now ten residues wide rather than a whole protein, and the next round pins the
+irons themselves.
+
 _The project is ongoing._

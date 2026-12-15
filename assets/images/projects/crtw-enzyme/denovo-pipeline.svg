@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The de novo design pipeline on the CrtW project page. Drawn on a white sheet
+  with dark ink, the way the photographic figures beside it are: a figure in a
+  dark page keeps a white background (see `[data-theme="dark"] .fig img`), so a
+  transparent drawing would be inked in black on white anyway.
+
+  The Chinese twin is denovo-pipeline.zh.svg. Edit the two together.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 636" width="760" height="636"
+     font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" role="img">
+  <defs>
+    <marker id="dn-head" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#9aa3b0" />
+    </marker>
+    <marker id="dn-head-back" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b6bdc8" />
+    </marker>
+    <style>
+      .bx { fill: #fafbfc; stroke: #dde1e8; stroke-width: 1.2; }
+      .ti { fill: #14171c; font-size: 17px; font-weight: 600; }
+      .sb { fill: #626b78; font-size: 12.5px; }
+      .an { fill: #8b95a3; font-size: 11.5px;
+            font-family: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace; }
+      .ar { stroke: #9aa3b0; stroke-width: 1.4; fill: none; }
+      .bk { stroke: #b6bdc8; stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; }
+    </style>
+  </defs>
+
+  <rect width="760" height="636" fill="#ffffff" />
+
+  <!-- 1. the motif -->
+  <rect class="bx" x="96" y="26" width="440" height="72" rx="8" />
+  <text class="ti" x="120" y="57">Catalytic geometry</text>
+  <text class="sb" x="120" y="78">nine histidines and one aspartate, side chains only</text>
+  <text class="an" x="556" y="55">kept from CrtW,</text>
+  <text class="an" x="556" y="71">backbone left free</text>
+
+  <line class="ar" x1="316" y1="98" x2="316" y2="132" marker-end="url(#dn-head)" />
+
+  <!-- 2. RFdiffusion3 -->
+  <rect class="bx" x="96" y="136" width="440" height="72" rx="8" />
+  <text class="ti" x="120" y="167">RFdiffusion3</text>
+  <text class="sb" x="120" y="188">20 backbones, 280 to 300 residues each</text>
+  <text class="an" x="556" y="165">noise + restraints</text>
+  <text class="an" x="556" y="181">&#8594; coordinates</text>
+
+  <line class="ar" x1="316" y1="208" x2="316" y2="242" marker-end="url(#dn-head)" />
+
+  <!-- 3. LigandMPNN -->
+  <rect class="bx" x="96" y="246" width="440" height="72" rx="8" />
+  <text class="ti" x="120" y="277">LigandMPNN</text>
+  <text class="sb" x="120" y="298">eight sequences per backbone, substrate in view</text>
+  <text class="an" x="556" y="275">coordinates</text>
+  <text class="an" x="556" y="291">&#8594; sequence</text>
+
+  <line class="ar" x1="316" y1="318" x2="316" y2="352" marker-end="url(#dn-head)" />
+
+  <!-- 4. the refold -->
+  <rect class="bx" x="96" y="356" width="440" height="72" rx="8" />
+  <text class="ti" x="120" y="387">ESMFold · AlphaFold3 · Chai-1</text>
+  <text class="sb" x="120" y="408">none of the three took part in the design</text>
+  <text class="an" x="556" y="385">sequence</text>
+  <text class="an" x="556" y="401">&#8594; coordinates</text>
+
+  <line class="ar" x1="316" y1="428" x2="316" y2="462" marker-end="url(#dn-head)" />
+
+  <!-- the criterion -->
+  <rect x="96" y="466" width="440" height="60" rx="8"
+        fill="#ffffff" stroke="#14171c" stroke-width="1.6" />
+  <text class="ti" x="120" y="493" font-size="15.5">Chai-1 motif RMSD below 1.5 Å</text>
+  <text class="sb" x="120" y="512">every heavy atom of the pinned residues</text>
+
+  <line class="ar" x1="316" y1="526" x2="316" y2="560" marker-end="url(#dn-head)" />
+
+  <rect x="236" y="564" width="160" height="34" rx="17" fill="#14171c" />
+  <text x="316" y="586" fill="#ffffff" font-size="13.5" font-weight="600"
+        text-anchor="middle">wet-lab candidate</text>
+
+  <!-- the way back -->
+  <path class="bk" d="M96,496 H56 V62 H92" marker-end="url(#dn-head-back)" />
+  <text class="an" x="48" y="279" text-anchor="middle" transform="rotate(-90 48 279)">
+    otherwise, pin a different set
+  </text>
+</svg>
