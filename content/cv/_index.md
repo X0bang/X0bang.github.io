@@ -28,9 +28,9 @@ Visit the [project pages](/projects/) to read more.
 {{< cv title="**Mechanistic Dissection of Substrate Channeling in the β-Carotene Ketolase CrtW and Computationally Guided Semi-Rational Engineering**" when="Sep 2025 – Present" meta="Zhou Lab, Zhejiang University · Supervised by Dr. Yangwei Jiang · PI [Prof. Ruhong Zhou](http://iqb.zju.edu.cn/en/a/rencai/zzjs/2021/1220/75.html)" logo="images/logos/zju-eagle.png" link="/projects/crtw-enzyme/" >}}
 Astaxanthin yield is held back by one enzyme, the ketolase CrtW, which has to bring both
 ends of β-carotene to its reaction centre. Simulation showed why it is slow: one end sits
-in position for 96.6% of the trajectory, the other for only 10.2%. A single substitution,
-**A234L**, raised that second figure to 96.4% without displacing the first, and the
-enzyme carrying it produced **46.7% more astaxanthin than the wild type** in vitro.
+in position for 96.6% of the trajectory, the other for only 10.2%. A single
+substitution, **A234L**, raised that second figure to 96.4% without displacing the first,
+and the enzyme carrying it produced **46.7% more astaxanthin than the wild type** in vitro.
 {{< /cv >}}
 
 {{< cv title="**molsysforge**, a scriptable client for membrane-system construction" when="Oct 2026 – Present" meta="Open source · Python, RDKit, Meeko, GROMACS" link="/projects/molsysforge/" >}}
