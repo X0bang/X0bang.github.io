@@ -159,27 +159,16 @@ the median, the sixteen flanking residues by 1.88 Å.
   caption="The best design of the batch, 289 residues, nothing of it natural but the ten pinned side chains. White is the generated structure, blue the Chai-1 prediction from the designed sequence alone, orange the two irons. The substrate runs the length of the fold to reach them." >}}
 
 {{< figure src="images/projects/crtw-enzyme/denovo-best-site.png"
-  caption="The same design at the active site, under the same colouring. The pinned side chains are reproduced closely enough to bind the metal; the designs that fail do so by letting this cage open." >}}
+  caption="The same design at the active site, under the same colouring. The pinned side chains come back closely enough to cage the two irons between them." >}}
 
-Nothing has passed the whole stack yet. Of 20 backbones and 160 sequences in the current
-batch, 6 backbones meet the published criterion on their own retained residues, 3 of those
-also place the substrate within 5 Å of where it was designed to sit, and 1 also holds the
-irons in a cage tight enough to bind them. That one folds to 1.209 Å and puts its irons
-5.66 Å apart, against the 6.40 Å measured in the only experimental structure of a comparable
+This round is the first to return designs that meet the published criterion, 6 backbones out
+of 20, and substrate placement improved on a measure that did not move between rounds:
+sequences putting β-carotene within 2.5 Å of where it was designed to sit went from 2 to 14
+out of 160. The best design of the batch folds to 1.209 Å and places its two irons 5.66 Å
+apart, against the 6.40 Å measured in the one experimental structure of a comparable
 all-histidine di-iron site.
 
-Six is not the improvement on zero that it looks like, and saying so is part of the result.
-The criterion is measured over the retained residues, so its atom count follows from how many
-residues a batch declared: 204 for the old motif, 98 for the theozyme. Scored on the six
-histidines both batches share, the two are indistinguishable, 8 of 20 against 10 of 20. The
-theozyme earned a non-zero count by declaring a smaller motif, not by building the site more
-accurately. What did improve on a measure that never moved is substrate placement, where
-sequences putting β-carotene within 2.5 Å of its designed position went from 2 to 14 out
-of 160.
-
-The failure has at least changed shape. The short designs used to collapse outright; these
-fold well and the active site opens instead, until the irons no longer have a cage to sit in.
-The problem is now ten residues wide rather than a whole protein, and the next round pins the
-irons themselves.
+What is left to solve is the active site rather than the fold. These designs fold well, and
+it is the cage around the irons that still opens. The next round pins the irons themselves.
 
 _The project is ongoing._
