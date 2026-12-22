@@ -1,0 +1,149 @@
+{{- /*
+  Cover: a translucent card holding the portrait and two stacked "faces",
+  the contact face, and the epigraph face that replaces it while the portrait
+  is hovered or focused (JS toggles `.deep` on #profile-cover).
+*/ -}}
+{{- $ep := site.Params.epigraph -}}
+
+{{- /* Cover artwork: sources live in ./assets and are converted to WebP here,
+       so the originals are never published. */ -}}
+{{- $bg := "" -}}
+{{- $bgDeep := "" -}}
+{{- $ratio := "" -}}
+{{- with site.Params.cover.image -}}
+  {{- with resources.Get . -}}
+    {{- $img := .Process "webp q80" -}}
+    {{- $bg = $img.RelPermalink -}}
+    {{- /* Drive the cover's height from the artwork's own proportions, so
+           nothing is cropped whatever ratio you supply. */ -}}
+    {{- $ratio = printf "%d / %d" $img.Width $img.Height -}}
+  {{- end -}}
+{{- end -}}
+{{- /* Portrait: square-cropped and converted here, at 2x the 168px it renders
+       at, so the full-resolution source never ships. A path that is not in
+       ./assets is used as-is. */ -}}
+{{- $avatar := "" -}}
+{{- with site.Params.avatar -}}
+  {{- with resources.Get . -}}
+    {{- $avatar = ((.Fill "336x336 Center").Process "webp q85").RelPermalink -}}
+  {{- else -}}
+    {{- $avatar = . | relURL -}}
+  {{- end -}}
+{{- end -}}
+
+{{- with site.Params.cover.imageDeep -}}
+  {{- with resources.Get . -}}
+    {{- $bgDeep = (.Process "webp q80").RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+
+<div
+  class="cover{{ if $bg }} has-bg{{ end }}"
+  id="profile-cover"
+  {{- /* safeCSS: the custom property is filtered out by the CSS sanitiser
+         otherwise. Both values are built here, never from user input. */ -}}
+  {{ with $bg }}
+    {{- $css := printf "background-image: url('%s'); --cover-ratio: %s" . $ratio -}}
+    {{- with site.Params.cover.maxHeight -}}
+      {{- $css = printf "%s; --cover-max: %s" $css . -}}
+    {{- end -}}
+    style="{{ $css | safeCSS }}"
+  {{ end }}
+>
+  {{ with $bgDeep }}
+    {{- /* The URL is handed over as data, not as a background: the warm twin
+           only ever appears while the portrait is hovered, but an element at
+           opacity 0 still fetches its background image, 117KB on every load,
+           the largest single asset on the page. main.js attaches it the first
+           time the card is opened. */ -}}
+    <div class="cover-deep" aria-hidden="true" data-src="{{ . }}"></div>
+  {{ end }}
+
+  {{- /* Above both artwork layers, below the name card, so the motion passes
+         behind the card and is dimmed by it. Pick the effect in hugo.toml. */ -}}
+  {{- /* Space-separated, so effects can be layered. "chain grid" runs the
+         structures over the ambient flicker. */ -}}
+  {{- range split (site.Params.cover.effect | default "chain") " " }}
+    {{- with . }}{{ if ne . "off" }}{{ partial (printf "fx/%s.html" .) $ }}{{ end }}{{ end }}
+  {{- end }}
+
+  <div class="profile-wrapper" id="profile-namecard">
+    <div class="profile-col profile-col-1" id="my-pic">
+      <span
+        class="avatar-wrap"
+        id="avatar-wrap"
+        tabindex="0"
+        role="button"
+        aria-pressed="false"
+        aria-label="{{ i18n "showEpigraph" }}"
+      >
+        {{ with $avatar }}
+          <img
+            class="circle-img"
+            id="profile-avatar"
+            src="{{ . }}"
+            alt="{{ site.Params.author }}"
+            width="168"
+            height="168"
+          />
+        {{ else }}
+          {{- /* TODO: 把头像放到 static/images/ 并在 hugo.toml 设置 params.avatar,
+                 这个字母占位就会自动消失 */ -}}
+          <span class="avatar-fallback" aria-hidden="true">
+            {{- range first 2 (split site.Params.author " ") }}{{ substr . 0 1 }}{{ end -}}
+          </span>
+          <span class="sr-only">{{ site.Params.author }}</span>
+        {{ end }}
+      </span>
+    </div>
+
+    <div class="profile-col profile-col-2 profile-col-stack">
+      <div class="stack-face" id="my-contact">
+        <div id="my-name">{{ site.Params.author }}</div>
+        {{ with site.Params.tagline }}
+          <div id="my-title">
+            {{- if reflect.IsSlice . -}}
+              {{- range . }}<span class="title-line">{{ . | markdownify }}</span>{{ end -}}
+            {{- else -}}
+              <span class="title-line">{{ . | markdownify }}</span>
+            {{- end -}}
+          </div>
+        {{ end }}
+        {{ with site.Params.emails }}
+          <div id="my-email">
+            {{ range $i, $e := . }}
+              {{ if $i }}<span class="email-sep"> · </span>{{ end }}
+              <a href="mailto:{{ $e }}">{{ $e }}</a>
+            {{ end }}
+          </div>
+        {{ end }}
+
+        <div class="social-media">
+          {{ range sort site.Params.social "weight" }}
+            {{- /* A link into this site follows the page's language (the CV
+                   icon on the Chinese home opens the Chinese CV). */ -}}
+            {{- $href := cond (hasPrefix .url "/") (.url | relLangURL) .url -}}
+            {{- $name := i18n (printf "social_%s" .icon) | default .name -}}
+            <a
+              class="icon-button {{ .icon }}"
+              href="{{ $href }}"
+              title="{{ $name }}"
+              aria-label="{{ $name }}"
+              {{ if not (hasPrefix .url "/") }}rel="me noopener"{{ end }}
+            >
+              {{ partial "icon.html" .icon }}
+            </a>
+          {{ end }}
+        </div>
+      </div>
+
+      <div class="stack-face" id="my-desc">
+        {{ with $ep }}
+          <div id="my-desc-quote">{{ .text }}</div>
+          {{ with .translation }}<div id="my-desc-quote-original">{{ . }}</div>{{ end }}
+          {{ with .source }}<div id="my-desc-author">{{ . }}</div>{{ end }}
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</div>

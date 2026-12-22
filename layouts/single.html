@@ -1,0 +1,50 @@
+{{ define "main" }}
+  <div class="wrapper">
+    <article class="page">
+      <header class="page-header">
+        <h1 class="page-title">{{ .Title }}</h1>
+
+        {{ if eq .Section "projects" }}
+          <p class="page-meta">
+            <span class="page-meta-year">
+              {{ with .Params.year }}{{ . }}{{ else }}[TODO: 填入年份]{{ end }}
+            </span>
+            {{- /* `venue` may name two institutions, comma-separated, the same
+                   way the cards read it: a pill each, not one pill holding a
+                   comma. */ -}}
+            {{ range split (or .Params.venue "") "," }}
+              {{ with trim . " " }}<span class="venue-pill">{{ . }}</span>{{ end }}
+            {{ end }}
+            {{ with .Params.lab }}<span class="venue-pill">{{ . }}</span>{{ end }}
+            {{ with .Params.status }}<span class="venue-status">{{ . }}</span>{{ end }}
+            {{ with .Params.tags }}
+              <span class="page-meta-tags">
+                {{ range . }}
+                  <a class="tag-btn" href="{{ (printf "/tags/%s/" (urlize .)) | relLangURL }}">{{ . }}</a>
+                {{ end }}
+              </span>
+            {{ end }}
+          </p>
+
+          {{ with .Params.authors }}<p class="page-authors">{{ . | markdownify }}</p>{{ end }}
+
+          {{ with .Params.links }}
+            <p class="pub-links">
+              {{ range . }}
+                <a class="link-btn" href="{{ .url }}" rel="noopener">{{ .name }}</a>
+              {{ end }}
+            </p>
+          {{ end }}
+        {{ end }}
+      </header>
+
+      {{ if eq .Section "projects" }}{{ partial "project-hero.html" . }}{{ end }}
+
+      <div class="prose">{{ .Content }}</div>
+
+      {{ if eq .Section "projects" }}
+        <p class="page-back"><a href="{{ "/projects/" | relLangURL }}">&larr; {{ i18n "allProjects" }}</a></p>
+      {{ end }}
+    </article>
+  </div>
+{{ end }}

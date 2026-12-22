@@ -1,0 +1,504 @@
+/* ==========================================================================
+   NEST, the project page's set pieces
+   Loaded only on that page (front matter `pageAssets: nest`). The team drew a
+   guide bird for the ZJU-China 2026 wiki and sent it down the page ahead of
+   the reader; this keeps the bird and the habit, at this site's volume.
+   ========================================================================== */
+
+/* ---- 1. The guide bird --------------------------------------------------- */
+
+/* The bird perches on the section being read and flies down to the next one
+   when the reader gets there. At the last heading there is a nest.
+
+   It does not ride the pointer, although the wiki's does: this site draws its
+   own cursor, a dot and a trailing ring, and a bird chasing those made three
+   things following the mouse at once. */
+
+.page {
+  position: relative;
+}
+
+/* A zero-width marker at the end of the heading. The drawing hangs off it and
+   is out of flow, so a heading is laid out identically whether the bird is on
+   it or four sections away. An earlier version reserved a slot in the line
+   and left a hole beside every heading the bird was not on. */
+.nest-perch {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 1em;
+  vertical-align: baseline;
+  pointer-events: none;
+}
+
+.nest-perch img {
+  display: block;
+  position: absolute;
+  left: 14px;
+  bottom: -0.3em;
+  width: 38px;
+  max-width: none;
+  height: auto;
+  visibility: hidden;
+  user-select: none;
+}
+
+.nest-perch.is-landed > img {
+  visibility: visible;
+}
+
+/* The nest stays whether or not the bird is home: it is where the bird is
+   going, and saying so is half the point of it. */
+.nest-perch--nest .nest-nest-art {
+  visibility: visible;
+  width: 48px;
+  left: 12px;
+  bottom: -0.42em;
+  z-index: 1;
+}
+
+.nest-perch--nest > img:not(.nest-nest-art) {
+  width: 34px;
+  left: 19px;
+  bottom: -0.1em;
+  z-index: 2;
+}
+
+/* The one in flight. Fixed, because while it is travelling it belongs to the
+   viewport rather than to the document. */
+.nest-flier {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 38px;
+  z-index: 60;
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform;
+}
+
+.nest-flier img {
+  display: none;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.nest-flier img.is-on {
+  display: block;
+}
+
+/* The back-to-top arrow becomes the bird carrying one, the drawing the team
+   made for exactly this button. */
+.has-nest-bird .back-to-top {
+  font-size: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.has-nest-bird .back-to-top::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 44px;
+  background: var(--nest-top-bird) center / contain no-repeat;
+  transition: transform 0.25s var(--ease);
+}
+
+.has-nest-bird .back-to-top:hover::before {
+  transform: translateY(-3px);
+}
+
+/* ---- 2. A figure that plays once ----------------------------------------- */
+
+/* The wiki runs its module animations a single time and leaves them at the
+   end. This does the same: the poster is the last frame, so the figure rests
+   at the finished state, runs when it is scrolled to, and comes back to where
+   it started. A panel looping under a caption cannot be read.
+
+   The props are the small drawings that float at the corners of the wiki's
+   module cards. They sit outside the picture, which is why the stage is a
+   positioning context and the figure is allowed to overflow. */
+
+.nest-anim .nest-anim-stage {
+  display: block;
+  position: relative;
+}
+
+.nest-anim .nest-prop {
+  position: absolute;
+  width: 54px;
+  height: auto;
+  border: 0;
+  background: none;
+  border-radius: 0;
+  pointer-events: none;
+  opacity: 0.9;
+  animation: nest-prop-bob 6.5s ease-in-out infinite;
+}
+
+.nest-anim .nest-prop--1 {
+  left: -34px;
+  bottom: 6%;
+  animation-delay: -1.2s;
+}
+
+.nest-anim .nest-prop--2 {
+  right: -30px;
+  top: 8%;
+  width: 44px;
+  animation-delay: -3.4s;
+}
+
+@keyframes nest-prop-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+
+/* ---- 3. The promotion film ----------------------------------------------- */
+
+/* The same plate LumaManta's video sits on: the team's own art at 16:9, the
+   mascot gliding across it, a play button that keeps sending out a ring, and
+   the title set low on the left.
+
+   Nothing is fetched from video.igem.org until the reader asks: the page
+   carries a still of its own and a link to the film's page, and nest.js turns
+   a click into the player, in place. Without the script the link simply goes
+   to iGEM. */
+
+.nest-film {
+  margin: 26px 0;
+}
+
+.nest-film-poster,
+.nest-film-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: rgb(14, 32, 64);
+}
+
+.nest-film-poster {
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* A frame of the film itself, held back from full strength so that the title
+   and the button keep their contrast over it. */
+.nest-film-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  transition: opacity 0.5s ease, transform 0.8s var(--ease);
+}
+
+.nest-film-poster:hover .nest-film-still,
+.nest-film-poster:focus-visible .nest-film-still {
+  opacity: 0.88;
+  transform: scale(1.03);
+}
+
+/* The guide bird crosses the plate the way the manta glides over LumaManta's:
+   it is the same bird that has been leading the reader down the page. */
+.nest-film-bird {
+  position: absolute;
+  left: 62%;
+  top: 15%;
+  width: 12%;
+  height: auto;
+  animation: nest-film-glide 6.5s ease-in-out infinite;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.32));
+  z-index: 1;
+}
+
+@keyframes nest-film-glide {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-5deg);
+  }
+  50% {
+    transform: translate(-14px, 11px) rotate(5deg);
+  }
+}
+
+.nest-film-play {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 10px 30px rgba(8, 20, 44, 0.4);
+  transition: transform 0.3s var(--ease), background 0.3s ease;
+  z-index: 2;
+}
+
+.nest-film-play::after {
+  content: "";
+  position: absolute;
+  left: 30px;
+  top: 23px;
+  border-style: solid;
+  border-width: 14px 0 14px 22px;
+  border-color: transparent transparent transparent rgb(26, 52, 96);
+}
+
+/* A ring that keeps going out from the button. */
+.nest-film-play::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  animation: nest-film-ring 2.4s ease-out infinite;
+}
+
+@keyframes nest-film-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.nest-film-poster:hover .nest-film-play,
+.nest-film-poster:focus-visible .nest-film-play {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: #fff;
+}
+
+.nest-film-poster:focus-visible {
+  outline: 2px solid rgb(126, 174, 240);
+  outline-offset: 3px;
+}
+
+.nest-film-label {
+  position: absolute;
+  left: 5%;
+  bottom: 19%;
+  right: 40%;
+  z-index: 2;
+}
+
+.nest-film-kicker {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.nest-film-name {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.3;
+  text-shadow: 0 2px 12px rgba(6, 16, 36, 0.55);
+}
+
+.nest-film-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.nest-film figcaption {
+  margin-top: 8px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--subtle);
+}
+
+.nest-film figcaption a {
+  color: inherit;
+}
+
+/* ---- 4. Numbers that count up -------------------------------------------- */
+
+/* The outcome of the modelling, stated as the wiki states its own: the figure
+   first, the sentence under it. The markup carries the final value, so the
+   numbers are there whether or not the count runs. */
+
+.nest-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+
+.nest-stat {
+  flex: 1 1 200px;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.nest-stat-value {
+  display: block;
+  font-size: clamp(2rem, 4.6vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: rgb(44, 104, 180);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="dark"] .nest-stat-value {
+  color: rgb(146, 190, 248);
+}
+
+/* A percent sign belongs against its number; a unit read as a word does not,
+   and "53.05kPa" is what that looks like without this. */
+.nest-stat-unit {
+  font-size: 0.72em;
+  font-weight: 600;
+}
+
+.nest-stat-unit.is-word {
+  margin-left: 0.16em;
+}
+
+.nest-stat-label {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* ---- 5. The project on one sheet ----------------------------------------- */
+
+/* Wider than the other figures, which cap at 720px: this one is a poster,
+   and its axis labels and figure numbers do not survive that size. Even at
+   the full column they are small, so the sheet links to itself at full size
+   and says so on hover. */
+
+.nest-showcase {
+  max-width: none;
+  margin: 1.8em 0 1.6em;
+}
+
+.nest-showcase-open {
+  display: block;
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.nest-showcase-open img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+}
+
+.nest-showcase-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(10, 24, 48, 0.78);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s var(--ease);
+}
+
+.nest-showcase-open:hover .nest-showcase-hint,
+.nest-showcase-open:focus-visible .nest-showcase-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* A pointer is not the only way in: on a touch screen, where there is no
+   hover, the hint is simply always there. */
+@media (hover: none) {
+  .nest-showcase-hint {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- Narrow screens and still pages -------------------------------------- */
+
+/* No room beside the column for a floating drawing, and one sitting on the
+   prose is worse than none. */
+@media (max-width: 860px) {
+  .nest-anim .nest-prop {
+    display: none;
+  }
+}
+
+/* Below this the title would run under the play button; the kicker alone
+   still says what it is, and the link's label says the rest. */
+@media (max-width: 600px) {
+  .nest-film-name {
+    display: none;
+  }
+
+  .nest-film-label {
+    bottom: 22%;
+    right: 5%;
+  }
+
+  .nest-film-play {
+    top: 40%;
+    width: 58px;
+    height: 58px;
+  }
+
+  .nest-film-play::after {
+    left: 23px;
+    top: 17px;
+    border-width: 12px 0 12px 18px;
+  }
+}
+
+/* Reduced motion keeps the bird and drops the flying: it is simply shown on
+   the heading being read, and everything else holds still. */
+@media (prefers-reduced-motion: reduce) {
+  .nest-flier {
+    display: none;
+  }
+
+  .nest-anim .nest-prop,
+  .nest-film-bird,
+  .nest-film-play::before {
+    animation: none;
+  }
+
+  .nest-film-still,
+  .nest-film-play {
+    transition: none;
+  }
+}

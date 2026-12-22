@@ -1,0 +1,18 @@
+{{- /*
+  The link to the other language, last in the main navigation. It goes to
+  this page's translation when there is one, and otherwise to the other
+  language's home. Every page except /visitors/ is translated, so the
+  fallback is rarely taken. The site is served in English; this link is the
+  only thing that changes that.
+*/ -}}
+{{- $here := site.Language.Lang -}}
+{{- $other := cond (eq $here "en") "zh" "en" -}}
+{{- $href := "" -}}
+{{- range .Translations }}{{ if eq .Language.Lang $other }}{{ $href = .RelPermalink }}{{ end }}{{ end -}}
+{{- if not $href -}}
+  {{- range hugo.Sites }}{{ if eq .Language.Lang $other }}{{ $href = .Home.RelPermalink }}{{ end }}{{ end -}}
+{{- end -}}
+{{- with $href -}}
+<a class="page-link lang-switch" href="{{ . }}" hreflang="{{ $other }}" lang="{{ $other }}"
+  aria-label="{{ i18n "langSwitchLabel" }}">{{ i18n "langSwitchTo" }}</a>
+{{- end -}}

@@ -1,0 +1,57 @@
+<!doctype html>
+{{- /* The private build marks itself here so the script can read it before
+       anything is drawn. Its pages are long technical write-ups meant to be
+       read, and a cursor that replaces the system one gets in the way of
+       reading and selecting. */ -}}
+<html lang="{{ site.Language.Locale | default "en-us" }}"{{ if site.Params.private }} data-no-pointer-fx{{ end }}>
+  <head>
+    {{ partial "head.html" . }}
+  </head>
+  <body class="{{ if .IsHome }}is-home{{ end }}">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    {{ partial "header.html" . }}
+
+    <main class="page-content" id="content">
+      {{ block "main" . }}{{ end }}
+    </main>
+
+    {{ partial "footer.html" . }}
+
+    <button
+      class="theme-toggle"
+      id="theme-toggle"
+      type="button"
+      aria-label="{{ i18n "themeSwitch" }}"
+      title="{{ i18n "themeSwitchTitle" }}"
+    >
+      <span class="theme-toggle-icon" aria-hidden="true"></span>
+    </button>
+
+    <a class="back-to-top" href="#top" aria-label="{{ i18n "backToTop" }}">&uarr;</a>
+
+    {{ with resources.Get "js/main.js" }}
+      {{- /* Fingerprinted like the stylesheet. Without it the file kept the
+             same name for ever while being served immutable for a year, so a
+             browser that had it once never asked for another, and the change was
+             deployed and the visitor still ran last month's script. */ -}}
+      {{ $js := . | js.Build (dict "minify" hugo.IsProduction) }}
+      {{ if hugo.IsProduction }}{{ $js = $js | fingerprint }}{{ end }}
+      <script src="{{ $js.RelPermalink }}" defer
+        {{ with $js.Data.Integrity }}integrity="{{ . }}"{{ end }}></script>
+    {{ end }}
+
+    {{ with .Params.pageAssets }}
+      {{ with resources.Get (printf "js/%s.js" .) }}
+        {{ $js := . | js.Build (dict "minify" hugo.IsProduction) }}
+        {{ if hugo.IsProduction }}{{ $js = $js | fingerprint }}{{ end }}
+        <script src="{{ $js.RelPermalink }}" defer
+          {{ with $js.Data.Integrity }}integrity="{{ . }}"{{ end }}></script>
+      {{ end }}
+    {{ end }}
+
+    {{ partial "pixel.html" . }}
+
+    {{ partial "talk-panel.html" . }}
+  </body>
+</html>

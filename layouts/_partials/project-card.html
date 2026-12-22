@@ -1,0 +1,155 @@
+{{- /*
+  One project card. Context: a project page.
+
+  Optional front matter:
+    thumb   image path under static/, e.g. "images/projects/foo.png"
+    venue   short label shown as a pill (e.g. "iGEM 2025")
+    status  highlighted label (e.g. "In progress")
+    authors collaborators line
+    links   list of {name, url} rendered as chips (Paper / Code / Wiki / …)
+    thumbPoster  still shown in place of an animated `thumb` until it plays
+    (a `thumb` ending .mp4/.webm renders as a muted, looping <video>)
+    mascotPeek   a drawing that rises into the card's bottom-right corner on
+                 hover, with mascotPeekCrop as an optional Hugo crop spec
+    mascotPeekSwimmer  something small that swims along the foot of the card,
+                 over a strip of waves, toward the drawing as it rises
+*/ -}}
+<div class="pub-card reveal{{ if .Params.mascotPeek }} has-mascot{{ end }}">
+  <div class="pub-thumb">
+    {{- /* The picture is a second way into the project. The title below is the
+           same link, so this one is kept out of the tab order and hidden from
+           assistive tech rather than read out twice. */ -}}
+    <a class="pub-thumb-link" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+    {{ with .Params.thumb }}
+      {{- /* A still in ./assets is resized and converted; animated files have
+             to stay in static/, since the pipeline would flatten them. */ -}}
+      {{- $src := partial "static-url.html" . -}}
+      {{- with resources.Get . -}}
+        {{- $i := . -}}
+        {{- if gt .Width 600 }}{{ $i = .Resize "600x" }}{{ end -}}
+        {{- if ne .MediaType.SubType "svg" }}{{ $i = $i.Process "webp q82" }}{{ end -}}
+        {{- $src = $i.RelPermalink -}}
+      {{- end -}}
+      {{- /* With a poster, the card shows a still and only fetches the
+             animation when it is hovered. An animated thumbnail otherwise
+             decodes on every copy of the card, in every view. */ -}}
+      {{- $poster := "" -}}
+      {{- with $.Params.thumbPoster -}}
+        {{- $poster = partial "static-url.html" . -}}
+        {{- with resources.Get . -}}
+          {{- $i := . -}}
+          {{- if gt .Width 600 }}{{ $i = .Resize "600x" }}{{ end -}}
+          {{- $poster = ($i.Process "webp q82").RelPermalink -}}
+        {{- end -}}
+      {{- end -}}
+      {{- /* Video thumbs play and pause on demand, which an animated image
+             cannot do, and H.264 is a fraction of the bytes. */ -}}
+      {{ if in (slice ".mp4" ".webm") (path.Ext .) }}
+        {{- /* preload="none": every card is rendered into all three views, two
+               of them display:none, and `auto` fetched the file once per copy,
+               ten requests and 7.6MB on a cold load. The observer in main.js
+               calls play(), which is what actually starts the download, and a
+               hidden copy never intersects so it never loads at all. */ -}}
+        <video class="pub-thumb-video" muted loop playsinline preload="none"
+          {{ with $poster }}poster="{{ . }}"{{ end }} aria-label="{{ $.Title }}">
+          <source src="{{ $src }}" type="video/{{ strings.TrimPrefix "." (path.Ext .) }}" />
+        </video>
+      {{ else if $poster }}
+        <img src="{{ $poster }}" data-anim="{{ $src }}" loading="lazy"
+          alt="{{ $.Title }}" />
+      {{ else }}
+        <img src="{{ $src }}" loading="lazy" alt="{{ $.Title }}" />
+      {{ end }}
+    {{ else }}
+      {{- /* TODO: 给项目加 thumb 字段指向 static/images/ 下的图,占位块就会替换掉 */ -}}
+      <span class="pub-thumb-empty" aria-hidden="true">{{ i18n "noImage" }}</span>
+    {{ end }}
+    </a>
+  </div>
+
+  <div class="pub-body">
+    <div class="pub-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></div>
+
+    {{ with .Params.authors }}
+      <div class="pub-authors">{{ . | markdownify }}</div>
+    {{ end }}
+
+    {{ if or .Params.venue .Params.lab .Params.status .Params.year }}
+      <div class="pub-venue">
+        {{- /* `venue` and `venueLogo` may each be a comma-separated list, so a
+               project run jointly by two institutions gets a pill apiece. The
+               nth name takes the nth logo; a name past the end of the logo
+               list simply goes without one. */ -}}
+        {{- $logos := split (or .Params.venueLogo "") "," -}}
+        {{- range $i, $v := split (or .Params.venue "") "," -}}
+          {{- $v = trim $v " " -}}
+          {{- with $v -}}
+            <span class="venue-pill">
+              {{- $lp := "" -}}
+              {{- if lt $i (len $logos) -}}{{- $lp = trim (index $logos $i) " " -}}{{- end -}}
+              {{- with $lp -}}
+                {{- with resources.Get . -}}
+                  {{- /* Only the SVG branch may touch .RelPermalink on the original:
+                         reading it marks the file for publishing, so the untouched
+                         source shipped alongside the derivative it was replaced by. */ -}}
+                  {{- $l := "" -}}
+                  {{- if eq .MediaType.SubType "svg" -}}
+                    {{- $l = .RelPermalink -}}
+                  {{- else -}}
+                    {{- $l = ((.Resize "x40").Process "webp q85").RelPermalink -}}
+                  {{- end -}}
+                  <img class="venue-logo" src="{{ $l }}" alt="" loading="lazy" />
+                {{- end -}}
+              {{- end -}}
+              {{ $v }}</span>
+          {{- end -}}
+        {{- end }}
+        {{ with .Params.lab }}<span class="venue-pill">{{ . }}</span>{{ end }}
+        {{ with .Params.year }}<span class="venue-pill">{{ . }}</span>{{ end }}
+        {{ with .Params.status }}<span class="venue-status">{{ . }}</span>{{ end }}
+      </div>
+    {{ end }}
+
+    {{ with .Params.links }}
+      <div class="pub-links">
+        {{ range . }}
+          <a class="link-btn" href="{{ .url }}" rel="noopener">{{ .name }}</a>
+        {{ end }}
+      </div>
+    {{ end }}
+
+    {{ with .Params.summary }}
+      <div class="pub-desc">{{ . | markdownify }}</div>
+    {{ end }}
+
+    {{ with .Params.tags }}
+      <div class="pub-tags">
+        {{ range . }}
+          <a class="tag-btn" href="{{ (printf "/tags/%s/" (urlize .)) | relLangURL }}">{{ . }}</a>
+        {{ end }}
+      </div>
+    {{ end }}
+  </div>
+
+{{- /* The project's own mascot, parked off the right edge until the card is
+       hovered. Decorative, and marked as such: the card already says in words
+       everything the drawing says. */ -}}
+{{ with .Params.mascotPeekSwimmer }}
+  {{- with resources.Get . -}}
+    <div class="card-sea" aria-hidden="true">
+      {{ partial "waves.html" "card-waves" }}
+      <img class="card-swimmer" src="{{ .RelPermalink }}" alt="" loading="lazy" />
+    </div>
+  {{- end -}}
+{{ end }}
+{{ with .Params.mascotPeek }}
+  {{- with resources.Get . -}}
+    {{- $m := . -}}
+    {{- with $.Params.mascotPeekCrop }}{{ $m = $m.Crop . }}{{ end -}}
+    {{- $m = ($m.Resize "208x").Process "webp q82" -}}
+    <img class="card-mascot" src="{{ $m.RelPermalink }}" alt="" aria-hidden="true"
+      width="{{ $m.Width }}" height="{{ $m.Height }}" loading="lazy" />
+  {{- end -}}
+{{ end }}
+
+</div>

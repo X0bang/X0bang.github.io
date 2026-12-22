@@ -1,0 +1,156 @@
+<meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+{{- /* The same site is published twice, on GitHub Pages at x0bang.github.io and
+       a self-hosted copy at the custom domain, so both builds point search
+       engines at one address. Without it the two are duplicate content: the
+       ranking splits between them and the engine picks which to keep, not us.
+       `canonicalHost` in hugo.toml decides; unset, each build speaks for
+       itself. */ -}}
+{{- $canonical := .Permalink -}}
+{{- with site.Params.canonicalHost -}}
+  {{- $canonical = printf "%s%s" (strings.TrimSuffix "/" .) $.RelPermalink -}}
+{{- end -}}
+
+{{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) -}}
+{{- /* The home page takes the curated site description; a generated summary
+       would open mid-sentence in a search result. */ -}}
+{{- /* A tag page has no body, so `.Summary` is empty and every one of them used to
+       fall back to the site description, leaving seventeen pages to share one string. */ -}}
+{{- $desc := "" -}}
+{{- if .IsHome -}}
+  {{- $desc = site.Params.description -}}
+{{- else if eq .Kind "term" -}}
+  {{- $desc = printf "Projects tagged %s, %d in total." .Title (len .Pages) -}}
+{{- else if eq .Kind "taxonomy" -}}
+  {{- $desc = "Browse Boyue Zhang's research projects by topic." -}}
+{{- else -}}
+  {{- $desc = or .Description .Summary site.Params.description -}}
+{{- end -}}
+{{- $desc = $desc | plainify | chomp -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}" />
+<meta name="author" content="{{ site.Params.author }}" />
+<meta name="keywords" content="{{ site.Params.keywords }}" />
+
+<meta property="og:title" content="{{ $title }}" />
+<meta property="og:description" content="{{ $desc }}" />
+<meta property="og:type" content="{{ cond .IsPage "article" "website" }}" />
+<meta property="og:url" content="{{ $canonical }}" />
+<meta property="og:site_name" content="{{ site.Title }}" />
+{{- /* The source lives in ./assets and is never published under that name,
+       point at what the pipeline actually emits. */ -}}
+{{- with (site.Params.portrait | default site.Params.avatar) }}
+  {{- with resources.Get . }}
+    {{- $og := ((.Fill "1200x630 Center").Process "jpg q82") }}
+    <meta property="og:image" content="{{ $og.Permalink }}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content="{{ $og.Permalink }}" />
+  {{- end }}
+{{- end }}
+
+<meta name="twitter:card" content="summary" />
+{{- with site.Params.twitterHandle }}
+  <meta name="twitter:site" content="@{{ . }}" />
+{{- end }}
+<meta name="twitter:title" content="{{ $title }}" />
+<meta name="twitter:description" content="{{ $desc }}" />
+
+{{- /* Only the public site is verified to a search console; the private
+       build must not claim the same property. */ -}}
+{{- if not site.Params.private }}
+  {{- with site.Params.googleSiteVerification }}
+  <meta name="google-site-verification" content="{{ . }}" />
+  {{- end }}
+{{- end }}
+
+<link rel="canonical" href="{{ $canonical }}" />
+{{- /* The page in each language, on the canonical host. x-default is the
+       English one: what a visitor whose language is neither should get. */ -}}
+{{- if .IsTranslated }}
+  {{- $host := strings.TrimSuffix "/" (site.Params.canonicalHost | default site.BaseURL) -}}
+  {{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale | default .Language.Lang }}" href="{{ $host }}{{ .RelPermalink }}" />
+    {{- if eq .Language.Lang "en" }}
+<link rel="alternate" hreflang="x-default" href="{{ $host }}{{ .RelPermalink }}" />
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{ with .OutputFormats.Get "rss" -}}
+  <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}" />
+{{ end -}}
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+  rel="stylesheet"
+/>
+
+{{- /* TODO: 想换 favicon 就替换 static/images/favicon.svg */ -}}
+<link rel="icon" type="image/svg+xml" href="{{ "images/favicon.svg" | relURL }}" />
+
+<meta name="theme-color" content="#0b0c0e" />
+
+{{- /* Pages that exist but are not for finding. Not listed in robots.txt on
+       purpose: that file is public, and naming a path there is the surest way
+       to tell everyone it exists. */ -}}
+{{ if or .Params.noindex site.Params.private }}<meta name="robots" content="noindex, nofollow" />{{ end }}
+
+{{ partial "schema.html" . }}
+
+{{ with resources.Get "css/main.css" }}
+  {{ $css := . }}
+  {{ if hugo.IsProduction }}{{ $css = $css | minify | fingerprint }}{{ end }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}"
+    {{ with $css.Data.Integrity }}integrity="{{ . }}"{{ end }} />
+{{ end }}
+
+{{- /* A page can name extra styles and a script of its own, as `pageAssets:
+       lumamanta` loads css/lumamanta.css here and js/lumamanta.js at the foot
+       so one project's set pieces do not ride along on every other page. */ -}}
+{{ with .Params.pageAssets }}
+  {{ with resources.Get (printf "css/%s.css" .) }}
+    {{ $css := . }}
+    {{ if hugo.IsProduction }}{{ $css = $css | minify | fingerprint }}{{ end }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}"
+      {{ with $css.Data.Integrity }}integrity="{{ . }}"{{ end }} />
+  {{ end }}
+{{ end }}
+
+{{- if site.Params.private }}
+{{- /* The script panel shifts the page, so its state has to be settled before
+       first paint too, or the whole column jumps once the script runs. Open
+       unless it was closed; a browser that refuses localStorage gets it
+       open. */ -}}
+<script>
+  (function () {
+    try {
+      if (localStorage.getItem("talk") !== "off")
+        document.documentElement.classList.add("talk-open");
+    } catch (e) {
+      document.documentElement.classList.add("talk-open");
+    }
+  })();
+</script>
+{{- end }}
+
+{{- /* Apply the stored theme before first paint so there is no flash. */ -}}
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem("theme");
+      var scheme = "{{ site.Params.colorScheme | default `auto` }}";
+      var theme =
+        stored ||
+        (scheme === "auto"
+          ? window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light"
+          : scheme);
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+  })();
+</script>

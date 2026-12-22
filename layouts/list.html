@@ -1,0 +1,27 @@
+{{ define "main" }}
+  <div class="wrapper">
+    <article class="page">
+      <header class="page-header">
+        <h1 class="page-title">{{ .Title }}</h1>
+        {{ with .Content }}<div class="page-intro prose">{{ . }}</div>{{ end }}
+      </header>
+
+      {{ if eq .Kind "taxonomy" }}
+        {{- /* /tags/, a list of topics, not of projects. */ -}}
+        <div class="pub-tags">
+          {{ range .Pages }}
+            <a class="tag-btn" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          {{ end }}
+        </div>
+      {{ else if .Pages }}
+        <div class="publications compact">
+          <div class="pub-list">
+            {{ range .Pages.ByWeight }}
+              {{ partial "project-card.html" . }}
+            {{ end }}
+          </div>
+        </div>
+      {{ end }}
+    </article>
+  </div>
+{{ end }}

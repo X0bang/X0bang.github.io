@@ -1,0 +1,48 @@
+# Hugo build output
+/public/
+/resources/_gen/
+/resources/
+.hugo_build.lock
+
+# Hugo module / dependency caches
+/.cache/
+hugo_stats.json
+
+# Node
+node_modules/
+npm-debug.log*
+
+# macOS / iCloud
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.com.apple.timemachine.donotpresent
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~
+
+# CV source, kept locally, never published
+/Academic_CV_by/
+*.tex
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+# regenerable diagnostics from structure-analysis/render_map.py
+structure-analysis/out/
+
+# Raw report exports live outside the repo, in ../project-materials/.
+# Kept here so a stray copy dropped in the working tree never gets committed.
+/WEHI-project-*/
+/Crtw-project-*/
+/*-Report-*/
+
+# Written on the server from its own access log, after every build. A copy
+# committed here would be a frozen snapshot that overwrote the live one.
+/static/stats.json

@@ -1,0 +1,36 @@
+{{- /*
+  The device, as the team animated it: the manta-shaped housing opening up in
+  the middle of a frame of four bays, each bay holding the module that goes
+  there. That loop is the base. It was the project's banner before this page
+  opened with the dive, and it plays once the figure scrolls in.
+
+  Over each bay is a button. Pointed at, focused or tapped, it lifts that
+  module out of its bay and runs the module's own loop (the wiki's higher-
+  resolution renders, transparent, so they sit straight on the frame). Those
+  loops are most of a megabyte each and none is fetched until first wanted.
+
+  The bays are the wiki's own coordinates, moved into this crop: the banner
+  is the wiki's 1920 x 1080 frame cut to x 220-1660, y 92-1052.
+*/ -}}
+{{- $w := "images/projects/igem-lumamanta/wiki/" -}}
+{{- $p := "images/projects/igem-lumamanta/" -}}
+<figure class="lm-device">
+  <div class="lm-device-frame">
+    <img class="lm-device-base" src="{{ partial "static-url.html" (printf "%sdetection-hero-poster.webp" $p) }}"
+      data-anim="{{ partial "static-url.html" (printf "%sdetection-hero.webp" $p) }}"
+      alt="{{ i18n "lmDeviceAlt" }}"
+      width="860" height="573" loading="lazy" />
+    {{- range $i, $m := slice
+        (dict "id" "symbiosis" "name" (i18n "lmModuleSymbiosis"))
+        (dict "id" "treatment" "name" (i18n "lmModuleTreatment"))
+        (dict "id" "production" "name" (i18n "lmModuleProduction"))
+        (dict "id" "detection" "name" (i18n "lmModuleDetection")) }}
+    <button type="button" class="lm-module lm-module-{{ $m.id }}" style="--i: {{ $i }}"
+      data-anim="{{ partial "static-url.html" (printf "%smodule-%s-anim.webp" $w $m.id) }}"
+      aria-label="{{ $m.name }}">
+      <img src="{{ partial "static-url.html" (printf "%smodule-%s.webp" $w $m.id) }}"
+        alt="" width="1920" height="1080" loading="lazy" />
+    </button>
+    {{- end }}
+  </div>
+</figure>
