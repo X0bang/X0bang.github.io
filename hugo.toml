@@ -90,6 +90,13 @@ enableRobotsTXT = true
   # test read that as the mirror and reported every local preview.
   mirrorHost = "https://x0bang.github.io/"
 
+  # Keep every page out of search results while leaving it open to anyone
+  # with the link. A robots meta tag rather than a Disallow in robots.txt: a
+  # crawler shut out by robots.txt never reads the tag, and a page it already
+  # knows stays listed. layouts/robots.txt turns away the crawlers that
+  # gather text for model training, which the tag does not address.
+  noindex = true
+
   # Fed to the Person description in _partials/schema.html. Every entry has to
   # be visible on the page as well, and this says the same thing to a machine that
   # the bio and the timeline say to a reader, and nothing more.

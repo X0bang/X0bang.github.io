@@ -97,7 +97,10 @@
 {{- /* Pages that exist but are not for finding. Not listed in robots.txt on
        purpose: that file is public, and naming a path there is the surest way
        to tell everyone it exists. */ -}}
-{{ if or .Params.noindex site.Params.private }}<meta name="robots" content="noindex, nofollow" />{{ end }}
+{{- /* `params.noindex` does the same for the whole site: it stays reachable by
+       its address and drops out of search results. noarchive and noimageindex
+       keep a cached copy and the figures out of them as well. */ -}}
+{{ if or .Params.noindex site.Params.private site.Params.noindex }}<meta name="robots" content="noindex, nofollow, noarchive, noimageindex" />{{ end }}
 
 {{ partial "schema.html" . }}
 

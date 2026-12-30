@@ -1,0 +1,14 @@
+{{- /* The page Hugo writes at an old address to send the reader on to the new
+       one. It is Hugo's own, plus the robots tag every other page carries: it
+       does not go through _partials/head.html, so without this the old
+       addresses were the only ones a search engine was still invited to list. */ -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+  <head>
+    <title>{{ .Permalink }}</title>
+    <link rel="canonical" href="{{ .Permalink }}">
+    <meta charset="utf-8">
+    {{ if or site.Params.noindex site.Params.private }}<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">{{ end }}
+    <meta http-equiv="refresh" content="0; url={{ .Permalink }}">
+  </head>
+</html>
